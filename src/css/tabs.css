@@ -6,14 +6,12 @@
     --n-tabs-fg: var(--ui-neutral-500);
     --n-tabs-fg-active: var(--ui-neutral-900);
     --n-tabs-pill-bg: var(--ui-neutral-100);
-    --n-tabs-pill-active-bg: #fff;
 
     @variant dark {
       --n-tabs-border: var(--ui-neutral-800);
       --n-tabs-fg: var(--ui-neutral-400);
       --n-tabs-fg-active: var(--ui-neutral-50);
       --n-tabs-pill-bg: var(--ui-neutral-800);
-      --n-tabs-pill-active-bg: var(--ui-neutral-900);
     }
   }
 }
@@ -121,7 +119,8 @@
       border-radius: var(--ui-radius, 0.5rem);
 
       &[data-selected] {
-        background-color: var(--n-tabs-pill-active-bg);
+        background-color: var(--n-tabs-pill-active-bg, var(--n-c-500));
+        color: var(--n-tabs-pill-active-fg, #fff);
         box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
       }
     }

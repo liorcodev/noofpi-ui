@@ -4,6 +4,10 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Fixed
+
+- The `color` prop of `NTabs` now applies to the `pill` variant: the selected pill is filled with the color and has white text. Before, only the `line` variant used it. `--n-tabs-pill-active-bg` no longer has a default (it falls back to the color), and the new `--n-tabs-pill-active-fg` sets the text color of the selected pill.
+
 ## [1.9.1] - 2026-11-27
 
 ### Changed
