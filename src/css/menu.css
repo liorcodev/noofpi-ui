@@ -3,7 +3,8 @@
   :root {
     --n-menu-min-w: 12rem;
     --n-menu-offset: 0.375rem;
-    --n-menu-z: 50;
+    /* The panel is teleported to the body, so it must sit above dialogs, drawers (60) and popovers (70) */
+    --n-menu-z: 75;
     --n-menu-bg: #fff;
     --n-menu-border: var(--ui-neutral-200);
     --n-menu-fg: var(--ui-neutral-800);

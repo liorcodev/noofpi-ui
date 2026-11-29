@@ -4,7 +4,8 @@
   :root {
     --n-select-max-h: 16rem;
     --n-select-offset: 0.375rem;
-    --n-select-z: 50;
+    /* The list is teleported to the body, so it must sit above dialogs, drawers (60) and popovers (70) */
+    --n-select-z: 75;
     --n-select-bg: #fff;
     --n-select-border: var(--ui-neutral-200);
     --n-select-fg: var(--ui-neutral-800);

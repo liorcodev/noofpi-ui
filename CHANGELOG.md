@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.9.3] - 2026-11-29
+
+### Fixed
+
+- The lists of `NSelect`, `NCombobox` and `NMenu` open above an `NDialog`, `NDrawer` and `NPopover` instead of behind them. They are teleported to the `body`, so their default `--n-select-z` and `--n-menu-z` are now `75` (were `50`), above the dialog (`60`) and popover (`70`) and below tooltips and the context menu (`80`). If you raised `--n-dialog-z` or `--n-popover-z`, raise these tokens above them too.
+
 ## [1.9.2] - 2026-11-28
 
 ### Fixed
