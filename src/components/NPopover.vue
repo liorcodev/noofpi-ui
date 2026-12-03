@@ -10,11 +10,18 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { PopoverPlacement, PopoverProps, PopoverTrigger } from "../types";
+import type {
+  ComponentSize,
+  PopoverPlacement,
+  PopoverProps,
+  PopoverTrigger,
+} from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NPopover" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   placement: {
     type: String as PropType<PopoverPlacement>,
     default: "bottom-start",
@@ -324,6 +331,7 @@ onBeforeUnmount(() => {
         role="dialog"
         tabindex="-1"
         :aria-label="label"
+        :data-size="size"
         :data-placement="resolvedPlacement"
         :data-side="side"
         :style="panelStyle"

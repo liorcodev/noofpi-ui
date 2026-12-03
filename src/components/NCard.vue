@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { useSlots, type PropType } from "vue";
-import type { ButtonColor, CardProps, CardVariant } from "../types";
+import type {
+  ButtonColor,
+  CardProps,
+  CardVariant,
+  ComponentSize,
+} from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NCard" });
 
 defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   as: {
     type: [String, Object, Function] as PropType<CardProps["as"]>,
     default: "div",
@@ -20,6 +27,7 @@ const slots = useSlots();
   <component
     :is="as"
     class="n-card"
+    :data-size="size"
     :data-variant="variant"
     :data-color="color"
   >

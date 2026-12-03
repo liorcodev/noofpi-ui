@@ -2,6 +2,21 @@
 
 @layer base {
   :root {
+    --n-command-input-fs: 1rem;
+    --n-command-item-py: 0.6875rem;
+    --n-command-item-px: 0.75rem;
+    --n-command-label-fs: 0.875rem;
+    --n-command-desc-fs: 0.75rem;
+    --n-command-input-fs-sm: 0.9375rem;
+    --n-command-item-py-sm: 0.5rem;
+    --n-command-item-px-sm: 0.625rem;
+    --n-command-label-fs-sm: 0.8125rem;
+    --n-command-desc-fs-sm: 0.6875rem;
+    --n-command-input-fs-lg: 1.125rem;
+    --n-command-item-py-lg: 0.875rem;
+    --n-command-item-px-lg: 0.875rem;
+    --n-command-label-fs-lg: 1rem;
+    --n-command-desc-fs-lg: 0.8125rem;
     --n-command-bg: #fff;
     --n-command-border: var(--ui-neutral-200);
     --n-command-fg: var(--ui-neutral-900);
@@ -22,6 +37,23 @@
 }
 
 @layer components {
+  .n-command-palette {
+    &[data-size="sm"] {
+      --n-command-input-fs: var(--n-command-input-fs-sm);
+      --n-command-item-py: var(--n-command-item-py-sm);
+      --n-command-item-px: var(--n-command-item-px-sm);
+      --n-command-label-fs: var(--n-command-label-fs-sm);
+      --n-command-desc-fs: var(--n-command-desc-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-command-input-fs: var(--n-command-input-fs-lg);
+      --n-command-item-py: var(--n-command-item-py-lg);
+      --n-command-item-px: var(--n-command-item-px-lg);
+      --n-command-label-fs: var(--n-command-label-fs-lg);
+      --n-command-desc-fs: var(--n-command-desc-fs-lg);
+    }
+  }
+
   .n-command-palette {
     position: fixed;
     inset: 0;
@@ -69,7 +101,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 1rem;
+    font-size: var(--n-command-input-fs);
   }
 
   .n-command-palette-input::placeholder {
@@ -119,7 +151,7 @@
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    padding: 0.6875rem 0.75rem;
+    padding: var(--n-command-item-py) var(--n-command-item-px);
     border: 0;
     border-radius: calc(var(--ui-radius, 0.5rem) - 0.125rem);
     background: transparent;
@@ -153,7 +185,7 @@
   }
 
   .n-command-palette-item-label {
-    font-size: 0.875rem;
+    font-size: var(--n-command-label-fs);
     font-weight: 550;
   }
 
@@ -161,7 +193,7 @@
     margin-top: 0.125rem;
     overflow: hidden;
     color: var(--n-command-muted);
-    font-size: 0.75rem;
+    font-size: var(--n-command-desc-fs);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { watch, type PropType } from "vue";
-import type { ButtonIcon, InboxBreakpoint } from "../types";
+import type { ButtonIcon, ComponentSize, InboxBreakpoint } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NInbox" });
 
 defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   breakpoint: { type: String as PropType<InboxBreakpoint>, default: "lg" },
   railBreakpoint: { type: String as PropType<InboxBreakpoint>, default: "xl" },
   border: { type: Boolean, default: true },
@@ -70,6 +72,7 @@ function onReaderKeydown(event: KeyboardEvent) {
 <template>
   <div
     class="n-inbox"
+    :data-size="size"
     role="group"
     :aria-label="label"
     :data-breakpoint="breakpoint"

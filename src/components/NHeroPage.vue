@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { useSlots, type PropType } from "vue";
-import type { HeroPageLayout, HeroPageProps } from "../types";
+import type { ComponentSize, HeroPageLayout, HeroPageProps } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NHeroPage" });
 
 defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   as: {
     type: [String, Object, Function] as PropType<HeroPageProps["as"]>,
     default: "section",
@@ -26,6 +28,7 @@ const slots = useSlots();
   <component
     :is="as"
     class="n-hero-page"
+    :data-size="size"
     :data-layout="layout"
     :data-reverse="reverse || undefined"
   >

@@ -10,6 +10,7 @@ import {
 } from "vue";
 import {
   FILE_EXPLORER_ACTIONS,
+  type ComponentSize,
   type FileExplorerAction,
   type FileExplorerProps,
   type FileExplorerSort,
@@ -20,6 +21,7 @@ import {
   type TreeItem,
   type TreeValue,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 import NMenu from "./NMenu.vue";
@@ -32,6 +34,7 @@ defineOptions({ name: "NFileExplorer" });
 const MOVE_TYPE = "application/x-noofpi-files";
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<FileItem[]>, default: () => [] },
   multiple: { type: Boolean, default: false },
   actions: {
@@ -909,6 +912,7 @@ function sizeOf(item: FileItem) {
   <section
     ref="root"
     class="n-file-explorer"
+    :data-size="size"
     :data-view="view"
     :data-selecting="selecting ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"

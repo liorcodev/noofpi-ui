@@ -3,6 +3,9 @@
   :root {
     --n-popover-z: 70;
     --n-popover-min-w: 14rem;
+    --n-popover-p: 1rem;
+    --n-popover-p-sm: 0.75rem;
+    --n-popover-p-lg: 1.25rem;
     --n-popover-bg: #fff;
     --n-popover-border: var(--ui-neutral-200);
     --n-popover-fg: var(--ui-neutral-800);
@@ -41,11 +44,20 @@
   }
 
   .n-popover {
+    &[data-size="sm"] {
+      --n-popover-p: var(--n-popover-p-sm);
+    }
+    &[data-size="lg"] {
+      --n-popover-p: var(--n-popover-p-lg);
+    }
+  }
+
+  .n-popover {
     position: fixed;
     z-index: var(--n-popover-z);
     box-sizing: border-box;
     min-width: min(var(--n-popover-min-w), calc(100vw - 1rem));
-    padding: 1rem;
+    padding: var(--n-popover-p);
     border: 1px solid var(--n-popover-border);
     border-radius: var(--ui-radius, 0.5rem);
     background-color: var(--n-popover-bg);

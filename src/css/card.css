@@ -2,6 +2,8 @@
 @layer base {
   :root {
     --n-card-p: 1.25rem;
+    --n-card-p-sm: 1rem;
+    --n-card-p-lg: 1.5rem;
   }
 }
 
@@ -152,6 +154,13 @@
       height: 100%;
       object-fit: cover;
     }
+  }
+
+  .n-card[data-size="sm"] {
+    --n-card-p: var(--n-card-p-sm);
+  }
+  .n-card[data-size="lg"] {
+    --n-card-p: var(--n-card-p-lg);
   }
 
   .n-card-header,

@@ -9,6 +9,7 @@ import {
 } from "vue";
 import FilterBarEditor from "../internal/FilterBarEditor.vue";
 import type {
+  ComponentSize,
   DateRange,
   FilterBarFilter,
   FilterBarProps,
@@ -18,6 +19,7 @@ import type {
   FilterBarView,
   MenuItem,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import { formatDate, parseISO } from "../utils/date";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
@@ -28,6 +30,7 @@ import NPopover from "./NPopover.vue";
 defineOptions({ name: "NFilterBar" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** The filters the user can set */
   filters: { type: Array as PropType<FilterBarFilter[]>, default: () => [] },
   /** Shows the search field */
@@ -358,6 +361,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
 <template>
   <div
     class="n-filter-bar"
+    :data-size="size"
     role="search"
     :aria-label="label"
     :data-disabled="disabled ? '' : undefined"

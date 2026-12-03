@@ -1,6 +1,38 @@
 @source inline("i-lucide-{trending-up,trending-down,minus}");
 
+@layer base {
+  :root {
+    --n-stat-label-fs: 0.875rem;
+    --n-stat-value-fs: 1.875rem;
+    --n-stat-value-lh: 2.25rem;
+    --n-stat-desc-fs: 0.875rem;
+    --n-stat-label-fs-sm: 0.8125rem;
+    --n-stat-value-fs-sm: 1.5rem;
+    --n-stat-value-lh-sm: 2rem;
+    --n-stat-desc-fs-sm: 0.8125rem;
+    --n-stat-label-fs-lg: 1rem;
+    --n-stat-value-fs-lg: 2.25rem;
+    --n-stat-value-lh-lg: 2.5rem;
+    --n-stat-desc-fs-lg: 1rem;
+  }
+}
+
 @layer components {
+  .n-stat {
+    &[data-size="sm"] {
+      --n-stat-label-fs: var(--n-stat-label-fs-sm);
+      --n-stat-value-fs: var(--n-stat-value-fs-sm);
+      --n-stat-value-lh: var(--n-stat-value-lh-sm);
+      --n-stat-desc-fs: var(--n-stat-desc-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-stat-label-fs: var(--n-stat-label-fs-lg);
+      --n-stat-value-fs: var(--n-stat-value-fs-lg);
+      --n-stat-value-lh: var(--n-stat-value-lh-lg);
+      --n-stat-desc-fs: var(--n-stat-desc-fs-lg);
+    }
+  }
+
   .n-stat {
     --n-stat-label: var(--ui-neutral-500);
     --n-stat-desc: var(--ui-neutral-500);
@@ -88,7 +120,7 @@
 
   .n-stat-label {
     color: var(--n-stat-label);
-    font-size: 0.875rem;
+    font-size: var(--n-stat-label-fs);
     font-weight: 500;
     line-height: 1.25rem;
   }
@@ -108,9 +140,9 @@
   }
 
   .n-stat-value {
-    font-size: 1.875rem;
+    font-size: var(--n-stat-value-fs);
     font-weight: 600;
-    line-height: 2.25rem;
+    line-height: var(--n-stat-value-lh);
     font-variant-numeric: tabular-nums;
   }
 
@@ -119,7 +151,7 @@
     align-items: center;
     gap: 0.25rem;
     color: var(--n-stat-desc);
-    font-size: 0.875rem;
+    font-size: var(--n-stat-desc-fs);
     line-height: 1.25rem;
   }
 

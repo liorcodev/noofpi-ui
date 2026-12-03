@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { useId, type PropType } from "vue";
-import type { ButtonIcon, CollapsibleVariant } from "../types";
+import type { ButtonIcon, CollapsibleVariant, ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCollapsible" });
 
 defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** Text of the trigger. The `label` slot replaces it */
   label: { type: String, default: undefined },
   icon: { type: [String, Object] as PropType<ButtonIcon>, default: undefined },
@@ -31,6 +33,7 @@ const panelId = `n-collapsible-panel-${baseId}`;
 <template>
   <div
     class="n-collapsible"
+    :data-size="size"
     :data-variant="variant"
     :data-open="open ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"

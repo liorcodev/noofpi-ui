@@ -4,6 +4,10 @@
     --n-inbox-height: 100%;
     --n-inbox-rail-w: 15rem;
     --n-inbox-list-w: 24rem;
+    --n-inbox-rail-w-sm: 13rem;
+    --n-inbox-list-w-sm: 20rem;
+    --n-inbox-rail-w-lg: 17rem;
+    --n-inbox-list-w-lg: 28rem;
     /* Width the reader keeps while it opens and closes, so its content slides in instead of reflowing */
     --n-inbox-reader-min: 24rem;
     --n-inbox-duration: 0.3s;
@@ -34,6 +38,15 @@
     overflow: hidden;
     background-color: var(--n-inbox-bg);
     color: var(--ui-neutral-900);
+
+    &[data-size="sm"] {
+      --n-inbox-rail-w: var(--n-inbox-rail-w-sm);
+      --n-inbox-list-w: var(--n-inbox-list-w-sm);
+    }
+    &[data-size="lg"] {
+      --n-inbox-rail-w: var(--n-inbox-rail-w-lg);
+      --n-inbox-list-w: var(--n-inbox-list-w-lg);
+    }
 
     @variant dark {
       color: var(--ui-neutral-100);

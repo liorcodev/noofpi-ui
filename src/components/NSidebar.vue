@@ -2,13 +2,15 @@
 import { computed, inject, type PropType } from "vue";
 import { DASHBOARD_KEY } from "../internal/dashboard-context";
 import { useCurrentLocation } from "../internal/current-location";
-import type { HeaderItem, SidebarGroup } from "../types";
+import type { ComponentSize, HeaderItem, SidebarGroup } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NSidebar" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<HeaderItem[]>, default: () => [] },
   groups: { type: Array as PropType<SidebarGroup[]>, default: () => [] },
   border: { type: Boolean, default: true },
@@ -73,6 +75,7 @@ function linkAttrs(item: HeaderItem) {
 <template>
   <nav
     class="n-sidebar"
+    :data-size="size"
     :aria-label="label"
     :data-border="border ? '' : undefined"
     :data-collapsed="rail ? '' : undefined"

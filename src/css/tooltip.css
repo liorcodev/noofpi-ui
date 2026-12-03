@@ -1,6 +1,15 @@
 @layer base {
   :root {
     --n-tooltip-z: 80;
+    --n-tooltip-py: 0.4375rem;
+    --n-tooltip-px: 0.625rem;
+    --n-tooltip-fs: 0.75rem;
+    --n-tooltip-py-sm: 0.3125rem;
+    --n-tooltip-px-sm: 0.5rem;
+    --n-tooltip-fs-sm: 0.6875rem;
+    --n-tooltip-py-lg: 0.5625rem;
+    --n-tooltip-px-lg: 0.75rem;
+    --n-tooltip-fs-lg: 0.875rem;
     --n-tooltip-bg: var(--ui-neutral-900);
     --n-tooltip-fg: var(--ui-neutral-50);
     --n-tooltip-soft: var(--ui-neutral-50);
@@ -32,16 +41,27 @@
     --n-tooltip-fg-current: var(--n-tooltip-fg);
     --n-tooltip-border-current: transparent;
 
+    &[data-size="sm"] {
+      --n-tooltip-py: var(--n-tooltip-py-sm);
+      --n-tooltip-px: var(--n-tooltip-px-sm);
+      --n-tooltip-fs: var(--n-tooltip-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-tooltip-py: var(--n-tooltip-py-lg);
+      --n-tooltip-px: var(--n-tooltip-px-lg);
+      --n-tooltip-fs: var(--n-tooltip-fs-lg);
+    }
+
     position: fixed;
     z-index: var(--n-tooltip-z);
     box-sizing: border-box;
-    padding: 0.4375rem 0.625rem;
+    padding: var(--n-tooltip-py) var(--n-tooltip-px);
     border: 1px solid var(--n-tooltip-border-current);
     border-radius: calc(var(--ui-radius, 0.5rem) - 0.0625rem);
     background-color: var(--n-tooltip-bg-current);
     color: var(--n-tooltip-fg-current);
     box-shadow: var(--n-tooltip-shadow);
-    font-size: 0.75rem;
+    font-size: var(--n-tooltip-fs);
     font-weight: 500;
     line-height: 1.35;
     text-align: start;

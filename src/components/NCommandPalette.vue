@@ -10,13 +10,15 @@ import {
   type PropType,
 } from "vue";
 import { lockScroll, unlockScroll } from "../internal/scroll-lock";
-import type { CommandItem } from "../types";
+import type { CommandItem, ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 import NEmptyState from "./NEmptyState.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCommandPalette" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: {
     type: Array as PropType<readonly CommandItem[]>,
     default: () => [],
@@ -196,6 +198,7 @@ onBeforeUnmount(() => {
         v-if="open"
         :id="`${rootId}-dialog`"
         class="n-command-palette"
+        :data-size="size"
         role="dialog"
         aria-modal="true"
         :aria-label="label"

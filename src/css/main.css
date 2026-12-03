@@ -4,6 +4,8 @@
     --n-main-max-w: 80rem;
     --n-main-px: 1.5rem;
     --n-main-py: 0;
+    --n-main-px-sm: 1rem;
+    --n-main-px-lg: 2rem;
   }
 }
 
@@ -11,6 +13,13 @@
   .n-main {
     box-sizing: border-box;
     padding-block: var(--n-main-py);
+
+    &[data-size="sm"] {
+      --n-main-px: var(--n-main-px-sm);
+    }
+    &[data-size="lg"] {
+      --n-main-px: var(--n-main-px-lg);
+    }
 
     &[data-container] {
       max-width: var(--n-main-max-w);

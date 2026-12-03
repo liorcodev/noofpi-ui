@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch, type PropType } from "vue";
-import type { ButtonColor } from "../types";
+import type { ButtonColor, ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NLoadingIndicator" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** `true` starts the bar, `false` completes it. Left out, it follows the page load */
   loading: { type: Boolean, default: undefined },
   /** Controls the bar from `0` to `100` instead of the automatic trickle */
@@ -84,6 +86,7 @@ onBeforeUnmount(() => {
     <div
       v-if="visible"
       class="n-loading-indicator"
+      :data-size="size"
       :data-color="color"
       role="progressbar"
       aria-valuemin="0"

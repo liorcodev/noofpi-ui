@@ -3,17 +3,20 @@ import { computed, type PropType } from "vue";
 import { useCurrentLocation } from "../internal/current-location";
 import type {
   ButtonIcon,
+  ComponentSize,
   FooterBrandAlign,
   FooterButton,
   FooterColumn,
   FooterCopyrightAlign,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NFooter" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   title: { type: String, default: undefined },
   logo: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
@@ -83,6 +86,7 @@ function buttonAttrs({ to, ...button }: FooterButton) {
 <template>
   <footer
     class="n-footer"
+    :data-size="size"
     :data-brand-align="brandAlign"
     :data-copyright-align="copyrightAlign"
     :data-border="border ? '' : undefined"

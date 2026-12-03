@@ -5,10 +5,13 @@ import {
   FORM_KEY,
   type FieldContext,
 } from "../internal/form-context";
+import type { ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NFormField" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** The field's path in the schema (`"email"`, `"user.email"`); its errors come from the surrounding `NForm` */
   name: { type: String, default: undefined },
   label: { type: String, default: undefined },
@@ -50,7 +53,11 @@ provide(FIELD_KEY, context);
 </script>
 
 <template>
-  <div class="n-field" :data-invalid="invalid ? '' : undefined">
+  <div
+    class="n-field"
+    :data-size="size"
+    :data-invalid="invalid ? '' : undefined"
+  >
     <div
       v-if="label || hint || $slots.label || $slots.hint"
       class="n-field-head"

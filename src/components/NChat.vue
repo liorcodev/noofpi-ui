@@ -19,7 +19,9 @@ import type {
   ChatMessage,
   ChatMessageStatus,
   ChatParticipant,
+  ComponentSize,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NAvatar from "./NAvatar.vue";
 import NButton from "./NButton.vue";
 import NTextarea from "./NTextarea.vue";
@@ -27,6 +29,7 @@ import NTextarea from "./NTextarea.vue";
 defineOptions({ name: "NChat" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** Oldest first */
   messages: {
     type: Array as PropType<ChatMessage[]>,
@@ -470,7 +473,7 @@ defineExpose({ scrollToBottom, focus });
 </script>
 
 <template>
-  <section class="n-chat" :data-color="color">
+  <section class="n-chat" :data-size="size" :data-color="color">
     <header v-if="title || $slots.header" class="n-chat-header">
       <slot name="header">
         <h2 class="n-chat-title">{{ title }}</h2>

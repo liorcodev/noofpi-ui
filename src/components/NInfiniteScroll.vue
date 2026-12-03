@@ -8,12 +8,14 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { InfiniteScrollDirection } from "../types";
+import type { ComponentSize, InfiniteScrollDirection } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NInfiniteScroll" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** Your request is in flight; you own it. Blocks further `load` events */
   loading: { type: Boolean, default: false },
   /** Nothing more to load: stops observing and shows the finished status */
@@ -256,6 +258,7 @@ defineExpose({
   <div
     ref="el"
     class="n-infinite-scroll"
+    :data-size="size"
     :data-direction="direction"
     :data-state="state"
     :data-scroller="ownScroller || undefined"

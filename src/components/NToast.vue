@@ -7,12 +7,19 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { ButtonColor, ButtonIcon, ToastProps } from "../types";
+import type {
+  ButtonColor,
+  ButtonIcon,
+  ComponentSize,
+  ToastProps,
+} from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NToast" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   title: { type: String, default: undefined },
   description: { type: String, default: undefined },
   icon: {
@@ -92,6 +99,7 @@ onBeforeUnmount(stop);
 <template>
   <div
     class="n-toast"
+    :data-size="size"
     :data-color="color"
     :role="color === 'error' || color === 'warning' ? 'alert' : 'status'"
     @mouseenter="pause"

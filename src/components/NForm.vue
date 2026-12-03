@@ -2,15 +2,18 @@
 import { computed, provide, ref, type PropType } from "vue";
 import { FORM_KEY } from "../internal/form-context";
 import type {
+  ComponentSize,
   FormErrors,
   FormIssue,
   FormSchema,
   NoofpiFormLike,
 } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NForm" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** The result of noofpi's `useDoofpiForm(schema, { initial, onSubmit })` */
   form: {
     type: Object as PropType<NoofpiFormLike>,
@@ -91,6 +94,7 @@ defineExpose({ submit, validate, reset, errors });
   <form
     class="n-form"
     novalidate
+    :data-size="size"
     :aria-busy="submitting ? 'true' : undefined"
     :data-invalid="Object.keys(errors).length ? '' : undefined"
     @submit.prevent="submit"

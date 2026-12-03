@@ -6,6 +6,12 @@
     --n-footer-py: 3rem;
     --n-footer-bg: #fff;
     --n-footer-border: var(--ui-neutral-200);
+    --n-footer-fs: 0.875rem;
+    --n-footer-brand-fs: 1.125rem;
+    --n-footer-fs-sm: 0.8125rem;
+    --n-footer-brand-fs-sm: 1rem;
+    --n-footer-fs-lg: 1rem;
+    --n-footer-brand-fs-lg: 1.25rem;
 
     @variant dark {
       --n-footer-bg: var(--ui-neutral-950);
@@ -20,6 +26,15 @@
     container-type: inline-size;
     background-color: var(--n-footer-bg);
     color: var(--ui-neutral-900);
+
+    &[data-size="sm"] {
+      --n-footer-fs: var(--n-footer-fs-sm);
+      --n-footer-brand-fs: var(--n-footer-brand-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-footer-fs: var(--n-footer-fs-lg);
+      --n-footer-brand-fs: var(--n-footer-brand-fs-lg);
+    }
 
     @variant dark {
       color: var(--ui-neutral-100);
@@ -96,7 +111,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 1.125rem;
+      font-size: var(--n-footer-brand-fs);
       font-weight: 600;
       color: inherit;
       text-decoration: none;
@@ -113,7 +128,7 @@
     }
     .n-footer-description {
       margin: 0;
-      font-size: 0.875rem;
+      font-size: var(--n-footer-fs);
       line-height: 1.5;
       color: var(--ui-neutral-600);
 
@@ -136,14 +151,14 @@
     }
     .n-footer-column-title {
       margin: 0 0 0.25rem;
-      font-size: 0.875rem;
+      font-size: var(--n-footer-fs);
       font-weight: 600;
     }
     .n-footer-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.875rem;
+      font-size: var(--n-footer-fs);
       color: var(--ui-neutral-600);
       text-decoration: none;
       transition: color 0.15s;
@@ -205,7 +220,7 @@
     }
     .n-footer-copyright {
       margin: 0;
-      font-size: 0.875rem;
+      font-size: var(--n-footer-fs);
       color: var(--ui-neutral-500);
     }
   }

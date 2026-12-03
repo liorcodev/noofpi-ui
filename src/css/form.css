@@ -21,6 +21,30 @@
     --n-check-fs-sm: 0.8125rem;
     --n-check-size-lg: 1.25rem;
     --n-check-fs-lg: 1rem;
+
+    --n-field-fs: 0.875rem;
+    --n-field-help-fs: 0.8125rem;
+    --n-field-fs-sm: 0.8125rem;
+    --n-field-help-fs-sm: 0.75rem;
+    --n-field-fs-lg: 1rem;
+    --n-field-help-fs-lg: 0.875rem;
+
+    --n-auth-w: 24rem;
+    --n-auth-icon-fs: 2rem;
+    --n-auth-title-fs: 1.25rem;
+    --n-auth-fs: 0.875rem;
+    --n-auth-w-sm: 21rem;
+    --n-auth-icon-fs-sm: 1.75rem;
+    --n-auth-title-fs-sm: 1.125rem;
+    --n-auth-fs-sm: 0.8125rem;
+    --n-auth-w-lg: 28rem;
+    --n-auth-icon-fs-lg: 2.5rem;
+    --n-auth-title-fs-lg: 1.5rem;
+    --n-auth-fs-lg: 1rem;
+
+    --n-form-gap: 1rem;
+    --n-form-gap-sm: 0.75rem;
+    --n-form-gap-lg: 1.25rem;
   }
 }
 
@@ -50,14 +74,30 @@
   .n-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--n-form-gap);
+
+    &[data-size="sm"] {
+      --n-form-gap: var(--n-form-gap-sm);
+    }
+    &[data-size="lg"] {
+      --n-form-gap: var(--n-form-gap-lg);
+    }
   }
 
   .n-field {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-    font-size: 0.875rem;
+    font-size: var(--n-field-fs);
+
+    &[data-size="sm"] {
+      --n-field-fs: var(--n-field-fs-sm);
+      --n-field-help-fs: var(--n-field-help-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-field-fs: var(--n-field-fs-lg);
+      --n-field-help-fs: var(--n-field-help-fs-lg);
+    }
   }
 
   .n-field-head {
@@ -79,12 +119,12 @@
   .n-field-hint,
   .n-field-description,
   .n-field-help {
-    font-size: 0.8125rem;
+    font-size: var(--n-field-help-fs);
     color: var(--ui-neutral-500);
   }
 
   .n-field-error {
-    font-size: 0.8125rem;
+    font-size: var(--n-field-help-fs);
     color: var(--ui-error-600);
 
     @variant dark {
@@ -648,8 +688,21 @@
 
   .n-auth {
     width: 100%;
-    max-width: 24rem;
+    max-width: var(--n-auth-w);
     gap: 1.25rem;
+
+    &[data-size="sm"] {
+      --n-auth-w: var(--n-auth-w-sm);
+      --n-auth-icon-fs: var(--n-auth-icon-fs-sm);
+      --n-auth-title-fs: var(--n-auth-title-fs-sm);
+      --n-auth-fs: var(--n-auth-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-auth-w: var(--n-auth-w-lg);
+      --n-auth-icon-fs: var(--n-auth-icon-fs-lg);
+      --n-auth-title-fs: var(--n-auth-title-fs-lg);
+      --n-auth-fs: var(--n-auth-fs-lg);
+    }
   }
 
   .n-auth-header {
@@ -661,19 +714,19 @@
   }
 
   .n-auth-icon {
-    font-size: 2rem;
+    font-size: var(--n-auth-icon-fs);
     color: var(--ui-primary-500);
   }
 
   .n-auth-title {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: var(--n-auth-title-fs);
     font-weight: 600;
   }
 
   .n-auth-description {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--n-auth-fs);
     color: var(--ui-neutral-500);
   }
 
@@ -725,7 +778,7 @@
     margin: 0;
     padding: 0.5rem 0.75rem;
     border-radius: var(--ui-radius, 0.5rem);
-    font-size: 0.875rem;
+    font-size: var(--n-auth-fs);
     color: var(--ui-error-700);
     background-color: var(--ui-error-50);
 
@@ -741,7 +794,7 @@
 
   .n-auth-footer {
     text-align: center;
-    font-size: 0.875rem;
+    font-size: var(--n-auth-fs);
     color: var(--ui-neutral-500);
   }
 }

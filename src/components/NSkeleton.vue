@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, type PropType } from "vue";
-import type { SkeletonProps, SkeletonShape } from "../types";
+import type { ComponentSize, SkeletonProps, SkeletonShape } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NSkeleton" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   as: {
     type: [String, Object, Function] as PropType<SkeletonProps["as"]>,
     default: "div",
@@ -34,6 +36,7 @@ const count = computed(() =>
   <component
     :is="as"
     class="n-skeleton"
+    :data-size="size"
     :data-shape="shape"
     :data-animated="animated ? '' : undefined"
     :style="style"

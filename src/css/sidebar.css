@@ -5,6 +5,18 @@
     --n-sidebar-collapsed-w: 4rem;
     --n-sidebar-bg: #fff;
     --n-sidebar-border: var(--ui-neutral-200);
+    --n-sidebar-fs: 0.875rem;
+    --n-sidebar-label-fs: 0.75rem;
+    --n-sidebar-link-py: 0.5rem;
+    --n-sidebar-link-px: 0.75rem;
+    --n-sidebar-fs-sm: 0.8125rem;
+    --n-sidebar-label-fs-sm: 0.6875rem;
+    --n-sidebar-link-py-sm: 0.375rem;
+    --n-sidebar-link-px-sm: 0.625rem;
+    --n-sidebar-fs-lg: 1rem;
+    --n-sidebar-label-fs-lg: 0.8125rem;
+    --n-sidebar-link-py-lg: 0.625rem;
+    --n-sidebar-link-px-lg: 0.875rem;
 
     @variant dark {
       --n-sidebar-bg: var(--ui-neutral-950);
@@ -28,6 +40,19 @@
     background-color: var(--n-sidebar-bg);
     color: var(--ui-neutral-900);
     transition: width 0.2s;
+
+    &[data-size="sm"] {
+      --n-sidebar-fs: var(--n-sidebar-fs-sm);
+      --n-sidebar-label-fs: var(--n-sidebar-label-fs-sm);
+      --n-sidebar-link-py: var(--n-sidebar-link-py-sm);
+      --n-sidebar-link-px: var(--n-sidebar-link-px-sm);
+    }
+    &[data-size="lg"] {
+      --n-sidebar-fs: var(--n-sidebar-fs-lg);
+      --n-sidebar-label-fs: var(--n-sidebar-label-fs-lg);
+      --n-sidebar-link-py: var(--n-sidebar-link-py-lg);
+      --n-sidebar-link-px: var(--n-sidebar-link-px-lg);
+    }
 
     @variant dark {
       color: var(--ui-neutral-100);
@@ -85,7 +110,7 @@
     .n-sidebar-group-label {
       margin: 0 0 0.25rem;
       padding-inline: 0.75rem;
-      font-size: 0.75rem;
+      font-size: var(--n-sidebar-label-fs);
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -96,9 +121,9 @@
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      padding: 0.5rem 0.75rem;
+      padding: var(--n-sidebar-link-py) var(--n-sidebar-link-px);
       border-radius: var(--ui-radius, 0.5rem);
-      font-size: 0.875rem;
+      font-size: var(--n-sidebar-fs);
       font-weight: 500;
       white-space: nowrap;
       color: var(--ui-neutral-600);

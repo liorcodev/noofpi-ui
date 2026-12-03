@@ -13,18 +13,21 @@ import { DASHBOARD_KEY } from "../internal/dashboard-context";
 import { useCurrentLocation } from "../internal/current-location";
 import type {
   ButtonIcon,
+  ComponentSize,
   HeaderBreakpoint,
   HeaderButton,
   HeaderItem,
   HeaderNavAlign,
   HeaderShadow,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NHeader" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   title: { type: String, default: undefined },
   logo: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
@@ -172,6 +175,7 @@ onBeforeUnmount(() => {
   <header
     ref="root"
     class="n-header"
+    :data-size="size"
     :data-shadow="shadowSize"
     :data-sticky="sticky ? '' : undefined"
     :data-border="border ? '' : undefined"

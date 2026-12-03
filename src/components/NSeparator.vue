@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { computed, useSlots, type PropType } from "vue";
 import type {
+  ComponentSize,
   SeparatorAlign,
   SeparatorOrientation,
   SeparatorVariant,
 } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NSeparator" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   orientation: {
     type: String as PropType<SeparatorOrientation>,
     default: "horizontal",
@@ -29,6 +32,7 @@ const labeled = computed(() => Boolean(props.label) || Boolean(slots.default));
 <template>
   <div
     class="n-separator"
+    :data-size="size"
     :role="decorative ? 'none' : 'separator'"
     :aria-orientation="
       decorative || orientation === 'horizontal' ? undefined : 'vertical'

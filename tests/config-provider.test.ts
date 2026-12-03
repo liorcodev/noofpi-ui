@@ -11,6 +11,25 @@ import {
   NCheckboxGroup,
   NConfigProvider,
   NFileUpload,
+  NFooter,
+  NFormField,
+  NHeader,
+  NSidebar,
+  NStat,
+  NCollapsible,
+  NToast,
+  NCard,
+  NSeparator,
+  NSkeleton,
+  NFileExplorer,
+  NFilterBar,
+  NChat,
+  NInbox,
+  NHeroPage,
+  NCarousel,
+  NMain,
+  NForm,
+  NInfiniteScroll,
   NInput,
   NRadioGroup,
   NSelect,
@@ -38,6 +57,33 @@ describe("NConfigProvider", () => {
   it("keeps an explicit size", () => {
     const wrapper = inProvider("sm", h(NBadge, { label: "A", size: "lg" }));
     expect(wrapper.find("span").attributes("data-size")).toBe("lg");
+  });
+
+  it("sets the default size of the header", () => {
+    expect(
+      inProvider("sm", h(NHeader, { title: "App" }))
+        .find("header")
+        .attributes("data-size"),
+    ).toBe("sm");
+  });
+
+  it("sets the default size of the sidebar, footer, form field, command palette, collapsible and stat", () => {
+    const wrapper = inProvider("lg", [
+      h(NSidebar),
+      h(NFooter, { copyright: "c" }),
+      h(NFormField, { label: "L" }),
+      h(NCollapsible, { label: "C" }),
+      h(NStat, { label: "S", value: 1 }),
+    ]);
+    for (const selector of [
+      ".n-sidebar",
+      ".n-footer",
+      ".n-field",
+      ".n-collapsible",
+      ".n-stat",
+    ]) {
+      expect(wrapper.find(selector).attributes("data-size")).toBe("lg");
+    }
   });
 
   it("sets the default size of the other sized components", () => {
@@ -74,6 +120,41 @@ describe("NConfigProvider", () => {
         .find(".n-checkbox")
         .attributes("data-size"),
     ).toBe("sm");
+  });
+
+  it("sets the default size of the remaining components", () => {
+    const wrapper = inProvider("sm", [
+      h(NToast, { title: "T" }),
+      h(NCard),
+      h(NSeparator),
+      h(NSkeleton),
+      h(NFileExplorer),
+      h(NFilterBar),
+      h(NChat),
+      h(NInbox),
+      h(NHeroPage, { title: "H" }),
+      h(NCarousel),
+      h(NMain),
+      h(NForm),
+      h(NInfiniteScroll),
+    ]);
+    for (const selector of [
+      ".n-toast",
+      ".n-card",
+      ".n-separator",
+      ".n-skeleton",
+      ".n-file-explorer",
+      ".n-filter-bar",
+      ".n-chat",
+      ".n-inbox",
+      ".n-hero-page",
+      ".n-carousel",
+      ".n-main",
+      ".n-form",
+      ".n-infinite-scroll",
+    ]) {
+      expect(wrapper.find(selector).attributes("data-size")).toBe("sm");
+    }
   });
 
   it("sets the default size of the form controls", () => {

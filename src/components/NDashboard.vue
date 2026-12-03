@@ -9,11 +9,13 @@ import {
   type PropType,
 } from "vue";
 import { DASHBOARD_KEY } from "../internal/dashboard-context";
-import type { DashboardBreakpoint } from "../types";
+import type { ComponentSize, DashboardBreakpoint } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NDashboard" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   breakpoint: {
     type: String as PropType<DashboardBreakpoint>,
     default: "lg",
@@ -78,6 +80,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="n-dashboard"
+    :data-size="size"
     :data-breakpoint="breakpoint"
     :data-open="open ? '' : undefined"
   >

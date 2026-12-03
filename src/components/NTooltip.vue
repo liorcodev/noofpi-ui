@@ -12,14 +12,17 @@ import {
 } from "vue";
 import type {
   ButtonColor,
+  ComponentSize,
   TooltipPlacement,
   TooltipProps,
   TooltipVariant,
 } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NTooltip" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   text: { type: String, default: undefined },
   placement: {
     type: String as PropType<TooltipPlacement>,
@@ -237,6 +240,7 @@ onBeforeUnmount(() => {
         ref="panel"
         class="n-tooltip"
         role="tooltip"
+        :data-size="size"
         :data-color="color"
         :data-variant="variant"
         :data-placement="resolvedPlacement"

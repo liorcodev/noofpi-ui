@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { computed, useSlots, type PropType } from "vue";
-import type { ButtonColor, ButtonIcon, StatProps, StatTrend } from "../types";
+import type {
+  ButtonColor,
+  ButtonIcon,
+  ComponentSize,
+  StatProps,
+  StatTrend,
+} from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NStat" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   as: {
     type: [String, Object, Function] as PropType<StatProps["as"]>,
     default: "div",
@@ -34,7 +42,13 @@ const trendIcon = computed(() =>
 </script>
 
 <template>
-  <component :is="as" class="n-stat" :data-color="color" :data-trend="trend">
+  <component
+    :is="as"
+    class="n-stat"
+    :data-size="size"
+    :data-color="color"
+    :data-trend="trend"
+  >
     <div v-if="label || slots.label || icon || slots.icon" class="n-stat-head">
       <span v-if="label || slots.label" class="n-stat-label">
         <slot name="label">{{ label }}</slot>

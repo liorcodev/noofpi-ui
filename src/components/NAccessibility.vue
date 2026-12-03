@@ -17,7 +17,9 @@ import {
   type AccessibilityPlacement,
   type AccessibilitySettings,
   type AccessibilityToggle,
+  type ComponentSize,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import {
   ACCESSIBILITY_LABELS,
   applyAccessibilitySettings,
@@ -32,6 +34,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NAccessibility", inheritAttrs: false });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   features: {
     type: Array as PropType<AccessibilityFeature[]>,
     default: () => ["fontSize", "contrast", ...ACCESSIBILITY_TOGGLES],
@@ -225,7 +228,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="n-accessibility" :data-placement="placement">
+  <div class="n-accessibility" :data-size="size" :data-placement="placement">
     <a v-if="skipTo" class="n-accessibility-skip" :href="skipTo" @click="skip">
       {{ text.skip }}
     </a>

@@ -75,5 +75,12 @@
     flex-shrink: 0;
     font-size: 0.8125rem;
     line-height: 1;
+
+    .n-separator[data-size="sm"] & {
+      font-size: 0.75rem;
+    }
+    .n-separator[data-size="lg"] & {
+      font-size: 0.9375rem;
+    }
   }
 }

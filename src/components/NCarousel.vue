@@ -7,12 +7,14 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { ButtonColor, CarouselItem } from "../types";
+import type { ButtonColor, CarouselItem, ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCarousel" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<CarouselItem[]>, default: () => [] },
   perView: { type: Number, default: 1 },
   gap: { type: String, default: "1rem" },
@@ -210,6 +212,7 @@ const style = computed(() => ({
   <div
     class="n-carousel"
     role="region"
+    :data-size="size"
     aria-roledescription="carousel"
     :aria-label="label"
     :data-color="color"

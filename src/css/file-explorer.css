@@ -4,6 +4,20 @@
 @layer base {
   :root {
     --n-file-explorer-nav-w: 15rem;
+    --n-file-explorer-fs: 0.875rem;
+    --n-file-explorer-small-fs: 0.75rem;
+    --n-file-explorer-row-h: 3.25rem;
+    --n-file-explorer-row-py: 0.5rem;
+    --n-file-explorer-nav-w-sm: 13rem;
+    --n-file-explorer-fs-sm: 0.8125rem;
+    --n-file-explorer-small-fs-sm: 0.6875rem;
+    --n-file-explorer-row-h-sm: 2.75rem;
+    --n-file-explorer-row-py-sm: 0.375rem;
+    --n-file-explorer-nav-w-lg: 17rem;
+    --n-file-explorer-fs-lg: 1rem;
+    --n-file-explorer-small-fs-lg: 0.875rem;
+    --n-file-explorer-row-h-lg: 3.75rem;
+    --n-file-explorer-row-py-lg: 0.625rem;
     --n-file-explorer-bg: #fff;
     --n-file-explorer-nav-bg: var(--ui-neutral-50);
     --n-file-explorer-border: var(--ui-neutral-200);
@@ -43,6 +57,23 @@
 }
 
 @layer components {
+  .n-file-explorer {
+    &[data-size="sm"] {
+      --n-file-explorer-nav-w: var(--n-file-explorer-nav-w-sm);
+      --n-file-explorer-fs: var(--n-file-explorer-fs-sm);
+      --n-file-explorer-small-fs: var(--n-file-explorer-small-fs-sm);
+      --n-file-explorer-row-h: var(--n-file-explorer-row-h-sm);
+      --n-file-explorer-row-py: var(--n-file-explorer-row-py-sm);
+    }
+    &[data-size="lg"] {
+      --n-file-explorer-nav-w: var(--n-file-explorer-nav-w-lg);
+      --n-file-explorer-fs: var(--n-file-explorer-fs-lg);
+      --n-file-explorer-small-fs: var(--n-file-explorer-small-fs-lg);
+      --n-file-explorer-row-h: var(--n-file-explorer-row-h-lg);
+      --n-file-explorer-row-py: var(--n-file-explorer-row-py-lg);
+    }
+  }
+
   .n-file-explorer {
     position: relative;
     display: grid;
@@ -107,7 +138,7 @@
     background: none;
     color: inherit;
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--n-file-explorer-fs);
     font-weight: 500;
     text-align: start;
     cursor: pointer;
@@ -185,7 +216,7 @@
     background: none;
     color: var(--n-file-explorer-muted);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--n-file-explorer-fs);
     text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
@@ -345,15 +376,15 @@
     padding: 0.375rem 0.75rem;
     border-bottom: 1px solid var(--n-file-explorer-border);
     color: var(--n-file-explorer-muted);
-    font-size: 0.75rem;
+    font-size: var(--n-file-explorer-small-fs);
     font-weight: 600;
   }
 
   .n-file-explorer-item {
     position: relative;
-    min-height: 3.25rem;
+    min-height: var(--n-file-explorer-row-h);
     box-sizing: border-box;
-    padding: 0.5rem 0.75rem;
+    padding: var(--n-file-explorer-row-py) 0.75rem;
     border-bottom: 1px solid var(--n-file-explorer-border);
     cursor: default;
     outline: none;
@@ -419,7 +450,7 @@
   }
 
   .n-file-explorer-label {
-    font-size: 0.875rem;
+    font-size: var(--n-file-explorer-fs);
     font-weight: 500;
   }
 
@@ -427,7 +458,7 @@
   .n-file-explorer-size,
   .n-file-explorer-modified {
     color: var(--n-file-explorer-muted);
-    font-size: 0.75rem;
+    font-size: var(--n-file-explorer-small-fs);
   }
 
   .n-file-explorer-rename {

@@ -1,3 +1,17 @@
+@layer base {
+  :root {
+    --n-hero-page-eyebrow-fs: 0.875rem;
+    --n-hero-page-title-fs: clamp(2rem, 5vw, 3.5rem);
+    --n-hero-page-desc-fs: clamp(1rem, 2vw, 1.25rem);
+    --n-hero-page-eyebrow-fs-sm: 0.8125rem;
+    --n-hero-page-title-fs-sm: clamp(1.5rem, 4vw, 2.5rem);
+    --n-hero-page-desc-fs-sm: clamp(0.875rem, 1.6vw, 1rem);
+    --n-hero-page-eyebrow-fs-lg: 1rem;
+    --n-hero-page-title-fs-lg: clamp(2.5rem, 6vw, 4.5rem);
+    --n-hero-page-desc-fs-lg: clamp(1.125rem, 2.4vw, 1.5rem);
+  }
+}
+
 @layer components {
   .n-hero-page {
     --n-hero-page-gap: 2.5rem;
@@ -18,6 +32,17 @@
     padding-block: clamp(2.5rem, 8vw, 6rem);
     padding-inline: 1rem;
     text-align: center;
+
+    &[data-size="sm"] {
+      --n-hero-page-eyebrow-fs: var(--n-hero-page-eyebrow-fs-sm);
+      --n-hero-page-title-fs: var(--n-hero-page-title-fs-sm);
+      --n-hero-page-desc-fs: var(--n-hero-page-desc-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-hero-page-eyebrow-fs: var(--n-hero-page-eyebrow-fs-lg);
+      --n-hero-page-title-fs: var(--n-hero-page-title-fs-lg);
+      --n-hero-page-desc-fs: var(--n-hero-page-desc-fs-lg);
+    }
 
     &[data-layout="horizontal"] {
       @media (min-width: 48rem) {
@@ -57,7 +82,7 @@
 
   .n-hero-page-eyebrow {
     color: var(--n-hero-page-eyebrow);
-    font-size: 0.875rem;
+    font-size: var(--n-hero-page-eyebrow-fs);
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -65,7 +90,7 @@
 
   .n-hero-page-title {
     margin: 0;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: var(--n-hero-page-title-fs);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -75,7 +100,7 @@
   .n-hero-page-description {
     margin: 0;
     color: var(--n-hero-page-desc);
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: var(--n-hero-page-desc-fs);
     line-height: 1.6;
     text-wrap: pretty;
   }

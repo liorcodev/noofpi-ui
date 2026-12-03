@@ -94,6 +94,8 @@ export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
 export type HeroPageLayout = (typeof HERO_PAGE_LAYOUTS)[number];
 
 export interface HeroPageProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Element or component to render, e.g. `"header"`. Default: `"section"` */
   as?: string | Component;
   /** Small text above the title */
@@ -171,6 +173,8 @@ export interface CarouselItem {
 }
 
 export interface CarouselProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Index of the first visible slide, starting at `0` (`v-model`) */
   modelValue?: number;
   /** Slides to show. Use the `slide` slot for custom content */
@@ -372,6 +376,8 @@ export const CARD_VARIANTS = ["outline", "solid", "soft", "subtle"] as const;
 export type CardVariant = (typeof CARD_VARIANTS)[number];
 
 export interface CardProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Element or component to render, e.g. `"article"` or `NoofpiLink`. Default: `"div"` */
   as?: string | Component;
   /** Default: `"outline"` */
@@ -417,6 +423,8 @@ export interface CommandItem {
 }
 
 export interface CommandPaletteProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   items?: readonly CommandItem[];
   placeholder?: string;
   label?: string;
@@ -466,6 +474,8 @@ export const STAT_TRENDS = ["up", "down", "neutral"] as const;
 export type StatTrend = (typeof STAT_TRENDS)[number];
 
 export interface StatProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Element or component to render, e.g. `"article"` or `NoofpiLink`. Default: `"div"` */
   as?: string | Component;
   label?: string;
@@ -535,6 +545,8 @@ export const SKELETON_SHAPES = ["text", "rect", "circle"] as const;
 export type SkeletonShape = (typeof SKELETON_SHAPES)[number];
 
 export interface SkeletonProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Element or component to render, e.g. `"li"`. Default: `"div"` */
   as?: string | Component;
   /** Default: `"rect"` */
@@ -552,6 +564,8 @@ export interface SkeletonProps {
 }
 
 export interface LoadingIndicatorProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** `true` starts the bar, `false` completes it. Left out, it follows the page load */
   loading?: boolean;
   /** Controls the bar from `0` to `100` instead of the automatic trickle */
@@ -753,6 +767,8 @@ export interface HeaderButton extends ButtonProps {
 }
 
 export interface HeaderProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Brand text next to the logo */
   title?: string;
   /** Logo icon: an Iconify class, other class name, or a Vue component. Use the `logo` slot for an image */
@@ -796,6 +812,8 @@ export const DASHBOARD_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
 export type DashboardBreakpoint = (typeof DASHBOARD_BREAKPOINTS)[number];
 
 export interface DashboardProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Width from which the sidebar is always visible instead of opened by the header's button. Default: `"lg"` */
   breakpoint?: DashboardBreakpoint;
   /** Mobile sidebar state (`v-model:open`) */
@@ -809,6 +827,8 @@ export interface SidebarGroup {
 }
 
 export interface SidebarProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Links shown first, without a heading */
   items?: HeaderItem[];
   /** Links under headings */
@@ -835,6 +855,8 @@ export const INBOX_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
 export type InboxBreakpoint = (typeof INBOX_BREAKPOINTS)[number];
 
 export interface InboxProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Whether a message is open (`v-model:open`). The list fills the inbox until one is, then the reader opens next to it. Default: `false` */
   open?: boolean;
   /** Whether the reader takes over the whole width, hiding the list (`v-model:expanded`). Closing the message resets it. Default: `false` */
@@ -882,6 +904,8 @@ export interface FooterColumn {
 export type FooterButton = HeaderButton;
 
 export interface FooterProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Brand text next to the logo */
   title?: string;
   /** Logo icon: an Iconify class, other class name, or a Vue component. Use the `brand` slot for an image */
@@ -939,6 +963,8 @@ export interface NoofpiFormLike {
 }
 
 export interface FormProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** The result of `useDoofpiForm(schema, { initial, onSubmit })` */
   form?: NoofpiFormLike;
   /** A Zod schema validated against `state` on submit. Ignored with `form` */
@@ -1310,6 +1336,8 @@ export const COLLAPSIBLE_VARIANTS = ["plain", "outline"] as const;
 export type CollapsibleVariant = (typeof COLLAPSIBLE_VARIANTS)[number];
 
 export interface CollapsibleProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Text of the trigger */
   label?: string;
   icon?: ButtonIcon;
@@ -1330,6 +1358,8 @@ export const SEPARATOR_VARIANTS = ["solid", "dashed", "dotted"] as const;
 export type SeparatorVariant = (typeof SEPARATOR_VARIANTS)[number];
 
 export interface SeparatorProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Default: `"horizontal"` */
   orientation?: SeparatorOrientation;
   /** Text shown in the line. The default slot replaces it */
@@ -1426,6 +1456,8 @@ export interface FileItem {
  * `create-folder`) is an event, and you apply it to the `items` you pass in.
  */
 export interface FileExplorerProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** The top level files and folders */
   items?: FileItem[];
   /** The open folder (`v-model:current`). `undefined` is the top level */
@@ -1512,6 +1544,8 @@ export type ToastAction = ButtonProps & {
 };
 
 export interface ToastProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   title?: string;
   description?: string;
   /** Leading icon */
@@ -1628,6 +1662,8 @@ export type PopoverPlacement = (typeof POPOVER_PLACEMENTS)[number];
 export type PopoverTrigger = (typeof POPOVER_TRIGGERS)[number];
 
 export interface PopoverProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Preferred placement. Flips and shifts to stay inside the viewport. Default: `"bottom-start"` */
   placement?: PopoverPlacement;
   /** How the popover opens. Default: `"click"` */
@@ -1661,6 +1697,8 @@ export type TooltipPlacement = (typeof TOOLTIP_PLACEMENTS)[number];
 export type TooltipVariant = (typeof TOOLTIP_VARIANTS)[number];
 
 export interface TooltipProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Tooltip text. The `content` slot replaces it */
   text?: string;
   /** Preferred side. Flips to the opposite side when needed. Default: `"top"` */
@@ -1929,6 +1967,8 @@ export type AccessibilityLabel =
 export type AccessibilityLabels = Record<AccessibilityLabel, string>;
 
 export interface AccessibilityProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Open state of the menu (`v-model:open`) */
   open?: boolean;
   /** Current adjustments (`v-model:settings`). They are also applied to the page (as `data-n-a11y-*` attributes on `<html>`) */
@@ -2047,6 +2087,8 @@ export interface ChatMessage {
 }
 
 export interface ChatProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Oldest first */
   messages?: ChatMessage[];
   /** Senders by id. Unknown senders show their id */
@@ -2191,6 +2233,8 @@ export type InfiniteScrollDirection =
   (typeof INFINITE_SCROLL_DIRECTIONS)[number];
 
 export interface InfiniteScrollProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Your request is in flight; you own it. Blocks further `load` events and shows the loading status. Default: `false` */
   loading?: boolean;
   /** There is nothing more to load: stops observing and shows the finished status. Default: `false` */
@@ -2485,6 +2529,8 @@ export interface FilterBarView {
 }
 
 export interface FilterBarProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** The search, the filters and the sort (`v-model`). It is never mutated, a new object is emitted */
   modelValue?: FilterBarValue;
   /** The filters the user can set */

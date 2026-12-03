@@ -2,6 +2,13 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.11.1] - 2026-12-03
+
+### Added
+
+- `size` (`"sm"`, `"md"` or `"lg"`, default `"md"`) on `NHeader`, `NSidebar`, `NFooter`, `NFormField`, `NCommandPalette`, `NCollapsible` and `NStat`, which follow the global default size too. `NHeader` sets the height of the bar, the font size of the brand and the links, and the padding of the links (the hover box) through `--n-header-{h,brand-fs,link-fs,link-py,link-px}-sm` and `-lg`. The others get `-sm` and `-lg` tokens next to their own: `--n-sidebar-{fs,label-fs,link-py,link-px}`, `--n-footer-{fs,brand-fs}`, `--n-field-{fs,help-fs}`, `--n-command-{input-fs,item-py,item-px,label-fs,desc-fs}`, `--n-collapsible-{py,fs,content-fs}` and `--n-stat-{label-fs,value-fs,value-lh,desc-fs}`.
+- `size` on every remaining component that has text, rows or padding: `NToast` (per toast, `toast.add({ size })`), `NTooltip`, `NPopover`, `NCard`, `NSeparator`, `NSkeleton`, `NLoadingIndicator`, `NInfiniteScroll`, `NCarousel`, `NHeroPage`, `NMain`, `NForm`, `NAuthForm` (also passed to its fields and buttons), `NDashboard`, `NInbox`, `NChat`, `NFileExplorer`, `NFilterBar` and `NAccessibility`. Each has `-sm` and `-lg` tokens next to its own, for example `--n-toast-{p,fs,lh}`, `--n-tooltip-{py,px,fs}`, `--n-card-p`, `--n-chat-{fs,lh,small-fs,bubble-py,bubble-px}`, `--n-file-explorer-{fs,small-fs,row-h,row-py,nav-w}` and `--n-filter-bar-{fs,chip-fs,chip-h}`. `NIcon`, `NBlobs`, `NShapes` and `NQRCode` have no size: an icon takes the font size around it, the shapes are decorative and a QR code is in pixels.
+
 ## [1.11.0] - 2026-12-03
 
 ### Added

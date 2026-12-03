@@ -4,10 +4,12 @@ import type {
   AuthField,
   AuthProvider,
   ButtonIcon,
+  ComponentSize,
   FormErrors,
   FormSchema,
   NoofpiFormLike,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NCheckbox from "./NCheckbox.vue";
 import NForm from "./NForm.vue";
@@ -18,6 +20,7 @@ import NInput from "./NInput.vue";
 defineOptions({ name: "NAuthForm" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** The inputs, in order: `{ name: "email", type: "email", label: "Email" }` */
   fields: { type: Array as PropType<readonly AuthField[]>, required: true },
   title: { type: String, default: undefined },
@@ -90,6 +93,7 @@ watch(
   <NForm
     ref="formRef"
     class="n-auth"
+    :data-size="size"
     :form="form"
     :schema="schema ?? passthrough"
     :state="values"
@@ -114,6 +118,7 @@ watch(
           <NButton
             v-for="provider in providers"
             :key="provider.label"
+            :size="size"
             variant="outline"
             color="neutral"
             block
@@ -131,6 +136,7 @@ watch(
       <NFormField
         v-for="field in fields"
         :key="field.name"
+        :size="size"
         :name="field.name"
         :label="field.type === 'checkbox' ? undefined : field.label"
         :description="field.description"
@@ -140,12 +146,14 @@ watch(
         <template #default>
           <NCheckbox
             v-if="field.type === 'checkbox'"
+            :size="size"
             v-model="values[field.name] as boolean"
             :name="field.name"
             :label="field.label"
           />
           <NInput
             v-else
+            :size="size"
             :model-value="values[field.name] as string"
             :type="inputType(field)"
             :name="field.name"
@@ -184,6 +192,7 @@ watch(
 
       <NButton
         type="submit"
+        :size="size"
         block
         :label="submitLabel"
         :loading="loading || submitting"

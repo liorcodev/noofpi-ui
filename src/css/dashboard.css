@@ -2,6 +2,8 @@
 @layer base {
   :root {
     --n-dashboard-p: 1.5rem;
+    --n-dashboard-p-sm: 1rem;
+    --n-dashboard-p-lg: 2rem;
     --n-dashboard-bg: var(--ui-neutral-50);
     --n-dashboard-backdrop: rgb(0 0 0 / 0.4);
 
@@ -20,6 +22,13 @@
     height: 100dvh;
     background-color: var(--n-dashboard-bg);
     color: var(--ui-neutral-900);
+
+    &[data-size="sm"] {
+      --n-dashboard-p: var(--n-dashboard-p-sm);
+    }
+    &[data-size="lg"] {
+      --n-dashboard-p: var(--n-dashboard-p-lg);
+    }
 
     @variant dark {
       color: var(--ui-neutral-100);

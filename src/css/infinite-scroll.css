@@ -2,6 +2,11 @@
 @layer base {
   :root {
     --n-infinite-scroll-status-py: 1rem;
+    --n-infinite-scroll-fs: 0.875rem;
+    --n-infinite-scroll-status-py-sm: 0.75rem;
+    --n-infinite-scroll-fs-sm: 0.8125rem;
+    --n-infinite-scroll-status-py-lg: 1.25rem;
+    --n-infinite-scroll-fs-lg: 1rem;
     --n-infinite-scroll-gap: 0.5rem;
   }
 }
@@ -56,7 +61,7 @@
     justify-content: center;
     gap: var(--n-infinite-scroll-gap);
     padding-block: var(--n-infinite-scroll-status-py);
-    font-size: 0.875rem;
+    font-size: var(--n-infinite-scroll-fs);
     color: var(--n-infinite-scroll-text);
 
     /* Keeps the live region in the page, only collapsing its space */

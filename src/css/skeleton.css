@@ -2,6 +2,15 @@
 @layer base {
   :root {
     --n-skeleton-bg: var(--ui-neutral-200);
+    --n-skeleton-rect-h: 1rem;
+    --n-skeleton-line-h: 0.875rem;
+    --n-skeleton-circle: 2.5rem;
+    --n-skeleton-rect-h-sm: 0.875rem;
+    --n-skeleton-line-h-sm: 0.75rem;
+    --n-skeleton-circle-sm: 2rem;
+    --n-skeleton-rect-h-lg: 1.25rem;
+    --n-skeleton-line-h-lg: 1rem;
+    --n-skeleton-circle-lg: 3rem;
 
     @variant dark {
       --n-skeleton-bg: var(--ui-neutral-800);
@@ -15,14 +24,28 @@
     box-sizing: border-box;
     min-width: 0;
 
+    &[data-size="sm"] {
+      --n-skeleton-rect-h: var(--n-skeleton-rect-h-sm);
+      --n-skeleton-line-h: var(--n-skeleton-line-h-sm);
+      --n-skeleton-circle: var(--n-skeleton-circle-sm);
+    }
+    &[data-size="lg"] {
+      --n-skeleton-rect-h: var(--n-skeleton-rect-h-lg);
+      --n-skeleton-line-h: var(--n-skeleton-line-h-lg);
+      --n-skeleton-circle: var(--n-skeleton-circle-lg);
+    }
+
     &[data-shape="rect"] {
       width: var(--n-skeleton-w, 100%);
-      height: var(--n-skeleton-h, 1rem);
+      height: var(--n-skeleton-h, var(--n-skeleton-rect-h));
       border-radius: calc(var(--ui-radius, 0.5rem) * 0.75);
     }
 
     &[data-shape="circle"] {
-      --n-skeleton-size: var(--n-skeleton-w, var(--n-skeleton-h, 2.5rem));
+      --n-skeleton-size: var(
+        --n-skeleton-w,
+        var(--n-skeleton-h, var(--n-skeleton-circle))
+      );
       flex-shrink: 0;
       width: var(--n-skeleton-size);
       height: var(--n-skeleton-size);
@@ -54,7 +77,7 @@
 
   .n-skeleton-line {
     display: block;
-    height: var(--n-skeleton-h, 0.875rem);
+    height: var(--n-skeleton-h, var(--n-skeleton-line-h));
     border-radius: calc(var(--ui-radius, 0.5rem) * 0.5);
     background-color: var(--n-skeleton-bg);
 

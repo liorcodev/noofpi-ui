@@ -2,6 +2,8 @@
 @layer base {
   :root {
     --n-loading-indicator-h: 3px;
+    --n-loading-indicator-h-sm: 2px;
+    --n-loading-indicator-h-lg: 4px;
     --n-loading-indicator-z: 100;
   }
 }
@@ -23,6 +25,13 @@
     z-index: var(--n-loading-indicator-z);
     height: var(--n-loading-indicator-h);
     pointer-events: none;
+
+    &[data-size="sm"] {
+      --n-loading-indicator-h: var(--n-loading-indicator-h-sm);
+    }
+    &[data-size="lg"] {
+      --n-loading-indicator-h: var(--n-loading-indicator-h-lg);
+    }
 
     &[data-color="primary"] {
       --n-c-300: var(--ui-primary-300);
