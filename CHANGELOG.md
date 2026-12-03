@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] - 2026-12-03
+
+### Added
+
+- `NMain`: a semantic `<main>` for the page content. With `container` (default) it is limited to `--n-main-max-w` (`80rem`), centered, and padded with `--n-main-px`, like `NHeader` and `NFooter`. `--n-main-py` adds vertical padding.
+
 ## [1.9.3] - 2026-11-29
 
 ### Fixed

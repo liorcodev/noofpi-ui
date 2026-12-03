@@ -1,0 +1,21 @@
+/* Main tokens: override in your CSS, e.g. `:root { --n-main-py: 3rem; }` */
+@layer base {
+  :root {
+    --n-main-max-w: 80rem;
+    --n-main-px: 1.5rem;
+    --n-main-py: 0;
+  }
+}
+
+@layer components {
+  .n-main {
+    box-sizing: border-box;
+    padding-block: var(--n-main-py);
+
+    &[data-container] {
+      max-width: var(--n-main-max-w);
+      margin-inline: auto;
+      padding-inline: var(--n-main-px);
+    }
+  }
+}

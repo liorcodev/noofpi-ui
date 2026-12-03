@@ -49,6 +49,7 @@ export const COMPONENTS = [
   "NInput",
   "NKanban",
   "NLoadingIndicator",
+  "NMain",
   "NMarquee",
   "NMenu",
   "NNumberInput",

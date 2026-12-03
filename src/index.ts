@@ -44,6 +44,7 @@ export { default as NInfiniteScroll } from "./components/NInfiniteScroll.vue";
 export { default as NInput } from "./components/NInput.vue";
 export { default as NKanban } from "./components/NKanban.vue";
 export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue";
+export { default as NMain } from "./components/NMain.vue";
 export { default as NMarquee } from "./components/NMarquee.vue";
 export { default as NMenu } from "./components/NMenu.vue";
 export { default as NNumberInput } from "./components/NNumberInput.vue";
