@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import {
   computed,
   nextTick,
@@ -64,7 +65,7 @@ const props = defineProps({
   position: { type: String as PropType<BannerPosition>, default: "static" },
   placement: { type: String as PropType<BannerPlacement>, default: "top" },
   align: { type: String as PropType<BannerAlign>, default: "center" },
-  size: { type: String as PropType<BannerSize>, default: "md" },
+  size: { type: String as PropType<BannerSize>, default: defaultSize },
 });
 
 const open = defineModel<boolean>("open", { default: true });

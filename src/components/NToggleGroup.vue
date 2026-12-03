@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, inject, provide, ref, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type {
@@ -24,7 +25,7 @@ const props = defineProps({
     type: String as PropType<ChoiceOrientation>,
     default: "horizontal",
   },
-  size: { type: String as PropType<ButtonSize>, default: "md" },
+  size: { type: String as PropType<ButtonSize>, default: defaultSize },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   shape: { type: String as PropType<ButtonShape>, default: "rounded" },
   variant: { type: String as PropType<ButtonVariant>, default: "ghost" },

@@ -5,6 +5,13 @@
   :root {
     --n-tree-row-h: 2.25rem;
     --n-tree-row-px: 0.5rem;
+    --n-tree-fs: 0.875rem;
+    --n-tree-row-h-sm: 1.75rem;
+    --n-tree-row-px-sm: 0.375rem;
+    --n-tree-fs-sm: 0.8125rem;
+    --n-tree-row-h-lg: 2.75rem;
+    --n-tree-row-px-lg: 0.625rem;
+    --n-tree-fs-lg: 1rem;
     --n-tree-row-radius: var(--ui-radius, 0.5rem);
     --n-tree-indent: 1.25rem;
     --n-tree-fg: var(--ui-neutral-800);
@@ -37,7 +44,18 @@
   .n-tree {
     width: 100%;
     color: var(--n-tree-fg);
-    font-size: 0.875rem;
+    font-size: var(--n-tree-fs);
+
+    &[data-size="sm"] {
+      --n-tree-row-h: var(--n-tree-row-h-sm);
+      --n-tree-row-px: var(--n-tree-row-px-sm);
+      --n-tree-fs: var(--n-tree-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-tree-row-h: var(--n-tree-row-h-lg);
+      --n-tree-row-px: var(--n-tree-row-px-lg);
+      --n-tree-fs: var(--n-tree-fs-lg);
+    }
   }
 
   .n-tree-search {

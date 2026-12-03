@@ -20,6 +20,7 @@ export { default as NCollapsible } from "./components/NCollapsible.vue";
 export { default as NColorPicker } from "./components/NColorPicker.vue";
 export { default as NCombobox } from "./components/NCombobox.vue";
 export { default as NCommandPalette } from "./components/NCommandPalette.vue";
+export { default as NConfigProvider } from "./components/NConfigProvider.vue";
 export { default as NContextMenu } from "./components/NContextMenu.vue";
 export { default as NCopyButton } from "./components/NCopyButton.vue";
 export { default as NDashboard } from "./components/NDashboard.vue";

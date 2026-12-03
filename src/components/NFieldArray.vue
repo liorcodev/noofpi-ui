@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import {
   computed,
   inject,
@@ -62,7 +63,7 @@ const props = defineProps({
   /** Shown next to the add button once `max` is reached */
   maxLabel: { type: String, default: undefined },
   variant: { type: String as PropType<FieldArrayVariant>, default: "plain" },
-  size: { type: String as PropType<FieldArraySize>, default: "md" },
+  size: { type: String as PropType<FieldArraySize>, default: defaultSize },
   /** Where the row's buttons sit next to its fields: with the first line, or in the middle */
   align: { type: String as PropType<FieldArrayAlign>, default: "start" },
   /** Mark invalid without an `NFormField` around it */

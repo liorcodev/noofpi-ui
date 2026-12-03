@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { ButtonColor } from "../types";
+import type { ButtonColor, ComponentSize } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NCheckbox", inheritAttrs: false });
 
 defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   label: { type: String, default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Mark invalid without an `NFormField` around it */
@@ -27,6 +29,7 @@ const inputAttrs = computed(() => {
     class="n-checkbox"
     :class="attrs.class"
     :style="attrs.style"
+    :data-size="size"
     :data-color="color"
   >
     <input

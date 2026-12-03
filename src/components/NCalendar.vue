@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type PropType } from "vue";
-import type { ButtonColor, DateRange } from "../types";
+import type { ButtonColor, ComponentSize, DateRange } from "../types";
+import { defaultSize } from "../internal/config";
 import {
   addDays,
   addMonths,
@@ -15,6 +16,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NCalendar" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** Accent of the selected dates, today and the focus ring */
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Selects a start and an end date: `v-model` is a `DateRange` */
@@ -210,6 +212,7 @@ function onKeydown(event: KeyboardEvent) {
     ref="root"
     class="n-calendar"
     role="group"
+    :data-size="size"
     :aria-label="label"
     :data-color="color"
     :data-disabled="disabled ? '' : undefined"

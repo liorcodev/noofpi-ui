@@ -10,12 +10,14 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { MenuItem, MenuPlacement, MenuProps } from "../types";
+import type { MenuItem, MenuPlacement, MenuProps, MenuSize } from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NMenu" });
 
 const props = defineProps({
+  size: { type: String as PropType<MenuSize>, default: defaultSize },
   items: {
     type: Array as PropType<MenuItem[] | MenuItem[][]>,
     default: () => [],
@@ -348,6 +350,7 @@ onBeforeUnmount(() => {
           role="menu"
           tabindex="-1"
           :aria-label="label"
+          :data-size="size"
           :data-placement="resolvedPlacement"
           :style="panelStyle"
           @keydown="onKeydown"

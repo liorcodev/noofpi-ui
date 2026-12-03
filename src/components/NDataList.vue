@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
@@ -22,7 +23,7 @@ defineProps({
   },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   items: { type: Array as PropType<DataListItem[]>, default: () => [] },
-  size: { type: String as PropType<DataListSize>, default: "md" },
+  size: { type: String as PropType<DataListSize>, default: defaultSize },
   divided: { type: Boolean, default: true },
 });
 

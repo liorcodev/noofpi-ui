@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { inject, provide, useId, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
+import { defaultSize, toGlobalSize } from "../internal/config";
 import type {
   ButtonColor,
   ButtonSize,
@@ -40,6 +41,7 @@ const model = defineModel<unknown>();
 const field = inject(FIELD_KEY, null);
 provide(FIELD_KEY, null);
 const groupName = `n-radio-${useId()}`;
+const globalSize = defaultSize();
 </script>
 
 <template>
@@ -67,7 +69,10 @@ const groupName = `n-radio-${useId()}`;
         @click="model = item.value"
       />
       <div v-else class="n-choice">
-        <label class="n-checkbox">
+        <label
+          class="n-checkbox"
+          :data-size="size ? toGlobalSize(size) : globalSize"
+        >
           <input
             v-model="model"
             class="n-checkbox-input"

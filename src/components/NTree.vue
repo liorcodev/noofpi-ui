@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, type PropType } from "vue";
 import NTreeBranch from "../internal/TreeBranch.vue";
-import type { TreeItem, TreeProps, TreeSelection, TreeValue } from "../types";
+import type {
+  ComponentSize,
+  TreeItem,
+  TreeProps,
+  TreeSelection,
+  TreeValue,
+} from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTree" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<TreeItem[]>, default: () => [] },
   selection: {
     type: String as PropType<TreeSelection>,
@@ -249,7 +257,7 @@ ensureFocus();
 </script>
 
 <template>
-  <div ref="root" class="n-tree" @keydown="onKeydown">
+  <div ref="root" class="n-tree" :data-size="size" @keydown="onKeydown">
     <div v-if="searchable" class="n-tree-search">
       <NIcon name="i-lucide-search" class="n-tree-search-icon" />
       <input

@@ -35,6 +35,13 @@ describe("NMenu", () => {
     wrapper.unmount();
   });
 
+  it("sets the size of the panel", async () => {
+    const wrapper = mountMenu({ size: "sm" });
+    await wrapper.get("button").trigger("click");
+    expect(wrapper.get('[role="menu"]').attributes("data-size")).toBe("sm");
+    wrapper.unmount();
+  });
+
   it("makes a non-focusable trigger such as an avatar a button itself", async () => {
     const wrapper = mountMenu({}, () => h(NAvatar, { alt: "Jane Doe" }));
     const trigger = wrapper.get(".n-menu-trigger");

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type {
   MarqueeItem,
@@ -24,7 +25,7 @@ const props = defineProps({
   monochrome: { type: Boolean, default: false },
   size: {
     type: [String, Object] as PropType<Responsive<MarqueeSize>>,
-    default: "md",
+    default: defaultSize,
   },
   orientation: {
     type: String as PropType<MarqueeOrientation>,

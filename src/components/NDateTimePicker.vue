@@ -11,7 +11,8 @@ import {
   type PropType,
 } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { ButtonColor, DateRange } from "../types";
+import type { ButtonColor, DateRange, InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import { parseISO, todayISO } from "../utils/date";
 import {
   dayPeriods,
@@ -46,6 +47,7 @@ interface Column {
 }
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   /** Accent of the focus ring, of the calendar and of the selected time */
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Shown while no date and time is selected */
@@ -486,6 +488,7 @@ onBeforeUnmount(() =>
   <div
     ref="root"
     class="n-date-time-picker"
+    :data-size="size"
     :data-color="color"
     :data-open="open ? '' : undefined"
     :data-side="side"
@@ -529,6 +532,7 @@ onBeforeUnmount(() =>
       >
         <div class="n-date-time-picker-body">
           <NCalendar
+            :size="size"
             :model-value="parsed?.date ?? null"
             :color="color"
             :min="lowest?.date"

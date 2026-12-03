@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, SwitchSize } from "../types";
@@ -8,7 +9,7 @@ defineOptions({ name: "NSwitch", inheritAttrs: false });
 defineProps({
   label: { type: String, default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<SwitchSize>, default: "md" },
+  size: { type: String as PropType<SwitchSize>, default: defaultSize },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
 });

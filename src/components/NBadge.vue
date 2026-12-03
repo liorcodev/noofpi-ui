@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, useSlots, type PropType } from "vue";
 import type {
   BadgeProps,
@@ -18,7 +19,7 @@ const props = defineProps({
   label: { type: [String, Number], default: undefined },
   variant: { type: String as PropType<BadgeVariant>, default: "solid" },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<BadgeSize>, default: "md" },
+  size: { type: String as PropType<BadgeSize>, default: defaultSize },
   pill: { type: Boolean, default: false },
   icon: {
     type: [String, Object, Function] as PropType<ButtonIcon>,

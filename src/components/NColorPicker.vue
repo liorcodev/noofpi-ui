@@ -12,12 +12,14 @@ import {
 } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import ColorPanel from "../internal/ColorPanel.vue";
-import type { ButtonColor, ColorPickerFormat } from "../types";
+import type { ButtonColor, ColorPickerFormat, InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import { formatColor, parseColor, type Hsva } from "../utils/color";
 
 defineOptions({ name: "NColorPicker" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   /** Accent of the focus ring and of the panel */
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Syntax of the `v-model` value */
@@ -154,6 +156,7 @@ onBeforeUnmount(() =>
   <div
     ref="root"
     class="n-color-picker"
+    :data-size="size"
     :data-color="color"
     :data-inline="inline ? '' : undefined"
     :data-open="open ? '' : undefined"

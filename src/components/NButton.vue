@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
@@ -24,7 +25,7 @@ const props = defineProps({
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   size: {
     type: [String, Object] as PropType<Responsive<ButtonSize>>,
-    default: "md",
+    default: defaultSize,
   },
   shape: {
     type: [String, Object] as PropType<Responsive<ButtonShape>>,

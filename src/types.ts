@@ -439,6 +439,8 @@ export interface FileUploadError {
 }
 
 export interface FileUploadProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Native `accept` filter */
   accept?: string;
   multiple?: boolean;
@@ -508,6 +510,8 @@ export type AlertAction = ButtonProps & {
 };
 
 export interface AlertProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** Element or component to render, e.g. `"section"`. Default: `"div"` */
   as?: string | Component;
   title?: string;
@@ -976,7 +980,15 @@ export type ChoiceOrientation = (typeof CHOICE_ORIENTATIONS)[number];
 export const PIN_INPUT_TYPES = ["numeric", "alphanumeric"] as const;
 export type PinInputType = (typeof PIN_INPUT_TYPES)[number];
 
+export const INPUT_SIZES = ["sm", "md", "lg"] as const;
+export type InputSize = (typeof INPUT_SIZES)[number];
+
+/** The sizes of the components with a plain `"sm"`, `"md"` or `"lg"` scale */
+export type ComponentSize = InputSize;
+
 export interface TagsInputProps {
+  /** Default: `"md"` */
+  size?: InputSize;
   /** Shown while there are no tags and nothing is typed */
   placeholder?: string;
   /** Native `name`: one hidden input per tag submits them with a surrounding `<form>` */
@@ -1059,6 +1071,8 @@ export interface SelectItem extends ChoiceItem {
 }
 
 export interface ComboboxProps {
+  /** Default: `"md"` */
+  size?: InputSize;
   items: readonly SelectItem[];
   /** Shown while the input is empty */
   placeholder?: string;
@@ -1080,6 +1094,8 @@ export interface ComboboxProps {
 }
 
 export interface SelectProps {
+  /** Default: `"md"` */
+  size?: InputSize;
   items: readonly SelectItem[];
   /** Shown while nothing is selected */
   placeholder?: string;
@@ -1107,6 +1123,8 @@ export interface DateRange {
 }
 
 export interface CalendarProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   /** A `YYYY-MM-DD` string, or a `DateRange` with `range` (`v-model`) */
   modelValue?: string | DateRange | null;
   /** Selects a start and an end date. Default: `false` */
@@ -1134,6 +1152,8 @@ export interface DatePickerProps extends Omit<
   CalendarProps,
   "label" | "disabled"
 > {
+  /** Default: `"md"` */
+  size?: InputSize;
   /** Shown while no date is selected */
   placeholder?: string;
   /** Native `name`: a hidden input submits the date with a surrounding `<form>` (with `range`, `<name>-start` and `<name>-end`) */
@@ -1198,6 +1218,8 @@ export const COLOR_PICKER_FORMATS = ["hex", "rgb", "hsl"] as const;
 export type ColorPickerFormat = (typeof COLOR_PICKER_FORMATS)[number];
 
 export interface ColorPickerProps {
+  /** Default: `"md"` */
+  size?: InputSize;
   /** The color (`v-model`) as a CSS string: `#rrggbb`, `rgb()` or `hsl()`. Empty until one is picked */
   modelValue?: string | null;
   /** Accent of the focus ring and of the panel. Default: `"primary"` */
@@ -1249,6 +1271,8 @@ export interface AccordionItem {
 }
 
 export interface AccordionProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   items: readonly AccordionItem[];
   /** `"single"` keeps one section open, `"multiple"` lets any number be open. Default: `"single"` */
   type?: AccordionType;
@@ -1332,6 +1356,8 @@ export interface TreeItem {
 }
 
 export interface TreeProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   items?: TreeItem[];
   /** Selection mode. Default: `"single"` */
   selection?: TreeSelection;
@@ -1453,6 +1479,8 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
   items: readonly TabItem[];
   /** Direction of the tab list. Default: `"horizontal"` */
   orientation?: TabsOrientation;
@@ -1541,7 +1569,12 @@ export interface MenuItem {
   onSelect?: (event: Event) => void;
 }
 
+export const MENU_SIZES = ["sm", "md", "lg"] as const;
+export type MenuSize = (typeof MENU_SIZES)[number];
+
 export interface MenuProps {
+  /** Default: `"md"` */
+  size?: MenuSize;
   /** Items of the menu. An array of arrays is a list of groups, divided by separators */
   items?: MenuItem[] | MenuItem[][];
   /** Where the menu opens, relative to its trigger. Default: `"bottom-start"` */
@@ -1559,6 +1592,8 @@ export interface MenuProps {
 }
 
 export interface ContextMenuProps {
+  /** Default: `"md"` */
+  size?: MenuSize;
   /** Items of the menu, as in `NMenu`. An array of arrays is a list of groups, divided by separators */
   items?: MenuItem[] | MenuItem[][];
   /** Element or component of the links, e.g. `NuxtLink`. Default: `"a"` */

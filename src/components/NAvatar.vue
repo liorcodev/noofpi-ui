@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, ref, watch, type PropType } from "vue";
 import type {
   AvatarProps,
@@ -18,7 +19,7 @@ const props = defineProps({
     type: [String, Object, Function] as PropType<AvatarProps["icon"]>,
     default: undefined,
   },
-  size: { type: String as PropType<AvatarSize>, default: "md" },
+  size: { type: String as PropType<AvatarSize>, default: defaultSize },
   shape: { type: String as PropType<AvatarShape>, default: "circle" },
   color: { type: String as PropType<ButtonColor>, default: "neutral" },
   bordered: { type: Boolean, default: false },

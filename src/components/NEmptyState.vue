@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
@@ -23,7 +24,10 @@ const props = defineProps({
     default: undefined,
   },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<EmptyStateProps["size"]>, default: "md" },
+  size: {
+    type: String as PropType<EmptyStateProps["size"]>,
+    default: defaultSize,
+  },
   actions: {
     type: Array as PropType<EmptyStateAction[]>,
     default: () => [],

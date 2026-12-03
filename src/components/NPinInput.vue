@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { PinInputType } from "../types";
+import type { InputSize, PinInputType } from "../types";
+import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NPinInput" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   /** Number of cells */
   length: { type: Number, default: 6 },
   /** `numeric` accepts digits, `alphanumeric` also letters */
@@ -135,6 +137,7 @@ const isInvalid = computed(() => props.invalid || field?.invalid.value);
   <div
     ref="root"
     class="n-pin"
+    :data-size="size"
     role="group"
     :aria-describedby="field?.describedBy.value"
     :data-disabled="disabled ? '' : undefined"

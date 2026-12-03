@@ -2,6 +2,15 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] - 2026-12-03
+
+### Added
+
+- Global default size. `NConfigProvider` (`<NConfigProvider size="sm">`) sets the default `size` of the components inside it, and `noofpiUi({ defaultSize: "sm" })` in `noofpi.config.ts` sets it for the whole app. An explicit `size` prop still wins. It applies to every component with a `size` prop (not `NQRCode`, whose size is in pixels), is `sm`, `md` or `lg`, and is read once when a component is created.
+- `size` (`"sm"`, `"md"` or `"lg"`, default `"md"`) on `NInput`, `NTextarea`, `NNumberInput`, `NPinInput`, `NTagsInput`, `NSelect`, `NCombobox`, `NDatePicker`, `NDateTimePicker` and `NColorPicker`. It sets `--n-input-h`, `--n-input-px` and `--n-input-fs` on the control from the new `--n-input-{h,px,fs}-sm` and `--n-input-{h,px,fs}-lg` tokens (`md` still uses the existing `--n-input-*`).
+- `size` (`"sm"`, `"md"` or `"lg"`, default `"md"`) on `NTabs`, `NCalendar`, `NTree`, `NAccordion`, `NAlert`, `NFileUpload` and `NCheckbox`, through new `-sm` and `-lg` tokens next to the existing ones (`--n-tabs-{fs,py,px}`, `--n-calendar-{day,fs}`, `--n-tree-{row-h,row-px,fs}`, `--n-accordion-{py,fs,content-fs}`, `--n-alert-{px,py,fs,lh}`, `--n-upload-{min-h,p,fs}` and `--n-check-{size,fs}`). `NRadioGroup` and `NCheckboxGroup` use their `size` (a button size, `xxs` to `sm` is small, `xl` and `xxl` large) for the radios and checkboxes too, and the date pickers pass theirs to their calendar.
+- `size` (`"sm"`, `"md"` or `"lg"`, default `"md"`) on `NMenu` and `NContextMenu`. It sets the font size, row padding and icon size of the panel through the new `--n-menu-{fs,py,px,icon}` tokens and their `-sm` and `-lg` variants.
+
 ## [1.10.0] - 2026-12-03
 
 ### Added

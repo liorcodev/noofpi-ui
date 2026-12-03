@@ -11,12 +11,14 @@ import {
   type PropType,
 } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { SelectItem } from "../types";
+import type { InputSize, SelectItem } from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCombobox" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   items: { type: Array as PropType<readonly SelectItem[]>, required: true },
   /** Shown while the input is empty */
   placeholder: { type: String, default: undefined },
@@ -237,6 +239,7 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="n-select n-combobox"
+    :data-size="size"
     :data-open="open ? '' : undefined"
     :data-side="side"
     :data-disabled="disabled ? '' : undefined"

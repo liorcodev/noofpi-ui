@@ -3,6 +3,16 @@
   :root {
     --n-alert-px: 1rem;
     --n-alert-py: 0.875rem;
+    --n-alert-fs: 0.875rem;
+    --n-alert-lh: 1.25rem;
+    --n-alert-px-sm: 0.75rem;
+    --n-alert-py-sm: 0.625rem;
+    --n-alert-fs-sm: 0.8125rem;
+    --n-alert-lh-sm: 1.125rem;
+    --n-alert-px-lg: 1.25rem;
+    --n-alert-py-lg: 1.125rem;
+    --n-alert-fs-lg: 1rem;
+    --n-alert-lh-lg: 1.5rem;
   }
 }
 
@@ -31,8 +41,21 @@
     background-color: var(--n-alert-bg, transparent);
     color: var(--n-alert-fg, inherit);
     box-shadow: inset 0 0 0 1px var(--n-alert-ring, transparent);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: var(--n-alert-fs);
+    line-height: var(--n-alert-lh);
+
+    &[data-size="sm"] {
+      --n-alert-px: var(--n-alert-px-sm);
+      --n-alert-py: var(--n-alert-py-sm);
+      --n-alert-fs: var(--n-alert-fs-sm);
+      --n-alert-lh: var(--n-alert-lh-sm);
+    }
+    &[data-size="lg"] {
+      --n-alert-px: var(--n-alert-px-lg);
+      --n-alert-py: var(--n-alert-py-lg);
+      --n-alert-fs: var(--n-alert-fs-lg);
+      --n-alert-lh: var(--n-alert-lh-lg);
+    }
 
     &[data-variant="solid"] {
       --n-alert-bg: var(--n-c-600);

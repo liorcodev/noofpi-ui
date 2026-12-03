@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, inject, ref, useAttrs, watch } from "vue";
+import { computed, inject, ref, useAttrs, watch, type PropType } from "vue";
+import type { InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import { FIELD_KEY } from "../internal/form-context";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NNumberInput", inheritAttrs: false });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   min: { type: Number, default: undefined },
   max: { type: Number, default: undefined },
   /** How much the buttons and the arrow keys change the value (PageUp/PageDown change it by 10 steps) */
@@ -111,6 +114,7 @@ const isInvalid = computed(() => props.invalid || field?.invalid.value);
   <div
     v-bind="rootAttrs"
     class="n-number"
+    :data-size="size"
     :data-invalid="isInvalid ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"
   >

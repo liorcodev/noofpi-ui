@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, inject, ref, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, ButtonIcon, RatingSize } from "../types";
@@ -22,7 +23,7 @@ const props = defineProps({
   /** Native `name`: a hidden input submits the value with a surrounding `<form>` */
   name: { type: String, default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "warning" },
-  size: { type: String as PropType<RatingSize>, default: "md" },
+  size: { type: String as PropType<RatingSize>, default: defaultSize },
   /** Shows the value without letting it change */
   readonly: { type: Boolean, default: false },
   /** Mark invalid without an `NFormField` around it */

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { useSlots, type PropType } from "vue";
 import type { AvatarProps, AvatarSize, UserProps } from "../types";
 import NAvatar from "./NAvatar.vue";
@@ -16,7 +17,7 @@ defineProps({
     type: Object as PropType<AvatarProps>,
     default: undefined,
   },
-  size: { type: String as PropType<AvatarSize>, default: "md" },
+  size: { type: String as PropType<AvatarSize>, default: defaultSize },
 });
 
 const slots = useSlots();

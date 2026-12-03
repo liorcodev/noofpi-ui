@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import type { PropType } from "vue";
 import type {
   ButtonColor,
@@ -19,7 +20,7 @@ defineProps({
     type: String as PropType<TimelineOrientation>,
     default: "vertical",
   },
-  size: { type: String as PropType<TimelineSize>, default: "md" },
+  size: { type: String as PropType<TimelineSize>, default: defaultSize },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   label: { type: String, default: "Timeline" },
 });

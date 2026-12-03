@@ -3,6 +3,11 @@
 @layer base {
   :root {
     --n-calendar-day: 2.25rem;
+    --n-calendar-fs: 0.875rem;
+    --n-calendar-day-sm: 2rem;
+    --n-calendar-fs-sm: 0.8125rem;
+    --n-calendar-day-lg: 2.75rem;
+    --n-calendar-fs-lg: 1rem;
     --n-calendar-fg: var(--ui-neutral-800);
     --n-calendar-muted: var(--ui-neutral-400);
     --n-calendar-hover: var(--ui-neutral-100);
@@ -31,7 +36,16 @@
     flex-direction: column;
     gap: 0.5rem;
     color: var(--n-calendar-fg);
-    font-size: 0.875rem;
+    font-size: var(--n-calendar-fs);
+
+    &[data-size="sm"] {
+      --n-calendar-day: var(--n-calendar-day-sm);
+      --n-calendar-fs: var(--n-calendar-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-calendar-day: var(--n-calendar-day-lg);
+      --n-calendar-fs: var(--n-calendar-fs-lg);
+    }
 
     &[data-disabled] {
       opacity: 0.5;

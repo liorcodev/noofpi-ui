@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import {
   nextTick,
   onBeforeUnmount,
@@ -27,7 +28,7 @@ const props = defineProps({
     type: String as PropType<DialogPlacement>,
     default: "center",
   },
-  size: { type: String as PropType<DialogSize>, default: "md" },
+  size: { type: String as PropType<DialogSize>, default: defaultSize },
   dismissible: { type: Boolean, default: true },
   close: { type: Boolean, default: true },
   closeIcon: {

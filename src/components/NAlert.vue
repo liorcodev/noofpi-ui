@@ -5,12 +5,15 @@ import type {
   AlertVariant,
   ButtonColor,
   ButtonIcon,
+  ComponentSize,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NAlert" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   as: {
     type: [String, Object, Function] as PropType<AlertProps["as"]>,
     default: "div",
@@ -60,6 +63,7 @@ const solid = computed(() => props.variant === "solid");
   <component
     :is="as"
     class="n-alert"
+    :data-size="size"
     :data-variant="variant"
     :data-color="color"
     :role="color === 'error' || color === 'warning' ? 'alert' : 'status'"

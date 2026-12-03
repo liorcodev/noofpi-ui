@@ -24,7 +24,7 @@
     background-color: var(--n-menu-bg);
     color: var(--n-menu-fg);
     box-shadow: var(--n-menu-shadow);
-    font-size: 0.875rem;
+    font-size: var(--n-menu-fs);
     outline: none;
     transform-origin: var(--n-context-menu-origin);
   }

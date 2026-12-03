@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, useSlots, type PropType } from "vue";
 import type { ButtonColor, ChipPosition, ChipSize } from "../types";
 
@@ -7,7 +8,7 @@ defineOptions({ name: "NChip" });
 const props = defineProps({
   text: { type: [String, Number], default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<ChipSize>, default: "md" },
+  size: { type: String as PropType<ChipSize>, default: defaultSize },
   position: { type: String as PropType<ChipPosition>, default: "top-right" },
   inset: { type: Boolean, default: false },
   standalone: { type: Boolean, default: false },

@@ -1,4 +1,4 @@
-/* Form tokens: override in your CSS, e.g. `:root { --n-input-h: 3rem; }` */
+/* Form tokens: override in your CSS, e.g. `:root { --n-input-h: 3rem; }`. The `size` prop of a control sets them from the `-sm` and `-lg` ones */
 @source inline("i-lucide-{eye,eye-off,minus,plus,x}");
 
 @layer base {
@@ -6,10 +6,47 @@
     --n-input-h: 2.5rem;
     --n-input-px: 0.75rem;
     --n-input-fs: 0.875rem;
+
+    --n-input-h-sm: 2rem;
+    --n-input-px-sm: 0.625rem;
+    --n-input-fs-sm: 0.8125rem;
+
+    --n-input-h-lg: 3rem;
+    --n-input-px-lg: 1rem;
+    --n-input-fs-lg: 1rem;
+
+    --n-check-size: 1rem;
+    --n-check-fs: 0.875rem;
+    --n-check-size-sm: 0.875rem;
+    --n-check-fs-sm: 0.8125rem;
+    --n-check-size-lg: 1.25rem;
+    --n-check-fs-lg: 1rem;
   }
 }
 
 @layer components {
+  :is(
+    .n-input-wrap,
+    .n-textarea-wrap,
+    .n-number,
+    .n-pin,
+    .n-tags,
+    .n-select,
+    .n-date-picker,
+    .n-date-time-picker,
+    .n-color-picker
+  ) {
+    &[data-size="sm"] {
+      --n-input-h: var(--n-input-h-sm);
+      --n-input-px: var(--n-input-px-sm);
+      --n-input-fs: var(--n-input-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-input-h: var(--n-input-h-lg);
+      --n-input-px: var(--n-input-px-lg);
+      --n-input-fs: var(--n-input-fs-lg);
+    }
+  }
   .n-form {
     display: flex;
     flex-direction: column;
@@ -493,8 +530,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--n-check-fs);
     cursor: pointer;
+
+    &[data-size="sm"] {
+      --n-check-size: var(--n-check-size-sm);
+      --n-check-fs: var(--n-check-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-check-size: var(--n-check-size-lg);
+      --n-check-fs: var(--n-check-fs-lg);
+    }
 
     &:has(:disabled) {
       opacity: 0.5;
@@ -503,8 +549,8 @@
   }
 
   .n-checkbox-input {
-    width: 1rem;
-    height: 1rem;
+    width: var(--n-check-size);
+    height: var(--n-check-size);
     margin: 0;
     flex-shrink: 0;
     appearance: none;

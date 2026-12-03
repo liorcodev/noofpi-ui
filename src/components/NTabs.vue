@@ -2,16 +2,19 @@
 import { computed, ref, useId, watch, type PropType } from "vue";
 import type {
   ButtonColor,
+  ComponentSize,
   TabItem,
   TabsActivation,
   TabsOrientation,
   TabsVariant,
 } from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTabs" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<readonly TabItem[]>, required: true },
   orientation: {
     type: String as PropType<TabsOrientation>,
@@ -104,6 +107,7 @@ function onKeydown(event: KeyboardEvent) {
 <template>
   <div
     class="n-tabs"
+    :data-size="size"
     :data-color="color"
     :data-orientation="orientation"
     :data-variant="variant"

@@ -6,6 +6,15 @@
     --n-accordion-fg: var(--ui-neutral-900);
     --n-accordion-muted: var(--ui-neutral-500);
     --n-accordion-hover: var(--ui-neutral-50);
+    --n-accordion-py: 0.875rem;
+    --n-accordion-fs: 0.9375rem;
+    --n-accordion-content-fs: 0.875rem;
+    --n-accordion-py-sm: 0.625rem;
+    --n-accordion-fs-sm: 0.875rem;
+    --n-accordion-content-fs-sm: 0.8125rem;
+    --n-accordion-py-lg: 1.125rem;
+    --n-accordion-fs-lg: 1.0625rem;
+    --n-accordion-content-fs-lg: 1rem;
 
     @variant dark {
       --n-accordion-border: var(--ui-neutral-800);
@@ -21,6 +30,17 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+
+    &[data-size="sm"] {
+      --n-accordion-py: var(--n-accordion-py-sm);
+      --n-accordion-fs: var(--n-accordion-fs-sm);
+      --n-accordion-content-fs: var(--n-accordion-content-fs-sm);
+    }
+    &[data-size="lg"] {
+      --n-accordion-py: var(--n-accordion-py-lg);
+      --n-accordion-fs: var(--n-accordion-fs-lg);
+      --n-accordion-content-fs: var(--n-accordion-content-fs-lg);
+    }
 
     &[data-variant="outline"] {
       border: 1px solid var(--n-accordion-border);
@@ -48,12 +68,12 @@
     flex: 1;
     align-items: center;
     gap: 0.625rem;
-    padding: 0.875rem 0.25rem;
+    padding: var(--n-accordion-py) 0.25rem;
     border: 0;
     background: none;
     color: var(--n-accordion-fg);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--n-accordion-fs);
     font-weight: 500;
     text-align: start;
     cursor: pointer;
@@ -126,9 +146,9 @@
   }
 
   .n-accordion-content {
-    padding: 0 0.25rem 1rem;
+    padding: 0 0.25rem calc(var(--n-accordion-py) + 0.125rem);
     color: var(--n-accordion-muted);
-    font-size: 0.875rem;
+    font-size: var(--n-accordion-content-fs);
     line-height: 1.5;
 
     .n-accordion[data-variant="outline"] & {

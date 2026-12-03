@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, inject, ref, useTemplateRef, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { BadgeVariant, ButtonColor } from "../types";
+import type { BadgeVariant, ButtonColor, InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTagsInput" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   /** Shown while there are no tags and nothing is typed */
   placeholder: { type: String, default: undefined },
   /** Native `name`: one hidden input per tag submits them with a surrounding `<form>` */
@@ -123,6 +125,7 @@ function onPointerdown(event: PointerEvent) {
 <template>
   <div
     class="n-tags"
+    :data-size="size"
     role="group"
     :aria-label="label"
     :data-disabled="disabled ? '' : undefined"

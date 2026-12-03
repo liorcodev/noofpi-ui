@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, useId, useSlots, type PropType } from "vue";
 import type { ButtonColor, ProgressProps, ProgressSize } from "../types";
 
@@ -14,7 +15,7 @@ const props = defineProps({
   label: { type: String, default: undefined },
   showValue: { type: Boolean, default: false },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<ProgressSize>, default: "md" },
+  size: { type: String as PropType<ProgressSize>, default: defaultSize },
 });
 
 const slots = useSlots();

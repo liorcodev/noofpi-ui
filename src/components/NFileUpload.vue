@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, inject, ref, useId, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { ButtonIcon, FileUploadError } from "../types";
+import type { ButtonIcon, ComponentSize, FileUploadError } from "../types";
+import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NFileUpload" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   accept: { type: String, default: undefined },
   multiple: { type: Boolean, default: false },
   maxSize: { type: Number, default: undefined },
@@ -146,6 +148,7 @@ function formatSize(bytes: number) {
 <template>
   <div
     class="n-file-upload"
+    :data-size="size"
     :data-disabled="disabled ? '' : undefined"
     :data-dragging="dragging ? '' : undefined"
     :data-invalid="isInvalid ? '' : undefined"

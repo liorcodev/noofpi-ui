@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import {
   computed,
   inject,
@@ -19,7 +20,7 @@ const props = defineProps({
   label: { type: String, default: undefined },
   showValue: { type: Boolean, default: false },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<SliderSize>, default: "md" },
+  size: { type: String as PropType<SliderSize>, default: defaultSize },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },

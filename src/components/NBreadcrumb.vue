@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type { BreadcrumbItem, BreadcrumbSize } from "../types";
 import NIcon from "./NIcon.vue";
@@ -17,7 +18,7 @@ const props = defineProps({
   separatorIcon: { type: String, default: "i-lucide-chevron-right" },
   /** Collapses the middle items into `…` above this count. `0` never collapses */
   maxItems: { type: Number, default: 0 },
-  size: { type: String as PropType<BreadcrumbSize>, default: "md" },
+  size: { type: String as PropType<BreadcrumbSize>, default: defaultSize },
   label: { type: String, default: "Breadcrumb" },
 });
 

@@ -25,6 +25,7 @@ export const COMPONENTS = [
   "NColorPicker",
   "NCombobox",
   "NCommandPalette",
+  "NConfigProvider",
   "NContextMenu",
   "NCopyButton",
   "NDashboard",
@@ -106,16 +107,24 @@ const toPascal = (name: string) =>
  * - bundles noofpi-ui for SSR (it ships `.vue` source)
  * - writes their types to `.noofpi/ui-components.d.ts`
  *
+ * - `defaultSize` sets the default `size` of every sized component (`noofpiUi({ defaultSize: "sm" })`);
+ *   an `NConfigProvider` or the `size` prop of a component overrides it
+ *
  * It does its own transform on purpose: noofpi's components plugin marks every SFC it processed as done,
  * so a second instance of it would never see them.
  */
-export function noofpiUi(): Plugin {
+export function noofpiUi(
+  options: { defaultSize?: "sm" | "md" | "lg" } = {},
+): Plugin {
   return {
     name: "noofpi-ui",
     enforce: "post",
     config: () => ({
       ssr: { noExternal: ["noofpi-ui"] },
       optimizeDeps: { exclude: ["noofpi-ui"] },
+      define: options.defaultSize
+        ? { __NOOFPI_UI_DEFAULT_SIZE__: JSON.stringify(options.defaultSize) }
+        : {},
     }),
     configResolved(config) {
       const file = path.join(config.root, ".noofpi/ui-components.d.ts");

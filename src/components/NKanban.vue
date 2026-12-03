@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import {
   computed,
   nextTick,
@@ -25,7 +26,7 @@ defineOptions({ name: "NKanban" });
 const props = defineProps({
   /** `"soft"` puts the columns on a tinted surface, `"outline"` draws them with a border */
   variant: { type: String as PropType<KanbanVariant>, default: "soft" },
-  size: { type: String as PropType<KanbanSize>, default: "md" },
+  size: { type: String as PropType<KanbanSize>, default: defaultSize },
   /** Refuses drops into a column that has reached its `limit` */
   enforceLimit: { type: Boolean, default: false },
   /** Shows the built-in "Add card" button under every column, which emits `add` */

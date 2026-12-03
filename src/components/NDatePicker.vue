@@ -11,7 +11,8 @@ import {
   type PropType,
 } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { ButtonColor, DateRange } from "../types";
+import type { ButtonColor, DateRange, InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import { formatDate, parseISO } from "../utils/date";
 import NCalendar from "./NCalendar.vue";
 import NIcon from "./NIcon.vue";
@@ -19,6 +20,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NDatePicker" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   /** Accent of the focus ring and of the calendar */
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Picks a start and an end date: `v-model` is a `DateRange` */
@@ -155,6 +157,7 @@ onBeforeUnmount(() =>
   <div
     ref="root"
     class="n-date-picker"
+    :data-size="size"
     :data-color="color"
     :data-open="open ? '' : undefined"
     :data-side="side"
@@ -213,6 +216,7 @@ onBeforeUnmount(() =>
         :aria-label="label ?? placeholder"
       >
         <NCalendar
+          :size="size"
           v-model="model"
           :color="color"
           :range="range"

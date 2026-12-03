@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { inject, provide, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
+import { toGlobalSize } from "../internal/config";
 import type {
   ButtonColor,
   ButtonSize,
@@ -69,7 +70,7 @@ provide(FIELD_KEY, null);
           :value="item.value"
           :name="name"
           :color="color"
-          :label="item.label"
+          :size="size ? toGlobalSize(size) : undefined"
           :disabled="item.disabled"
           :invalid="invalid || field?.invalid.value"
         />

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type {
   ButtonColor,
@@ -19,7 +20,7 @@ const props = defineProps({
     type: String as PropType<StepperOrientation>,
     default: "horizontal",
   },
-  size: { type: String as PropType<StepperSize>, default: "md" },
+  size: { type: String as PropType<StepperSize>, default: defaultSize },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** Lets users click a completed step to go back to it */
   clickable: { type: Boolean, default: true },

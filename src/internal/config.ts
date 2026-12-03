@@ -1,0 +1,35 @@
+import { inject, type InjectionKey } from "vue";
+import type { ButtonSize } from "../types";
+
+/** Sizes every sized component supports, so any of them is a safe global default */
+export type GlobalSize = "sm" | "md" | "lg";
+
+export interface ConfigContext {
+  size?: GlobalSize;
+}
+
+export const CONFIG_KEY: InjectionKey<ConfigContext> = Symbol("n-config");
+
+/** Set at build time by the `defaultSize` option of the `noofpiUi()` vite plugin */
+declare const __NOOFPI_UI_DEFAULT_SIZE__: GlobalSize | undefined;
+
+const buildSize =
+  typeof __NOOFPI_UI_DEFAULT_SIZE__ === "undefined"
+    ? undefined
+    : __NOOFPI_UI_DEFAULT_SIZE__;
+
+/** The `sm`, `md` or `lg` that a button size stands for, e.g. for the checkboxes of a group that takes a `ButtonSize` */
+export function toGlobalSize(size: ButtonSize): GlobalSize {
+  if (size === "md") return "md";
+  return size === "xxs" || size === "xs" || size === "sm" ? "sm" : "lg";
+}
+
+/**
+ * Default of the `size` prop: the nearest `NConfigProvider`, then the `defaultSize` of the vite plugin, then `md`.
+ * Vue calls prop default factories during the component's setup, so `inject` works here. The value is read
+ * once, when the component is created.
+ */
+export function defaultSize<T extends string = GlobalSize>(): T {
+  const size = inject(CONFIG_KEY, null)?.size ?? buildSize ?? "md";
+  return size as string as T;
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
@@ -21,7 +22,7 @@ defineProps({
     default: undefined,
   },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<PageHeaderSize>, default: "md" },
+  size: { type: String as PropType<PageHeaderSize>, default: defaultSize },
   headingAs: { type: String, default: "h1" },
 });
 

@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, useId, type PropType } from "vue";
-import type { AccordionItem, AccordionType, AccordionVariant } from "../types";
+import type {
+  AccordionItem,
+  AccordionType,
+  AccordionVariant,
+  ComponentSize,
+} from "../types";
+import { defaultSize } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NAccordion" });
 
 const props = defineProps({
+  size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<readonly AccordionItem[]>, required: true },
   /** `"single"` keeps one section open, `"multiple"` lets any number be open */
   type: { type: String as PropType<AccordionType>, default: "single" },
@@ -78,6 +85,7 @@ function onKeydown(event: KeyboardEvent) {
   <div
     ref="root"
     class="n-accordion"
+    :data-size="size"
     :data-variant="variant"
     @keydown="onKeydown"
   >

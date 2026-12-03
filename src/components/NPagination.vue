@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type { ButtonColor, PaginationSize } from "../types";
 import NIcon from "./NIcon.vue";
@@ -13,7 +14,7 @@ const props = defineProps({
   /** Pages always shown at the start and the end */
   boundaries: { type: Number, default: 1 },
   showEdges: { type: Boolean, default: false },
-  size: { type: String as PropType<PaginationSize>, default: "md" },
+  size: { type: String as PropType<PaginationSize>, default: defaultSize },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   label: { type: String, default: "Pagination" },
   prevLabel: { type: String, default: "Previous page" },

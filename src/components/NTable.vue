@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type {
   TableBorder,
@@ -25,7 +26,7 @@ const props = defineProps({
   },
   caption: { type: String, default: undefined },
   label: { type: String, default: "Table" },
-  size: { type: String as PropType<TableSize>, default: "md" },
+  size: { type: String as PropType<TableSize>, default: defaultSize },
   border: { type: String as PropType<TableBorder>, default: "sm" },
   striped: { type: Boolean, default: false },
   hoverable: { type: Boolean, default: true },

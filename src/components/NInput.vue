@@ -1,12 +1,14 @@
 ﻿<script setup lang="ts">
 import { computed, inject, useAttrs, useSlots, type PropType } from "vue";
-import type { ButtonIcon } from "../types";
+import type { ButtonIcon, InputSize } from "../types";
+import { defaultSize } from "../internal/config";
 import { FIELD_KEY } from "../internal/form-context";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NInput", inheritAttrs: false });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   type: { type: String as PropType<string>, default: "text" },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
@@ -53,6 +55,7 @@ const inputAttrs = computed(() => {
 <template>
   <span
     class="n-input-wrap"
+    :data-size="size"
     :class="attrs.class"
     :style="attrs.style as any"
     :data-addon="hasPrepend || hasAppend ? '' : undefined"

@@ -11,13 +11,20 @@ import {
   type PropType,
 } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import type { BadgeVariant, ButtonColor, SelectItem } from "../types";
+import type {
+  BadgeVariant,
+  ButtonColor,
+  InputSize,
+  SelectItem,
+} from "../types";
+import { defaultSize } from "../internal/config";
 import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NSelect" });
 
 const props = defineProps({
+  size: { type: String as PropType<InputSize>, default: defaultSize },
   items: { type: Array as PropType<readonly SelectItem[]>, required: true },
   /** Shown while nothing is selected */
   placeholder: { type: String, default: undefined },
@@ -268,6 +275,7 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="n-select"
+    :data-size="size"
     :data-open="open ? '' : undefined"
     :data-side="side"
     :data-disabled="disabled ? '' : undefined"
