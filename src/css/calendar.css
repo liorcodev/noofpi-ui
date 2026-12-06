@@ -10,12 +10,11 @@
     --n-calendar-fs-lg: 1rem;
     --n-calendar-fg: var(--ui-neutral-800);
     --n-calendar-muted: var(--ui-neutral-400);
-    --n-calendar-hover: var(--ui-neutral-100);
+    --n-calendar-hover: var(--ui-hover);
 
     @variant dark {
       --n-calendar-fg: var(--ui-neutral-100);
       --n-calendar-muted: var(--ui-neutral-600);
-      --n-calendar-hover: var(--ui-neutral-800);
     }
   }
 }

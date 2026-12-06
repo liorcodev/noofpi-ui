@@ -67,6 +67,13 @@
 /* Iconify icons by name: `i-lucide-plus` (Lucide is bundled). Install `@iconify-json/<set>` and `i-<set>-<icon>` works too. */
 @plugin "./icons.js";
 
+@layer base {
+  /* Reserves the space of the scrollbar, so the page doesn't shift when its content grows past the viewport */
+  :root {
+    scrollbar-gutter: stable;
+  }
+}
+
 @layer components {
   :where([class^="i-"], [class*=" i-"]) {
     display: inline-block;

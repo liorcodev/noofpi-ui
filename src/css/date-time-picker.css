@@ -11,7 +11,7 @@
     --n-date-time-picker-time-h: 15rem;
     --n-date-time-picker-option-w: 2.75rem;
     --n-date-time-picker-option-h: 2rem;
-    --n-date-time-picker-hover: var(--ui-neutral-100);
+    --n-date-time-picker-hover: var(--ui-hover);
     --n-date-time-picker-muted: var(--ui-neutral-400);
 
     @variant dark {
@@ -19,7 +19,6 @@
       --n-date-time-picker-border: var(--ui-neutral-800);
       --n-date-time-picker-shadow:
         0 10px 20px -4px rgb(0 0 0 / 0.7), 0 4px 8px -2px rgb(0 0 0 / 0.45);
-      --n-date-time-picker-hover: var(--ui-neutral-800);
       --n-date-time-picker-muted: var(--ui-neutral-600);
     }
   }

@@ -43,6 +43,7 @@ const props = defineProps({
   sticky: { type: Boolean, default: false },
   border: { type: Boolean, default: true },
   container: { type: Boolean, default: true },
+  iconSize: { type: String, default: undefined },
   breakpoint: { type: String as PropType<HeaderBreakpoint>, default: "md" },
   navAlign: { type: String as PropType<HeaderNavAlign>, default: "left" },
   linkAs: {
@@ -184,6 +185,7 @@ onBeforeUnmount(() => {
     :data-nav-align="navAlign"
     :data-open="open ? '' : undefined"
     :data-sidebar="hasSidebar ? '' : undefined"
+    :style="iconSize ? { '--n-header-icon-size': iconSize } : undefined"
   >
     <div class="n-header-bar">
       <slot name="logo">

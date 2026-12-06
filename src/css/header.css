@@ -20,6 +20,8 @@
     --n-header-px: 1rem;
     --n-header-bg: #fff;
     --n-header-border: var(--ui-neutral-200);
+    --n-header-hover: var(--ui-hover);
+    --n-header-active-fg: var(--ui-primary-600);
     --n-header-shadow-sm:
       0 2px 4px -1px rgb(0 0 0 / 0.16), 0 1px 2px 0 rgb(0 0 0 / 0.1);
     --n-header-shadow-md:
@@ -32,6 +34,7 @@
     @variant dark {
       --n-header-bg: var(--ui-neutral-950);
       --n-header-border: var(--ui-neutral-800);
+      --n-header-active-fg: var(--ui-primary-400);
       --n-header-shadow-sm:
         0 2px 4px -1px rgb(0 0 0 / 0.6), 0 1px 2px 0 rgb(0 0 0 / 0.4);
       --n-header-shadow-md:
@@ -180,21 +183,16 @@
 
       &:hover {
         color: var(--ui-neutral-900);
-        background-color: var(--ui-neutral-100);
+        background-color: var(--n-header-hover);
 
         @variant dark {
           color: var(--ui-neutral-50);
-          background-color: var(--ui-neutral-900);
         }
       }
 
       &[data-active],
       &[aria-current="page"] {
-        color: var(--ui-primary-600);
-
-        @variant dark {
-          color: var(--ui-primary-400);
-        }
+        color: var(--n-header-active-fg);
       }
 
       &[aria-disabled="true"] {
@@ -206,6 +204,10 @@
         outline: 2px solid var(--ui-primary-500);
         outline-offset: 2px;
       }
+    }
+
+    .n-header-link .n-icon {
+      font-size: var(--n-header-icon-size, 1em);
     }
 
     .n-header-panel {

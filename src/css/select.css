@@ -10,7 +10,7 @@
     --n-select-border: var(--ui-neutral-200);
     --n-select-fg: var(--ui-neutral-800);
     --n-select-muted: var(--ui-neutral-500);
-    --n-select-hover: var(--ui-neutral-100);
+    --n-select-hover: var(--ui-hover);
     --n-select-shadow:
       0 10px 20px -4px rgb(0 0 0 / 0.2), 0 4px 8px -2px rgb(0 0 0 / 0.12);
 
@@ -19,7 +19,6 @@
       --n-select-border: var(--ui-neutral-800);
       --n-select-fg: var(--ui-neutral-100);
       --n-select-muted: var(--ui-neutral-400);
-      --n-select-hover: var(--ui-neutral-800);
       --n-select-shadow:
         0 10px 20px -4px rgb(0 0 0 / 0.7), 0 4px 8px -2px rgb(0 0 0 / 0.45);
     }

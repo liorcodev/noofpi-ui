@@ -20,7 +20,7 @@
     display: flex;
     flex-direction: column;
     height: 100dvh;
-    background-color: var(--n-dashboard-bg);
+    background-color: var(--n-dashboard-bg-custom, var(--n-dashboard-bg));
     color: var(--ui-neutral-900);
 
     &[data-size="sm"] {
@@ -31,6 +31,10 @@
     }
 
     @variant dark {
+      background-color: var(
+        --n-dashboard-dark-bg-custom,
+        var(--n-dashboard-bg)
+      );
       color: var(--ui-neutral-100);
     }
 

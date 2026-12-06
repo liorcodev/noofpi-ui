@@ -787,6 +787,8 @@ export interface HeaderProps {
   border?: boolean;
   /** Keeps the content within `--n-header-max-w` (80rem) and centers it. Default: `true` */
   container?: boolean;
+  /** Size of the navigation link icons, any CSS length, e.g. `"1.375em"`. Default: the font size of the links (the `--n-header-icon-size` token) */
+  iconSize?: string;
   /** Width from which the navigation is shown instead of the menu button. Default: `"md"` */
   breakpoint?: HeaderBreakpoint;
   /** Where the navigation sits in the bar: next to the logo, centered between the logo and the buttons, or next to the buttons. Default: `"left"` */
@@ -816,6 +818,10 @@ export interface DashboardProps {
   size?: ComponentSize;
   /** Width from which the sidebar is always visible instead of opened by the header's button. Default: `"lg"` */
   breakpoint?: DashboardBreakpoint;
+  /** Background in light mode, any CSS color, e.g. `"white"`. Default: the `--n-dashboard-bg` token */
+  background?: string;
+  /** Background in dark mode, any CSS color. Default: the dark `--n-dashboard-bg` token */
+  darkBackground?: string;
   /** Mobile sidebar state (`v-model:open`) */
   open?: boolean;
 }
@@ -835,6 +841,8 @@ export interface SidebarProps {
   groups?: SidebarGroup[];
   /** Right border. Default: `true` */
   border?: boolean;
+  /** Size of the link icons, any CSS length, e.g. `"1.375em"`. Default: the font size of the links (the `--n-sidebar-icon-size` token) */
+  iconSize?: string;
   /** Shows a button that collapses the sidebar to a rail of icons. In an `NDashboard` only from its breakpoint up. Default: `false` */
   collapsible?: boolean;
   /** Collapsed state (`v-model:collapsed`), only used with `collapsible`. Default: `false` */
@@ -1619,6 +1627,8 @@ export interface MenuProps {
   label?: string;
   /** Teleport target of the panel, so a clipping ancestor (a table, a card) can't hide it. Use `false` to render in place. Default: `"body"` */
   to?: string | HTMLElement | false;
+  /** Space between the items, any CSS length, e.g. `"0.125rem"`. Default: `"0"` (the `--n-menu-gap` token) */
+  gap?: string;
   /** Doesn't open. Default: `false` */
   disabled?: boolean;
   /** Open state (`v-model:open`) */

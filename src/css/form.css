@@ -15,6 +15,8 @@
     --n-input-px-lg: 1rem;
     --n-input-fs-lg: 1rem;
 
+    --n-number-button-hover: var(--ui-hover);
+
     --n-check-size: 1rem;
     --n-check-fs: 0.875rem;
     --n-check-size-sm: 0.875rem;
@@ -447,11 +449,7 @@
     transition: background-color 0.15s;
 
     &:hover:not(:disabled) {
-      background-color: var(--ui-neutral-100);
-
-      @variant dark {
-        background-color: var(--ui-neutral-800);
-      }
+      background-color: var(--n-number-button-hover);
     }
 
     &:disabled {

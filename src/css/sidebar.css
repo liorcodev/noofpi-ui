@@ -5,7 +5,9 @@
     --n-sidebar-collapsed-w: 4rem;
     --n-sidebar-bg: #fff;
     --n-sidebar-border: var(--ui-neutral-200);
-    --n-sidebar-fs: 0.875rem;
+    --n-sidebar-hover: var(--ui-hover);
+    --n-sidebar-active-bg: var(--ui-primary-50);
+    --n-sidebar-active-fg: var(--ui-primary-700);
     --n-sidebar-label-fs: 0.75rem;
     --n-sidebar-link-py: 0.5rem;
     --n-sidebar-link-px: 0.75rem;
@@ -21,6 +23,8 @@
     @variant dark {
       --n-sidebar-bg: var(--ui-neutral-950);
       --n-sidebar-border: var(--ui-neutral-800);
+      --n-sidebar-active-bg: var(--ui-primary-950);
+      --n-sidebar-active-fg: var(--ui-primary-300);
     }
   }
 }
@@ -138,23 +142,17 @@
 
       &:hover {
         color: var(--ui-neutral-900);
-        background-color: var(--ui-neutral-100);
+        background-color: var(--n-sidebar-hover);
 
         @variant dark {
           color: var(--ui-neutral-50);
-          background-color: var(--ui-neutral-900);
         }
       }
 
       &[data-active],
       &[aria-current="page"] {
-        color: var(--ui-primary-700);
-        background-color: var(--ui-primary-50);
-
-        @variant dark {
-          color: var(--ui-primary-300);
-          background-color: var(--ui-primary-950);
-        }
+        color: var(--n-sidebar-active-fg);
+        background-color: var(--n-sidebar-active-bg);
       }
 
       &[aria-disabled="true"] {
@@ -166,6 +164,10 @@
         outline: 2px solid var(--ui-primary-500);
         outline-offset: 2px;
       }
+    }
+
+    .n-sidebar-link .n-icon {
+      font-size: var(--n-sidebar-icon-size, 1em);
     }
 
     .n-sidebar-initial {

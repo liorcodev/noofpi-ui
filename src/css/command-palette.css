@@ -21,7 +21,7 @@
     --n-command-border: var(--ui-neutral-200);
     --n-command-fg: var(--ui-neutral-900);
     --n-command-muted: var(--ui-neutral-500);
-    --n-command-hover: var(--ui-neutral-100);
+    --n-command-hover: var(--ui-hover);
     --n-command-shadow:
       0 30px 70px -20px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.2);
 
@@ -30,7 +30,6 @@
       --n-command-border: var(--ui-neutral-700);
       --n-command-fg: var(--ui-neutral-50);
       --n-command-muted: var(--ui-neutral-400);
-      --n-command-hover: var(--ui-neutral-800);
       --n-command-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
     }
   }

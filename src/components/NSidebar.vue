@@ -14,6 +14,7 @@ const props = defineProps({
   items: { type: Array as PropType<HeaderItem[]>, default: () => [] },
   groups: { type: Array as PropType<SidebarGroup[]>, default: () => [] },
   border: { type: Boolean, default: true },
+  iconSize: { type: String, default: undefined },
   collapsible: { type: Boolean, default: false },
   linkAs: {
     type: [String, Object, Function] as PropType<string | object>,
@@ -77,6 +78,7 @@ function linkAttrs(item: HeaderItem) {
     class="n-sidebar"
     :data-size="size"
     :aria-label="label"
+    :style="iconSize ? { '--n-sidebar-icon-size': iconSize } : undefined"
     :data-border="border ? '' : undefined"
     :data-collapsed="rail ? '' : undefined"
   >

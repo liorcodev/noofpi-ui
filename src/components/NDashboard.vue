@@ -20,6 +20,8 @@ const props = defineProps({
     type: String as PropType<DashboardBreakpoint>,
     default: "lg",
   },
+  background: { type: String, default: undefined },
+  darkBackground: { type: String, default: undefined },
 });
 
 const open = defineModel<boolean>("open", { default: false });
@@ -83,6 +85,10 @@ onBeforeUnmount(() => {
     :data-size="size"
     :data-breakpoint="breakpoint"
     :data-open="open ? '' : undefined"
+    :style="{
+      '--n-dashboard-bg-custom': background,
+      '--n-dashboard-dark-bg-custom': darkBackground,
+    }"
   >
     <slot name="header" />
 

@@ -17,7 +17,7 @@
     --n-tree-fg: var(--ui-neutral-800);
     --n-tree-muted: var(--ui-neutral-500);
     --n-tree-border: var(--ui-neutral-200);
-    --n-tree-hover: var(--ui-neutral-100);
+    --n-tree-hover: var(--ui-hover);
     --n-tree-selected: color-mix(
       in oklab,
       var(--ui-primary-500) 12%,
@@ -29,7 +29,6 @@
       --n-tree-fg: var(--ui-neutral-100);
       --n-tree-muted: var(--ui-neutral-400);
       --n-tree-border: var(--ui-neutral-800);
-      --n-tree-hover: var(--ui-neutral-800);
       --n-tree-selected: color-mix(
         in oklab,
         var(--ui-primary-400) 16%,

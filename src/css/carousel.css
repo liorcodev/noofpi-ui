@@ -37,7 +37,7 @@
     --n-carousel-dot: var(--ui-neutral-300);
     --n-carousel-dot-hover: var(--ui-neutral-400);
     --n-carousel-control: var(--ui-neutral-600);
-    --n-carousel-control-hover: var(--ui-neutral-100);
+    --n-carousel-control-hover: var(--ui-hover);
 
     @variant dark {
       --n-carousel-arrow-bg: rgb(23 23 23 / 0.85);
@@ -45,7 +45,6 @@
       --n-carousel-dot: var(--ui-neutral-700);
       --n-carousel-dot-hover: var(--ui-neutral-500);
       --n-carousel-control: var(--ui-neutral-400);
-      --n-carousel-control-hover: var(--ui-neutral-800);
     }
 
     display: flex;

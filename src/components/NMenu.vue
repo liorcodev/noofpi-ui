@@ -35,6 +35,7 @@ const props = defineProps({
     type: [String, Object, Boolean] as PropType<MenuProps["to"]>,
     default: "body",
   },
+  gap: { type: String, default: undefined },
   disabled: { type: Boolean, default: false },
 });
 
@@ -116,6 +117,7 @@ function enabledItems() {
 }
 
 let focusOnOpen: "panel" | "first" | "last" = "panel";
+let focusedByHover = false;
 
 const EDGE_GAP = 8;
 const resolvedPlacement = ref<MenuPlacement>(props.placement);
@@ -270,6 +272,7 @@ function onKeydown(event: KeyboardEvent) {
 
   const items = enabledItems();
   const current = items.indexOf(document.activeElement as HTMLElement);
+  focusedByHover = false;
   let next: HTMLElement | undefined;
   if (key === "ArrowDown") next = items[(current + 1) % items.length];
   else if (key === "ArrowUp")
@@ -297,8 +300,17 @@ function onItemClick(item: MenuItem, event: MouseEvent) {
 }
 
 function onItemHover(item: MenuItem, event: MouseEvent) {
-  if (!item.disabled)
+  if (!item.disabled) {
     (event.currentTarget as HTMLElement).focus({ preventScroll: true });
+    focusedByHover = true;
+  }
+}
+
+// Clears the highlight of a hovered row when the pointer leaves the panel
+function onPanelLeave() {
+  if (!focusedByHover) return;
+  focusedByHover = false;
+  panel.value?.focus({ preventScroll: true });
 }
 
 function onPointerDown(event: PointerEvent) {
@@ -352,8 +364,9 @@ onBeforeUnmount(() => {
           :aria-label="label"
           :data-size="size"
           :data-placement="resolvedPlacement"
-          :style="panelStyle"
+          :style="[panelStyle, gap ? { '--n-menu-gap': gap } : undefined]"
           @keydown="onKeydown"
+          @mouseleave="onPanelLeave"
         >
           <div v-if="$slots.header" class="n-menu-header">
             <slot name="header" />

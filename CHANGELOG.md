@@ -2,6 +2,26 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] - 2026-12-06
+
+### Added
+
+- `gap` on `NMenu`: the space between the items, any CSS length (`gap="0.125rem"`). It sets the new `--n-menu-gap` token (default `0`) on the panel, which is now a flex column.
+- `background` and `darkBackground` on `NDashboard`: the background color in light and in dark mode, any CSS color (`background="white"`). Without them the `--n-dashboard-bg` token is used.
+- `iconSize` on `NHeader`: the size of the navigation link icons, any CSS length (`icon-size="1.375em"`). It sets the new `--n-header-icon-size` token, which defaults to the font size of the links.
+- `--n-header-hover` and `--n-header-active-fg` on `NHeader`: the background of a hovered navigation link and the text color of the current page's link (the hover follows `--ui-hover`).
+- `--n-sidebar-hover`, `--n-sidebar-active-bg` and `--n-sidebar-active-fg` on `NSidebar`: the background of a hovered link and the background and text color of the current page's link (the hover follows `--ui-hover`).
+- `iconSize` on `NSidebar`: the size of the link icons, any CSS length (`icon-size="1.375em"`). It sets the new `--n-sidebar-icon-size` token, which defaults to the font size of the links.
+
+### Changed
+
+- `--ui-hover`: one token for the gray behind hovered items (`--ui-neutral-100` in light mode, `--ui-neutral-800` in dark). `NMenu`, `NSelect`, `NTree`, `NCommandPalette`, `NCalendar` (and the date pickers), `NPagination`, the `NCarousel` controls, the `NNumberInput` buttons (`--n-number-button-hover`) and `NSidebar` links use it, so `:root { --ui-hover: #eef2ff; }` changes them all. Their own `--n-*-hover` tokens still work. The `NSidebar` hover in dark mode is now `--ui-neutral-800` (was `900`).
+- `scrollbar-gutter: stable` is set on `:root`, so the page no longer shifts when a scrollbar appears or disappears. Override it with plain CSS after the import, e.g. `:root { scrollbar-gutter: auto; }`.
+
+### Fixed
+
+- `NMenu` no longer keeps the last hovered item highlighted after the pointer leaves the panel.
+
 ## [1.11.2] - 2026-12-06
 
 ### Fixed
