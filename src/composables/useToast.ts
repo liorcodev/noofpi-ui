@@ -9,6 +9,8 @@ let counter = 0;
 function add(options: ToastOptions): Toast {
   const id = options.id ?? `n-toast-${++counter}`;
   const toast: Toast = { ...options, id };
+  // This store is module-level, so on a server it would be shared by every request and leak toasts between them
+  if (typeof window === "undefined") return toast;
   const index = toasts.value.findIndex((item) => item.id === id);
   toasts.value =
     index === -1

@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.11.2] - 2026-12-06
+
+### Fixed
+
+- `toast.add()` no longer stores toasts on the server. The toast list is module-level, so a toast added during SSR stayed in server memory and was rendered in every later request, stacking up on each refresh.
+
 ## [1.11.1] - 2026-12-03
 
 ### Added
