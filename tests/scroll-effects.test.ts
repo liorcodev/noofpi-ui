@@ -208,9 +208,21 @@ describe("NParallax", () => {
     wrapper.unmount();
   });
 
-  it("follows the x axis", () => {
-    const wrapper = mount(NParallax, { props: { axis: "x" } });
+  it("moves sideways on the x axis as the page scrolls down", () => {
+    vi.stubGlobal("innerHeight", 1000);
+    const wrapper = mount(NParallax, {
+      props: { axis: "x", speed: 0.5 },
+      attachTo: document.body,
+    });
     expect(wrapper.attributes("data-axis")).toBe("x");
+    wrapper.element.getBoundingClientRect = () =>
+      ({ top: 100, height: 200, left: 40, width: 100 }) as DOMRect;
+    intersect(observers[0]!, wrapper.element);
+    window.dispatchEvent(new Event("scroll"));
+    expect(wrapper.element.style.getPropertyValue("--n-parallax-offset")).toBe(
+      "150.0px",
+    );
+    wrapper.unmount();
   });
 });
 

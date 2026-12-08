@@ -17,16 +17,14 @@ const props = defineProps({
 const root = ref<unknown>(null);
 let stop: (() => void) | undefined;
 
-// The wrapper is measured and the inner layer is moved, so the move doesn't feed back into the measure
+// The wrapper is measured and the inner layer is moved, so the move doesn't feed back into the measure.
+// Scrolling is vertical, so the offset always follows the vertical position; `axis` only picks the direction it moves in.
 const update = () => {
   const el = elementOf(root.value);
   if (!el) return;
   const rect = el.getBoundingClientRect();
-  const [size, start, length] =
-    props.axis === "x"
-      ? ([rect.width, rect.left, window.innerWidth] as const)
-      : ([rect.height, rect.top, window.innerHeight] as const);
-  const offset = (length / 2 - (start + size / 2)) * props.speed;
+  const offset =
+    (window.innerHeight / 2 - (rect.top + rect.height / 2)) * props.speed;
   el.style.setProperty("--n-parallax-offset", `${offset.toFixed(1)}px`);
 };
 
