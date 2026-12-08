@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.13.2] - 2026-12-08
+
+### Fixed
+
+- `NTable` `cell-*` slots typed `value` as `unknown`, so using it as a prop (for example a badge label) failed type checking. `cell-<field>` now types `value` as that field of the row. Columns that are not a field of the row keep `unknown`.
+
 ## [1.13.1] - 2026-12-08
 
 ### Fixed

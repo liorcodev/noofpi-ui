@@ -48,23 +48,32 @@ const emit = defineEmits<{
 
 const sort = defineModel<TableSort | undefined>("sort");
 
-defineSlots<{
-  /** Content of a cell. Default: the row's value for the column */
-  [name: `cell-${string}`]: (props: {
-    row: T;
-    value: unknown;
-    index: number;
-    column: TableColumn;
-  }) => unknown;
-  /** Content of a column's header. Default: its `label` */
-  [name: `header-${string}`]: (props: { column: TableColumn }) => unknown;
-  /** Replaces the `empty` text */
-  empty?: () => unknown;
-  /** Replaces the `loadingLabel` and spinner */
-  loading?: () => unknown;
-  /** Below the rows, outside the scroll area, e.g. pagination */
-  footer?: () => unknown;
-}>();
+type CellProps<V> = {
+  row: T;
+  value: V;
+  index: number;
+  column: TableColumn;
+};
+
+defineSlots<
+  {
+    /** Content of a cell. Default: the row's value for the column */
+    [K in keyof T & string as `cell-${K}`]?: (
+      props: CellProps<T[K]>,
+    ) => unknown;
+  } & {
+    /** Content of a cell for a column that is not a field of the row */
+    [name: `cell-${string}`]: (props: CellProps<unknown>) => unknown;
+    /** Content of a column's header. Default: its `label` */
+    [name: `header-${string}`]: (props: { column: TableColumn }) => unknown;
+    /** Replaces the `empty` text */
+    empty?: () => unknown;
+    /** Replaces the `loadingLabel` and spinner */
+    loading?: () => unknown;
+    /** Below the rows, outside the scroll area, e.g. pagination */
+    footer?: () => unknown;
+  }
+>();
 
 const collator = new Intl.Collator(undefined, {
   numeric: true,
