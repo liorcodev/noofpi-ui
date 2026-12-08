@@ -1,0 +1,21 @@
+@layer components {
+  .n-parallax {
+    position: relative;
+
+    .n-parallax-layer {
+      transform: translate3d(0, var(--n-parallax-offset, 0), 0);
+      will-change: transform;
+    }
+
+    &[data-axis="x"] .n-parallax-layer {
+      transform: translate3d(var(--n-parallax-offset, 0), 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-parallax .n-parallax-layer {
+      transform: none !important;
+      will-change: auto;
+    }
+  }
+}

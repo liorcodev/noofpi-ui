@@ -1,0 +1,409 @@
+@property --n-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  .n-glow {
+    --n-glow-color: var(--ui-primary-500);
+    --n-glow-size: 1.6;
+    --n-glow-blur: 12px;
+    --n-glow-conic:
+      var(--ui-primary-500), var(--ui-secondary-500), var(--ui-primary-500);
+    --n-glow-opacity: 0.6;
+    --n-glow-duration: 3s;
+    --n-glow-radius: 50%;
+    --n-glow-ring-gap: 4px;
+    --n-glow-orbit-gap: 0.5rem;
+    /* Where the light of the content's edge ends, as a part of the halo: the halo reaches `size` times the content */
+    --n-glow-edge: calc(100% / var(--n-glow-size));
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+
+    &[data-shape="rounded"] {
+      --n-glow-radius: 0.75rem;
+    }
+
+    &[data-shape="square"] {
+      --n-glow-radius: 0;
+    }
+  }
+
+  .n-glow-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .n-glow-content {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .n-glow-halo,
+  .n-glow-gradient,
+  .n-glow-aurora,
+  .n-glow-frost {
+    position: absolute;
+    inset: calc((1 - var(--n-glow-size)) * 50%);
+  }
+
+  /* Full light at the content's edge, fading out where `size` ends */
+  .n-glow-halo,
+  .n-glow-gradient {
+    opacity: var(--n-glow-opacity);
+    filter: blur(var(--n-glow-blur));
+    mask-image: radial-gradient(
+      closest-side,
+      #000 calc(var(--n-glow-edge) * 0.85),
+      transparent
+    );
+  }
+
+  .n-glow-halo {
+    background: var(--n-glow-color);
+
+    .n-glow[data-animate] & {
+      animation: n-glow-pulse var(--n-glow-duration) ease-in-out infinite
+        alternate;
+    }
+  }
+
+  .n-glow-gradient {
+    background: conic-gradient(from var(--n-glow-angle), var(--n-glow-conic));
+
+    .n-glow[data-animate] & {
+      animation: n-glow-turn calc(var(--n-glow-duration) * 3) linear infinite;
+    }
+  }
+
+  .n-glow-aurora {
+    overflow: hidden;
+    border-radius: var(--n-glow-radius);
+    mask-image: radial-gradient(
+      closest-side,
+      #000 calc(var(--n-glow-edge) * 0.9),
+      transparent
+    );
+  }
+
+  .n-glow-cloud {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--n-cloud-color);
+    opacity: var(--n-glow-opacity);
+    filter: blur(calc(var(--n-glow-blur) * 2));
+
+    .n-glow[data-animate] & {
+      animation: n-glow-drift var(--n-cloud-duration) ease-in-out
+        var(--n-cloud-delay) infinite alternate;
+    }
+  }
+
+  /* A frosted disc that softens what is behind the content; its edge fades out */
+  .n-glow-frost {
+    border-radius: var(--n-glow-radius);
+    backdrop-filter: blur(10px);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  }
+
+  .n-glow-orbit {
+    position: absolute;
+    inset: calc(-1 * var(--n-glow-orbit-gap));
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0.5rem;
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      border-radius: 50%;
+      background: var(--n-glow-color);
+      box-shadow: 0 0 0.75rem 0.15rem var(--n-glow-color);
+    }
+
+    .n-glow[data-animate] & {
+      animation: n-glow-spin calc(var(--n-glow-duration) * 2) linear infinite;
+    }
+  }
+
+  .n-glow-particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .n-glow-particle {
+    position: absolute;
+    bottom: 0;
+    width: var(--n-part-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--n-glow-color);
+    box-shadow: 0 0 6px var(--n-glow-color);
+    opacity: 0;
+
+    .n-glow[data-animate] & {
+      animation: n-glow-rise var(--n-part-duration) ease-out var(--n-part-delay)
+        infinite;
+    }
+  }
+
+  .n-glow-spotlight {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--n-glow-radius);
+    background: radial-gradient(
+      circle at var(--n-glow-x, 50%) var(--n-glow-y, 50%),
+      rgb(255 255 255 / 0.45),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+
+    .n-glow:hover & {
+      opacity: 1;
+    }
+  }
+
+  .n-glow-ring {
+    /* Thickness: `--n-glow-ring-width` when set, else 2px (3px for the conic ring) */
+    --n-ring-w: var(--n-glow-ring-width, 2px);
+
+    position: absolute;
+    inset: calc(-1 * var(--n-glow-ring-gap));
+    border-radius: var(--n-glow-radius);
+    border: var(--n-ring-w) solid var(--n-glow-color);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--n-ring-w));
+      border-radius: inherit;
+      border: inherit;
+      opacity: 0;
+    }
+
+    .n-glow[data-animate] &[data-ring="pulse"] {
+      animation: n-glow-ripple var(--n-glow-duration) ease-out infinite;
+
+      &::after {
+        animation: n-glow-ripple var(--n-glow-duration) ease-out
+          calc(var(--n-glow-duration) / 2) infinite;
+      }
+    }
+
+    &[data-ring="conic"] {
+      --n-ring-w: var(--n-glow-ring-width, 3px);
+
+      border: 0;
+      padding: var(--n-ring-w);
+      background: conic-gradient(
+        from var(--n-glow-angle),
+        var(--n-glow-color),
+        transparent 45%,
+        var(--n-glow-color)
+      );
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .n-glow[data-animate] &[data-ring="conic"] {
+      animation: n-glow-turn calc(var(--n-glow-duration) * 2) linear infinite;
+    }
+  }
+
+  .n-glow-sparkles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .n-glow-spark {
+    position: absolute;
+    width: var(--n-spark-size);
+    height: var(--n-spark-size);
+    translate: -50% -50%;
+    background: var(--n-glow-color);
+
+    .n-glow[data-animate] & {
+      animation: n-glow-twinkle var(--n-spark-duration) ease-in-out
+        var(--n-spark-delay) infinite;
+    }
+
+    [data-spark="plus"] & {
+      clip-path: polygon(
+        40% 0,
+        60% 0,
+        60% 40%,
+        100% 40%,
+        100% 60%,
+        60% 60%,
+        60% 100%,
+        40% 100%,
+        40% 60%,
+        0 60%,
+        0 40%,
+        40% 40%
+      );
+    }
+
+    [data-spark="star"] & {
+      clip-path: polygon(
+        50% 0,
+        62% 38%,
+        100% 50%,
+        62% 62%,
+        50% 100%,
+        38% 62%,
+        0 50%,
+        38% 38%
+      );
+    }
+
+    [data-spark="dot"] & {
+      border-radius: 50%;
+    }
+  }
+
+  .n-glow-shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--n-glow-radius);
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto -20% 0;
+      width: 40%;
+      background: linear-gradient(
+        100deg,
+        transparent,
+        rgb(255 255 255 / 0.55),
+        transparent
+      );
+      translate: -150% 0;
+    }
+
+    .n-glow[data-animate] &::before {
+      animation: n-glow-shine calc(var(--n-glow-duration) * 1.5) ease-in-out
+        infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-glow-halo,
+    .n-glow-gradient,
+    .n-glow-cloud,
+    .n-glow-orbit,
+    .n-glow-particle,
+    .n-glow-ring,
+    .n-glow-ring::after,
+    .n-glow-spark {
+      animation: none !important;
+    }
+
+    .n-glow-shine,
+    .n-glow-orbit,
+    .n-glow-particles {
+      display: none;
+    }
+  }
+
+  @keyframes n-glow-pulse {
+    from {
+      scale: 0.92;
+      opacity: calc(var(--n-glow-opacity) * 0.7);
+    }
+
+    to {
+      scale: 1.06;
+      opacity: var(--n-glow-opacity);
+    }
+  }
+
+  @keyframes n-glow-ripple {
+    from {
+      scale: 1;
+      opacity: 0.7;
+    }
+
+    to {
+      scale: 1.35;
+      opacity: 0;
+    }
+  }
+
+  @keyframes n-glow-turn {
+    to {
+      --n-glow-angle: 360deg;
+    }
+  }
+
+  @keyframes n-glow-twinkle {
+    0%,
+    100% {
+      scale: 0.2;
+      opacity: 0;
+    }
+
+    50% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+
+  @keyframes n-glow-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes n-glow-drift {
+    to {
+      translate: var(--n-cloud-dx) var(--n-cloud-dy);
+      scale: 1.2;
+    }
+  }
+
+  @keyframes n-glow-rise {
+    0% {
+      translate: 0 0;
+      opacity: 0;
+    }
+
+    20% {
+      opacity: 1;
+    }
+
+    100% {
+      translate: 0 calc(-1 * var(--n-part-rise));
+      opacity: 0;
+    }
+  }
+
+  @keyframes n-glow-shine {
+    0%,
+    55% {
+      translate: -150% 0;
+    }
+
+    100% {
+      translate: 350% 0;
+    }
+  }
+}

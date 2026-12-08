@@ -37,6 +37,7 @@ export { default as NFilterBar } from "./components/NFilterBar.vue";
 export { default as NFooter } from "./components/NFooter.vue";
 export { default as NForm } from "./components/NForm.vue";
 export { default as NFormField } from "./components/NFormField.vue";
+export { default as NGlow } from "./components/NGlow.vue";
 export { default as NHeader } from "./components/NHeader.vue";
 export { default as NHeroPage } from "./components/NHeroPage.vue";
 export { default as NIcon } from "./components/NIcon.vue";
@@ -51,15 +52,21 @@ export { default as NMenu } from "./components/NMenu.vue";
 export { default as NNumberInput } from "./components/NNumberInput.vue";
 export { default as NPageHeader } from "./components/NPageHeader.vue";
 export { default as NPagination } from "./components/NPagination.vue";
+export { default as NParallax } from "./components/NParallax.vue";
 export { default as NPinInput } from "./components/NPinInput.vue";
 export { default as NPopover } from "./components/NPopover.vue";
 export { default as NProgress } from "./components/NProgress.vue";
 export { default as NQRCode } from "./components/NQRCode.vue";
 export { default as NRadioGroup } from "./components/NRadioGroup.vue";
 export { default as NRating } from "./components/NRating.vue";
+export { default as NScrollBackground } from "./components/NScrollBackground.vue";
+export { default as NScrollReveal } from "./components/NScrollReveal.vue";
+export { default as NScrollStack } from "./components/NScrollStack.vue";
+export { default as NScrollSteps } from "./components/NScrollSteps.vue";
 export { default as NScrollToTop } from "./components/NScrollToTop.vue";
 export { default as NSelect } from "./components/NSelect.vue";
 export { default as NSeparator } from "./components/NSeparator.vue";
+export { default as NSection } from "./components/NSection.vue";
 export { default as NShapes } from "./components/NShapes.vue";
 export { default as NSidebar } from "./components/NSidebar.vue";
 export { default as NSkeleton } from "./components/NSkeleton.vue";
@@ -123,6 +130,10 @@ export {
   FILTER_BAR_FILTER_TYPES,
   FOOTER_BRAND_ALIGNS,
   FOOTER_COPYRIGHT_ALIGNS,
+  GLOW_EFFECTS,
+  GLOW_RING_STYLES,
+  GLOW_SHAPES,
+  GLOW_SPARKLE_SHAPES,
   HEADER_BREAKPOINTS,
   HEADER_NAV_ALIGNS,
   HEADER_SHADOWS,
@@ -138,12 +149,17 @@ export {
   PAGINATION_SIZES,
   POPOVER_PLACEMENTS,
   POPOVER_TRIGGERS,
+  PARALLAX_AXES,
   PIN_INPUT_TYPES,
   PROGRESS_SIZES,
   QR_CODE_ERROR_CORRECTIONS,
   QR_CODE_FORMATS,
   SEPARATOR_ALIGNS,
   SEPARATOR_ORIENTATIONS,
+  SCROLL_BACKGROUND_EFFECTS,
+  SCROLL_REVEAL_EFFECTS,
+  SCROLL_STEPS_SIDES,
+  SECTION_ALIGNS,
   SEPARATOR_VARIANTS,
   SHAPE_ANIMATIONS,
   SHAPE_KINDS,
@@ -285,6 +301,11 @@ export type {
   FormIssue,
   FormProps,
   FormSchema,
+  GlowEffect,
+  GlowProps,
+  GlowRingStyle,
+  GlowShape,
+  GlowSparkleShape,
   HeaderBreakpoint,
   HeaderButton,
   HeaderItem,
@@ -319,6 +340,8 @@ export type {
   PageHeaderSize,
   PaginationProps,
   PaginationSize,
+  ParallaxAxis,
+  ParallaxProps,
   PinInputType,
   PopoverPlacement,
   PopoverProps,
@@ -334,6 +357,16 @@ export type {
   RatingSize,
   SeparatorAlign,
   SeparatorOrientation,
+  ScrollBackgroundEffect,
+  ScrollBackgroundProps,
+  ScrollRevealEffect,
+  ScrollRevealProps,
+  ScrollStackProps,
+  ScrollStepsItem,
+  ScrollStepsProps,
+  ScrollStepsSide,
+  SectionAlign,
+  SectionProps,
   SeparatorProps,
   SeparatorVariant,
   ShapeAnimation,

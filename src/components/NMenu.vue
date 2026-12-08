@@ -12,6 +12,7 @@ import {
 } from "vue";
 import type { MenuItem, MenuPlacement, MenuProps, MenuSize } from "../types";
 import { defaultSize } from "../internal/config";
+import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NMenu" });
@@ -294,9 +295,11 @@ function onItemClick(item: MenuItem, event: MouseEvent) {
     event.preventDefault();
     return;
   }
+  // A router link calls `preventDefault()` itself before this runs, which must not count as the handler keeping the menu open
+  const navigated = event.defaultPrevented;
   item.onSelect?.(event);
   emit("select", item);
-  if (!event.defaultPrevented) close(true);
+  if (navigated || !event.defaultPrevented) close(true);
 }
 
 function onItemHover(item: MenuItem, event: MouseEvent) {
@@ -382,6 +385,11 @@ onBeforeUnmount(() => {
               <span v-if="item.description" class="n-menu-label-description">{{
                 item.description
               }}</span>
+              <NBadge
+                v-if="item.badge"
+                v-bind="item.badge"
+                class="n-menu-label-badge"
+              />
             </div>
             <component
               :is="item.to ? linkAs : 'button'"

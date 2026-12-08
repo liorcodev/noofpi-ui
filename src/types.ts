@@ -115,6 +115,30 @@ export interface HeroPageProps {
   headingAs?: string;
 }
 
+export const SECTION_ALIGNS = ["center", "start"] as const;
+
+export type SectionAlign = (typeof SECTION_ALIGNS)[number];
+
+export interface SectionProps {
+  /** Default: `"md"` */
+  size?: ComponentSize;
+  /** Element or component to render, e.g. `"div"`. Default: `"section"` */
+  as?: string | Component;
+  /** Small text above the title */
+  eyebrow?: string;
+  title?: string;
+  /** Text under the title */
+  description?: string;
+  /** Icon in a tinted tile above the title */
+  icon?: ButtonIcon;
+  /** Color of the icon tile and the eyebrow: a `ButtonColor` name or any CSS color. Default: `"primary"` */
+  color?: string;
+  /** `"center"` centers the header, `"start"` follows the writing direction (RTL aware). Default: `"center"` */
+  align?: SectionAlign;
+  /** Element of the title. Default: `"h2"` */
+  headingAs?: string;
+}
+
 export const MARQUEE_SIZES = ["sm", "md", "lg"] as const;
 
 export type MarqueeSize = (typeof MARQUEE_SIZES)[number];
@@ -259,6 +283,178 @@ export interface BlobsProps {
   animate?: boolean;
   /** Seconds of one drift, a bigger number is slower. Default: `24` */
   duration?: number;
+}
+
+export const GLOW_EFFECTS = [
+  "glow",
+  "gradient",
+  "aurora",
+  "blur",
+  "ring",
+  "orbit",
+  "sparkles",
+  "particles",
+  "shine",
+  "spotlight",
+] as const;
+export const GLOW_SHAPES = ["circle", "rounded", "square"] as const;
+export const GLOW_RING_STYLES = ["pulse", "conic"] as const;
+export const GLOW_SPARKLE_SHAPES = ["plus", "star", "dot"] as const;
+
+export type GlowEffect = (typeof GLOW_EFFECTS)[number];
+export type GlowShape = (typeof GLOW_SHAPES)[number];
+export type GlowRingStyle = (typeof GLOW_RING_STYLES)[number];
+export type GlowSparkleShape = (typeof GLOW_SPARKLE_SHAPES)[number];
+
+export interface GlowProps {
+  /** Element or component to render, e.g. `"span"`. Default: `"div"` */
+  as?: string | Component;
+  /** Effects around the content, combined as you like: `glow` (soft light), `gradient` (turning multicolor light), `aurora` (drifting colored clouds), `blur` (frosted halo), `ring`, `orbit` (a dot circling the content), `sparkles`, `particles` (dots rising), `shine` (a highlight sweeping over the content) and `spotlight` (light under the pointer). Default: `["glow"]` */
+  effects?: GlowEffect[];
+  /** A `ButtonColor` name (`"primary"`, `"secondary"`, ...) or any CSS color. Default: `"primary"` */
+  color?: string;
+  /** Colors of `gradient` and `aurora`, color names or any CSS colors. Default: `color` and `"secondary"` */
+  colors?: string[];
+  /** Shade (50 to 950) used for color names. Default: `500` */
+  shade?: number;
+  /** Outline of the effects, matching the content. Default: `"circle"` */
+  shape?: GlowShape;
+  /** How far the light reaches, as a multiple of the content, 1 to 4 (`2` doubles it). Default: `1.6` */
+  size?: number;
+  /** Extra softness of the light in px, on top of its fade. Default: `12` */
+  blur?: number;
+  /** 0 to 1, strength of the light. Default: `0.6` */
+  opacity?: number;
+  /** `"pulse"` is a ripple that spreads and fades, `"conic"` a gradient that turns around the content. Default: `"pulse"` */
+  ringStyle?: GlowRingStyle;
+  /** Space between the content and the `ring` in px. Default: `4` */
+  ringGap?: number;
+  /** Thickness of the `ring` in px. Default: `2` (`3` for `"conic"`) */
+  ringWidth?: number;
+  /** Space between the content and the `orbit` dot in px. Default: `8` */
+  orbitGap?: number;
+  /** How many sparkles, 0 to 40. Default: `8` */
+  sparkleCount?: number;
+  /** Default: `"plus"` */
+  sparkleShape?: GlowSparkleShape;
+  /** How many particles, 0 to 40. Default: `12` */
+  particleCount?: number;
+  /** Same seed, same sparkles (also on the server). Default: `1` */
+  seed?: number;
+  /** Move the effects. Stopped by `prefers-reduced-motion`. Default: `true` */
+  animate?: boolean;
+  /** Seconds of one cycle, a bigger number is slower. Default: `3` */
+  duration?: number;
+}
+
+export const SCROLL_REVEAL_EFFECTS = [
+  "fade",
+  "slide-up",
+  "slide-down",
+  "slide-left",
+  "slide-right",
+  "scale",
+  "blur",
+] as const;
+
+export type ScrollRevealEffect = (typeof SCROLL_REVEAL_EFFECTS)[number];
+
+export interface ScrollRevealProps {
+  /** Element or component to render, e.g. `"section"`. Default: `"div"` */
+  as?: string | Component;
+  /** How the content shows up. Default: `"slide-up"` */
+  effect?: ScrollRevealEffect;
+  /** Milliseconds to wait before the effect. Default: `0` */
+  delay?: number;
+  /** Milliseconds of the effect. Default: `800` */
+  duration?: number;
+  /** Reveal each direct child in turn, this many ms after the previous one. `0` reveals the wrapper as one. Default: `0` */
+  stagger?: number;
+  /** Share of the content (0 to 1) that must be in view to reveal it. Default: `0.15` */
+  threshold?: number;
+  /** Reveal once. `false` hides the content again when it leaves the view. Default: `true` */
+  once?: boolean;
+}
+
+export interface ScrollStackProps {
+  /** Element or component to render, e.g. `"section"`. Default: `"div"` */
+  as?: string | Component;
+  /** Space in px between the top of the viewport and the first card, e.g. the height of a fixed header. Default: `80` */
+  top?: number;
+  /** Space in px between the stuck cards, so each one shows its edge. Default: `16` */
+  offset?: number;
+  /** Space in px between the cards before they stack. Default: `32` */
+  gap?: number;
+  /** How much a card shrinks for each card stacked over it, 0 to 0.2. Default: `0.05` */
+  scale?: number;
+  /** How much a card darkens for each card stacked over it, 0 to 1. Default: `0.08` */
+  dim?: number;
+  /** Blur in px of a card for each card stacked over it. Default: `0` */
+  blur?: number;
+}
+
+export const SCROLL_BACKGROUND_EFFECTS = [
+  "fade",
+  "zoom",
+  "parallax",
+  "none",
+] as const;
+
+export type ScrollBackgroundEffect = (typeof SCROLL_BACKGROUND_EFFECTS)[number];
+
+export interface ScrollBackgroundProps {
+  /** Element or component to render, e.g. `"section"`. Default: `"div"` */
+  as?: string | Component;
+  /** URL of the background image. Use the `background` slot for anything else (a gradient, a video) */
+  src?: string;
+  /** What the background does while the content scrolls over it: `fade` (appears as the section comes in and goes as it leaves), `zoom` (settles from a close-up), `parallax` (drifts slower than the content) or `none`. Default: `"fade"` */
+  effect?: ScrollBackgroundEffect;
+  /** 0 to 1, darkness laid over the background so the content stays readable. Default: `0.4` */
+  overlay?: number;
+  /** Blur in px of the background. Default: `0` */
+  blur?: number;
+  /** Distance in px the `parallax` background drifts over the section. Default: `80` */
+  distance?: number;
+}
+
+export const PARALLAX_AXES = ["y", "x"] as const;
+
+export type ParallaxAxis = (typeof PARALLAX_AXES)[number];
+
+export interface ParallaxProps {
+  /** Element or component to render, e.g. `"section"`. Default: `"div"` */
+  as?: string | Component;
+  /** -1 to 1. Positive lags behind the page (appears slower), negative runs ahead (appears faster). Default: `0.2` */
+  speed?: number;
+  /** Default: `"y"` */
+  axis?: ParallaxAxis;
+}
+
+export const SCROLL_STEPS_SIDES = ["start", "end"] as const;
+
+export type ScrollStepsSide = (typeof SCROLL_STEPS_SIDES)[number];
+
+export interface ScrollStepsItem {
+  title?: string;
+  description?: string;
+  /** Image shown in the sticky pane while this step is active */
+  image?: string;
+  /** Alt text of `image` */
+  alt?: string;
+}
+
+export interface ScrollStepsProps {
+  /** Element or component to render, e.g. `"div"`. Default: `"section"` */
+  as?: string | Component;
+  steps?: ScrollStepsItem[];
+  /** Index of the active step (v-model). Default: `0` */
+  modelValue?: number;
+  /** Which side the sticky pane is on. Default: `"end"` */
+  side?: ScrollStepsSide;
+  /** Space in px between the top of the viewport and the sticky pane. Default: `80` */
+  top?: number;
+  /** Tag of the step titles. Default: `"h3"` */
+  headingAs?: string;
 }
 
 export const SHAPE_KINDS = [
@@ -639,13 +835,13 @@ export interface TableSort {
   direction: TableSortDirection;
 }
 
-export interface TableProps {
+export interface TableProps<T extends object = TableRow> {
   /** Element or component to render, e.g. `"section"`. Default: `"div"` */
   as?: string | Component;
   columns: TableColumn[];
-  data?: TableRow[];
+  data?: T[];
   /** Key in the row, or a function, that identifies it. Default: the row's index */
-  rowKey?: string | ((row: TableRow, index: number) => string | number);
+  rowKey?: string | ((row: T, index: number) => string | number);
   /** Title of the table, shown above it and used as its accessible name */
   caption?: string;
   /** Default: `"md"` */
@@ -1596,6 +1792,8 @@ export interface MenuItem {
   label?: string;
   /** Text under a `"label"` */
   description?: string;
+  /** Badge under a `"label"`, e.g. `{ label: "admin", color: "error", variant: "soft", pill: true }` */
+  badge?: BadgeProps;
   icon?: ButtonIcon;
   /** Link target: `href` of an `<a>`, or `to` of `linkAs` (e.g. `NuxtLink`). Without it the item is a button */
   to?: string;

@@ -29,6 +29,7 @@
 @import "./filter-bar.css";
 @import "./footer.css";
 @import "./form.css";
+@import "./glow.css";
 @import "./header.css";
 @import "./hero-page.css";
 @import "./icon.css";
@@ -41,11 +42,17 @@
 @import "./menu.css";
 @import "./page-header.css";
 @import "./pagination.css";
+@import "./parallax.css";
 @import "./popover.css";
 @import "./progress.css";
 @import "./qr-code.css";
 @import "./rating.css";
+@import "./scroll-background.css";
+@import "./scroll-reveal.css";
+@import "./scroll-stack.css";
+@import "./scroll-steps.css";
 @import "./scroll-to-top.css";
+@import "./section.css";
 @import "./select.css";
 @import "./separator.css";
 @import "./shapes.css";

@@ -1,0 +1,90 @@
+/* Scroll-reveal tokens: override in your CSS, e.g. `:root { --n-scroll-reveal-distance: 3rem; }` */
+@layer base {
+  :root {
+    --n-scroll-reveal-distance: 3.5rem;
+    --n-scroll-reveal-scale: 0.75;
+    --n-scroll-reveal-blur: 1rem;
+    --n-scroll-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer components {
+  .n-scroll-reveal {
+    --n-scroll-reveal-from-transform: translate3d(
+      0,
+      var(--n-scroll-reveal-distance),
+      0
+    );
+    --n-scroll-reveal-from-filter: none;
+
+    &[data-effect="slide-down"] {
+      --n-scroll-reveal-from-transform: translate3d(
+        0,
+        calc(var(--n-scroll-reveal-distance) * -1),
+        0
+      );
+    }
+    &[data-effect="slide-left"] {
+      --n-scroll-reveal-from-transform: translate3d(
+        var(--n-scroll-reveal-distance),
+        0,
+        0
+      );
+    }
+    &[data-effect="slide-right"] {
+      --n-scroll-reveal-from-transform: translate3d(
+        calc(var(--n-scroll-reveal-distance) * -1),
+        0,
+        0
+      );
+    }
+    &[data-effect="fade"] {
+      --n-scroll-reveal-from-transform: none;
+    }
+    &[data-effect="scale"] {
+      --n-scroll-reveal-from-transform: scale(var(--n-scroll-reveal-scale));
+    }
+    &[data-effect="blur"] {
+      --n-scroll-reveal-from-transform: none;
+      --n-scroll-reveal-from-filter: blur(var(--n-scroll-reveal-blur));
+    }
+
+    /* The wrapper is revealed as one, or with `stagger` each of its children in turn */
+    &[data-ready]:not([data-stagger]),
+    &[data-ready][data-stagger] > * {
+      transition:
+        opacity var(--n-scroll-reveal-duration) var(--n-scroll-reveal-ease)
+          calc(
+            var(--n-scroll-reveal-delay) + var(--n-scroll-reveal-i, 0) *
+              var(--n-scroll-reveal-stagger)
+          ),
+        transform var(--n-scroll-reveal-duration) var(--n-scroll-reveal-ease)
+          calc(
+            var(--n-scroll-reveal-delay) + var(--n-scroll-reveal-i, 0) *
+              var(--n-scroll-reveal-stagger)
+          ),
+        filter var(--n-scroll-reveal-duration) var(--n-scroll-reveal-ease)
+          calc(
+            var(--n-scroll-reveal-delay) + var(--n-scroll-reveal-i, 0) *
+              var(--n-scroll-reveal-stagger)
+          );
+    }
+
+    &[data-ready]:not([data-visible]):not([data-stagger]),
+    &[data-ready]:not([data-visible])[data-stagger] > * {
+      opacity: 0;
+      transform: var(--n-scroll-reveal-from-transform);
+      filter: var(--n-scroll-reveal-from-filter);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-scroll-reveal[data-ready]:not([data-stagger]),
+    .n-scroll-reveal[data-ready][data-stagger] > * {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+  }
+}

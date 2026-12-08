@@ -1,0 +1,141 @@
+@layer base {
+  :root {
+    --n-section-eyebrow-fs: 0.875rem;
+    --n-section-title-fs: clamp(1.5rem, 3.5vw, 2.25rem);
+    --n-section-desc-fs: clamp(1rem, 1.8vw, 1.125rem);
+    --n-section-tile: 3rem;
+    --n-section-eyebrow-fs-sm: 0.8125rem;
+    --n-section-title-fs-sm: clamp(1.25rem, 3vw, 1.75rem);
+    --n-section-desc-fs-sm: 0.9375rem;
+    --n-section-tile-sm: 2.5rem;
+    --n-section-eyebrow-fs-lg: 1rem;
+    --n-section-title-fs-lg: clamp(1.75rem, 4.5vw, 3rem);
+    --n-section-desc-fs-lg: clamp(1.0625rem, 2.2vw, 1.25rem);
+    --n-section-tile-lg: 3.75rem;
+  }
+}
+
+@layer components {
+  .n-section {
+    --n-section-color: var(--ui-primary-600);
+    --n-section-gap: 2.5rem;
+    --n-section-desc: var(--ui-neutral-500);
+
+    @variant dark {
+      --n-section-desc: var(--ui-neutral-400);
+    }
+
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: var(--n-section-gap);
+    width: 100%;
+    padding-block: clamp(2rem, 6vw, 4rem);
+
+    &[data-size="sm"] {
+      --n-section-eyebrow-fs: var(--n-section-eyebrow-fs-sm);
+      --n-section-title-fs: var(--n-section-title-fs-sm);
+      --n-section-desc-fs: var(--n-section-desc-fs-sm);
+      --n-section-tile: var(--n-section-tile-sm);
+      --n-section-gap: 1.75rem;
+    }
+
+    &[data-size="lg"] {
+      --n-section-eyebrow-fs: var(--n-section-eyebrow-fs-lg);
+      --n-section-title-fs: var(--n-section-title-fs-lg);
+      --n-section-desc-fs: var(--n-section-desc-fs-lg);
+      --n-section-tile: var(--n-section-tile-lg);
+      --n-section-gap: 3.5rem;
+    }
+  }
+
+  .n-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+
+    .n-section[data-align="start"] & {
+      align-items: flex-start;
+      margin-inline: 0;
+      text-align: start;
+    }
+  }
+
+  .n-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--n-section-tile);
+    height: var(--n-section-tile);
+    border-radius: calc(var(--ui-radius, 0.5rem) * 1.5);
+    background-color: color-mix(
+      in oklab,
+      var(--n-section-color) 14%,
+      transparent
+    );
+    color: var(--n-section-color);
+    font-size: calc(var(--n-section-tile) * 0.5);
+
+    > svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  .n-section-eyebrow {
+    color: var(--n-section-color);
+    font-size: var(--n-section-eyebrow-fs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .n-section-title {
+    margin: 0;
+    font-size: var(--n-section-title-fs);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .n-section-description {
+    margin: 0;
+    color: var(--n-section-desc);
+    font-size: var(--n-section-desc-fs);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .n-section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: 0.5rem;
+
+    .n-section[data-align="center"] & {
+      justify-content: center;
+    }
+  }
+
+  .n-section-body {
+    min-width: 0;
+  }
+
+  .n-section-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    .n-section[data-align="center"] & {
+      justify-content: center;
+    }
+  }
+}

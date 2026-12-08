@@ -2,6 +2,27 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] - 2026-12-08
+
+### Added
+
+- `NSection`: a block of a page with a header (eyebrow, icon, title, description, actions), the content and a footer.
+- `NGlow`: wraps an element with light effects: glow, gradient, aurora, blur, ring, orbit, sparkles, particles, shine and spotlight.
+- `badge` on a `NMenu` label item: a `NBadge` under the label.
+- `NScrollReveal`: shows its content with an effect (fade, slide, scale or blur) as it scrolls into view, optionally one child after another.
+- `NScrollStack`: cards that stick one below the other and sink as the next one arrives.
+- `NScrollBackground`: a background that stays in place while the content scrolls over it, with fade, zoom or parallax.
+- `NParallax`: moves its content at another pace than the page.
+- `NScrollSteps`: a pane that stays in view and changes while the steps scroll by.
+
+### Changed
+
+- `NTable` is generic: `data` can be an array of any object type, and `row` takes that type.
+
+### Fixed
+
+- `NMenu` closes after a click on a link item when `link-as` is a router link component.
+
 ## [1.12.0] - 2026-12-06
 
 ### Added

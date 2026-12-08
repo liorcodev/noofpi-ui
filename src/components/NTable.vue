@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends object = TableRow">
 import { defaultSize } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type {
@@ -19,9 +19,9 @@ const props = defineProps({
     default: "div",
   },
   columns: { type: Array as PropType<TableColumn[]>, required: true },
-  data: { type: Array as PropType<TableRow[]>, default: () => [] },
+  data: { type: Array as PropType<T[]>, default: () => [] },
   rowKey: {
-    type: [String, Function] as PropType<TableProps["rowKey"]>,
+    type: [String, Function] as PropType<TableProps<T>["rowKey"]>,
     default: undefined,
   },
   caption: { type: String, default: undefined },
@@ -43,7 +43,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits<{
-  rowClick: [row: TableRow, index: number, event: Event];
+  rowClick: [row: T, index: number, event: Event];
 }>();
 
 const sort = defineModel<TableSort | undefined>("sort");
@@ -51,7 +51,7 @@ const sort = defineModel<TableSort | undefined>("sort");
 defineSlots<{
   /** Content of a cell. Default: the row's value for the column */
   [name: `cell-${string}`]: (props: {
-    row: TableRow;
+    row: T;
     value: unknown;
     index: number;
     column: TableColumn;
@@ -78,14 +78,18 @@ function compare(a: unknown, b: unknown) {
   return collator.compare(String(a), String(b));
 }
 
+function cell(row: T, key: string) {
+  return (row as TableRow)[key];
+}
+
 const rows = computed(() => {
   const current = sort.value;
   if (!current || props.manualSort) return props.data;
   const sign = current.direction === "asc" ? 1 : -1;
   // Empty values go last in both directions
   return [...props.data].sort((a, b) => {
-    const x = a[current.key];
-    const y = b[current.key];
+    const x = cell(a, current.key);
+    const y = cell(b, current.key);
     const xEmpty = x == null || x === "";
     const yEmpty = y == null || y === "";
     if (xEmpty || yEmpty) return Number(xEmpty) - Number(yEmpty);
@@ -93,9 +97,9 @@ const rows = computed(() => {
   });
 });
 
-function keyOf(row: TableRow, index: number) {
+function keyOf(row: T, index: number) {
   if (typeof props.rowKey === "function") return props.rowKey(row, index);
-  return props.rowKey ? (row[props.rowKey] as string | number) : index;
+  return props.rowKey ? (cell(row, props.rowKey) as string | number) : index;
 }
 
 function ariaSort(column: TableColumn) {
@@ -125,7 +129,7 @@ function toggleSort(column: TableColumn) {
 
 const INTERACTIVE = "a, button, input, select, textarea, label, summary";
 
-function onRowClick(row: TableRow, index: number, event: Event) {
+function onRowClick(row: T, index: number, event: Event) {
   if (!props.clickable) return;
   const target = event.target as Element | null;
   // Clicks on a link or button inside the row belong to that control
@@ -215,11 +219,11 @@ function onRowClick(row: TableRow, index: number, event: Event) {
                 <slot
                   :name="`cell-${column.key}`"
                   :row="row"
-                  :value="row[column.key]"
+                  :value="cell(row, column.key)"
                   :index="index"
                   :column="column"
                 >
-                  {{ row[column.key] }}
+                  {{ cell(row, column.key) }}
                 </slot>
               </span>
             </td>

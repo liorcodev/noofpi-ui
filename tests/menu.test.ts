@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { h } from "vue";
+import { defineComponent, h } from "vue";
 import { NAvatar, NButton, NMenu } from "../src";
 
 const mountMenu = (
@@ -81,6 +81,25 @@ describe("NMenu", () => {
     wrapper.unmount();
   });
 
+  it("shows a badge under a label", async () => {
+    const wrapper = mountMenu({
+      items: [
+        {
+          type: "label",
+          label: "Jane",
+          description: "jane@example.com",
+          badge: { label: "admin", color: "error", pill: true },
+        },
+      ],
+    });
+    await wrapper.get("button").trigger("click");
+    const badge = wrapper.get(".n-menu-label .n-badge");
+    expect(badge.text()).toBe("admin");
+    expect(badge.attributes("data-color")).toBe("error");
+    expect(badge.attributes("data-pill")).toBeDefined();
+    wrapper.unmount();
+  });
+
   it("selects an item and closes, unless the handler prevents it", async () => {
     const onSelect = vi.fn();
     const keep = vi.fn((event: Event) => event.preventDefault());
@@ -111,6 +130,28 @@ describe("NMenu", () => {
     });
     expect(wrapper.find('[role="menu"]').exists()).toBe(false);
     expect(document.activeElement).toBe(trigger.element);
+    wrapper.unmount();
+  });
+
+  it("closes after a click on a router link that prevents the default itself", async () => {
+    const RouterLinkLike = defineComponent({
+      props: { to: { type: String, default: undefined } },
+      setup(props, { slots }) {
+        return () =>
+          h(
+            "a",
+            {
+              href: props.to,
+              onClick: (event: Event) => event.preventDefault(),
+            },
+            slots.default?.(),
+          );
+      },
+    });
+    const wrapper = mountMenu({ linkAs: RouterLinkLike });
+    await wrapper.get("button").trigger("click");
+    await wrapper.get('[role="menuitem"]').trigger("click");
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false);
     wrapper.unmount();
   });
 

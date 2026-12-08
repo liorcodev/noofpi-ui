@@ -1,0 +1,82 @@
+@layer base {
+  :root {
+    --n-scroll-bg-min-height: 100svh;
+    --n-scroll-bg-zoom: 0.25;
+  }
+}
+
+@layer components {
+  .n-scroll-bg {
+    position: relative;
+    isolation: isolate;
+    min-height: var(--n-scroll-bg-min-height);
+    /* `clip` (unlike `hidden`) keeps the sticky layer working */
+    overflow: clip;
+
+    /* The layer stays in the viewport while the content scrolls over it */
+    .n-scroll-bg-layer {
+      position: sticky;
+      top: 0;
+      z-index: -1;
+      height: var(--n-scroll-bg-view, 100svh);
+      margin-bottom: calc(var(--n-scroll-bg-view, 100svh) * -1);
+      overflow: hidden;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .n-scroll-bg-media {
+      position: absolute;
+      inset: calc(var(--n-scroll-bg-blur) * -2);
+      background-position: center;
+      background-size: cover;
+      filter: blur(var(--n-scroll-bg-blur));
+      transform-origin: center;
+    }
+
+    .n-scroll-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / var(--n-scroll-bg-overlay));
+    }
+
+    .n-scroll-bg-content {
+      position: relative;
+    }
+
+    &[data-effect="fade"] .n-scroll-bg-layer,
+    &[data-effect="zoom"] .n-scroll-bg-layer {
+      opacity: min(var(--n-scroll-bg-enter, 1), var(--n-scroll-bg-leave, 1));
+    }
+
+    &[data-effect="zoom"] .n-scroll-bg-media {
+      transform: scale(
+        calc(1 + (1 - var(--n-scroll-bg-enter, 1)) * var(--n-scroll-bg-zoom))
+      );
+    }
+
+    /* Over the section the background drifts from `distance` below to `distance` above its place, so it moves slower than the content */
+    &[data-effect="parallax"] .n-scroll-bg-media {
+      inset-block: calc(
+        var(--n-scroll-bg-distance) * -1 - var(--n-scroll-bg-blur) * 2
+      );
+      transform: translate3d(
+        0,
+        calc(
+          (1 - 2 * var(--n-scroll-bg-progress, 0.5)) *
+            var(--n-scroll-bg-distance)
+        ),
+        0
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-scroll-bg .n-scroll-bg-layer {
+      opacity: 1 !important;
+    }
+    .n-scroll-bg .n-scroll-bg-media {
+      transform: none !important;
+    }
+  }
+}
