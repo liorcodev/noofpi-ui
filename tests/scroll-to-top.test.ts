@@ -37,4 +37,41 @@ describe("NScrollToTop", () => {
     await scrollTo_(0);
     wrapper.unmount();
   });
+
+  it("follows a large inner scroller and ignores small ones", async () => {
+    const make = (width: number, height: number) => {
+      const el = document.createElement("div");
+      for (const [key, value] of Object.entries({
+        clientWidth: width,
+        clientHeight: height,
+        scrollHeight: 5000,
+      }))
+        Object.defineProperty(el, key, { value });
+      el.scrollTo = vi.fn() as unknown as typeof el.scrollTo;
+      document.body.append(el);
+      return el;
+    };
+    const page = make(window.innerWidth, window.innerHeight);
+    const small = make(100, 100);
+    await scrollTo_(0);
+    const wrapper = mount(NScrollToTop, {
+      props: { threshold: 100 },
+      global: { stubs: { transition: false } },
+    });
+
+    small.scrollTop = 300;
+    small.dispatchEvent(new Event("scroll"));
+    await Promise.resolve();
+    expect(wrapper.find("button").exists()).toBe(false);
+
+    page.scrollTop = 300;
+    page.dispatchEvent(new Event("scroll"));
+    await Promise.resolve();
+    await wrapper.get("button").trigger("click");
+    expect(page.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+
+    wrapper.unmount();
+    page.remove();
+    small.remove();
+  });
 });

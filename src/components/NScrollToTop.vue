@@ -18,17 +18,51 @@ const props = defineProps({
 });
 
 const visible = ref(false);
+// The element that scrolls the page, or null when the window itself does (as in `NDashboard`)
+let scroller: Element | null = null;
+
+// A page-level scroller covers most of the viewport; smaller ones (tables, menus, dialogs) are ignored
+const isPageScroller = (el: Element) =>
+  el.scrollHeight > el.clientHeight &&
+  el.clientWidth >= window.innerWidth / 2 &&
+  el.clientHeight >= window.innerHeight / 2;
+
 const update = () => {
-  visible.value = window.scrollY > props.threshold;
+  const top = scroller ? scroller.scrollTop : window.scrollY;
+  visible.value = top > props.threshold;
 };
-const scrollToTop = () =>
-  window.scrollTo({ top: 0, behavior: props.smooth ? "smooth" : "auto" });
+const onWindowScroll = () => {
+  scroller = null;
+  update();
+};
+// Scroll events don't bubble, so an inner scroller is caught in the capture phase
+const onElementScroll = (event: Event) => {
+  if (!(event.target instanceof Element) || !isPageScroller(event.target))
+    return;
+  scroller = event.target;
+  update();
+};
+const scrollToTop = () => {
+  const options: ScrollToOptions = {
+    top: 0,
+    behavior: props.smooth ? "smooth" : "auto",
+  };
+  if (scroller) scroller.scrollTo(options);
+  else window.scrollTo(options);
+};
 
 onMounted(() => {
   update();
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", onWindowScroll, { passive: true });
+  document.addEventListener("scroll", onElementScroll, {
+    capture: true,
+    passive: true,
+  });
 });
-onBeforeUnmount(() => window.removeEventListener("scroll", update));
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onWindowScroll);
+  document.removeEventListener("scroll", onElementScroll, { capture: true });
+});
 </script>
 
 <template>

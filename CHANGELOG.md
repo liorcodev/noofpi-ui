@@ -2,6 +2,13 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.13.3] - 2026-12-09
+
+### Fixed
+
+- `NDrawer` did not declare the `NDialog` props, so `title`, `description`, `size` and the others were missing from types and autocomplete. It now declares them.
+- `NScrollToTop` never showed in layouts where an inner container scrolls instead of the window, such as `NDashboard`. It now also follows a scroll container that covers most of the viewport, and scrolls that container back to the top. Small scrollers (tables, menus, dialogs) are ignored.
+
 ## [1.13.2] - 2026-12-08
 
 ### Fixed
