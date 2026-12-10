@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T extends object = TableRow">
 import { defaultSize } from "../internal/config";
+import { sortRows } from "../utils/table";
 import { computed, type PropType } from "vue";
 import type {
   TableBorder,
@@ -75,36 +76,13 @@ defineSlots<
   }
 >();
 
-const collator = new Intl.Collator(undefined, {
-  numeric: true,
-  sensitivity: "base",
-});
-
-function compare(a: unknown, b: unknown) {
-  if (typeof a === "number" && typeof b === "number") return a - b;
-  if (a instanceof Date && b instanceof Date) return +a - +b;
-  if (typeof a === "boolean" && typeof b === "boolean") return +a - +b;
-  return collator.compare(String(a), String(b));
-}
-
 function cell(row: T, key: string) {
   return (row as TableRow)[key];
 }
 
-const rows = computed(() => {
-  const current = sort.value;
-  if (!current || props.manualSort) return props.data;
-  const sign = current.direction === "asc" ? 1 : -1;
-  // Empty values go last in both directions
-  return [...props.data].sort((a, b) => {
-    const x = cell(a, current.key);
-    const y = cell(b, current.key);
-    const xEmpty = x == null || x === "";
-    const yEmpty = y == null || y === "";
-    if (xEmpty || yEmpty) return Number(xEmpty) - Number(yEmpty);
-    return compare(x, y) * sign;
-  });
-});
+const rows = computed(() =>
+  sortRows(props.data, props.manualSort ? undefined : sort.value),
+);
 
 function keyOf(row: T, index: number) {
   if (typeof props.rowKey === "function") return props.rowKey(row, index);

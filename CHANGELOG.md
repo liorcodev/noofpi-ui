@@ -2,6 +2,19 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.14.0] - 2026-12-10
+
+### Added
+
+- `useTableState`: keeps the search, filters, sort and paging of a table in one place and spreads them on the components: `<NFilterBar v-bind="table.bind.filterBar" />`, `<NTable v-bind="table.bind.table" />` and `<NPagination v-bind="table.bind.pagination" />`. It filters, sorts and pages in the browser, or with `manual: true` leaves that to a server and gives you `query` to send. It returns `rows`, `filtered`, `total`, `pageCount`, `range`, `active`, `emptyKind` (no data, or no results for the search), `reset()` and `clearFilters()`. The page goes back to 1 when the search, a filter, the sort or the page size changes, and it always stays within the pages. `filter` and `page` can be your own refs, e.g. kept in the URL.
+- `searchable` on a `TableColumn`: set it to `false` to leave the column out of the search of `useTableState`.
+- `NLabel`: a small text label with optional leading and trailing icons, a `color` (muted `neutral` by default), a `size`, an `uppercase` style and an `as` prop to pick the element.
+- `color` on `NFilterBar`: the accent of the radios, checkboxes and yes/no choices in the filter editors (`color="secondary"`). Default: `"primary"`.
+
+### Fixed
+
+- The radios of a `select` filter in `NFilterBar` showed no inner dot when checked, because their label had no `data-color` and the accent color was undefined.
+
 ## [1.13.3] - 2026-12-09
 
 ### Fixed

@@ -9,6 +9,7 @@ import {
 } from "vue";
 import FilterBarEditor from "../internal/FilterBarEditor.vue";
 import type {
+  ButtonColor,
   ComponentSize,
   DateRange,
   FilterBarFilter,
@@ -31,6 +32,8 @@ defineOptions({ name: "NFilterBar" });
 
 const props = defineProps({
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  /** Accent of the radios, checkboxes and yes/no choices in the filter editors */
+  color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** The filters the user can set */
   filters: { type: Array as PropType<FilterBarFilter[]>, default: () => [] },
   /** Shows the search field */
@@ -442,6 +445,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
               </div>
               <FilterBarEditor
                 :filter="filter"
+                :color="color"
                 :model-value="current.filters[filter.key]"
                 :yes-label="yesLabel"
                 :no-label="noLabel"
@@ -566,6 +570,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
                   <div class="n-filter-bar-panel">
                     <FilterBarEditor
                       :filter="item.filter"
+                      :color="color"
                       :model-value="item.value"
                       :yes-label="yesLabel"
                       :no-label="noLabel"

@@ -1,4 +1,10 @@
-import type { Component, Ref } from "vue";
+import type {
+  Component,
+  ComputedRef,
+  MaybeRefOrGetter,
+  Ref,
+  WritableComputedRef,
+} from "vue";
 import type { Responsive } from "./utils/responsive";
 
 export const BUTTON_SIZES = [
@@ -759,6 +765,22 @@ export interface SkeletonProps {
   label?: string;
 }
 
+export interface LabelProps {
+  /** Element or component to render, e.g. `"p"` or `"h3"`. Default: `"span"` */
+  as?: string | Component;
+  /** Default: `"md"` */
+  size?: ComponentSize;
+  label?: string | number;
+  /** Text color. Default: `"neutral"` (a muted grey) */
+  color?: ButtonColor;
+  /** Leading icon */
+  icon?: ButtonIcon;
+  /** Trailing icon */
+  trailingIcon?: ButtonIcon;
+  /** Small capitals with wide letter spacing. Default: `false` */
+  uppercase?: boolean;
+}
+
 export interface LoadingIndicatorProps {
   /** Default: `"md"` */
   size?: ComponentSize;
@@ -828,6 +850,8 @@ export interface TableColumn {
   hideBelow?: TableBreakpoint;
   /** Keeps the text of the cells on one line */
   nowrap?: boolean;
+  /** Whether `useTableState` searches this column. Default: `true` */
+  searchable?: boolean;
 }
 
 export interface TableSort {
@@ -870,6 +894,98 @@ export interface TableProps<T extends object = TableRow> {
   sort?: TableSort;
   /** The `data` is already sorted (e.g. by the server); the table only reports `update:sort`. Default: `false` */
   manualSort?: boolean;
+}
+
+/** What `useTableState` sends to a server in `manual` mode */
+export interface TableQuery {
+  search: string;
+  filters: Record<string, unknown>;
+  sort: TableSort | null;
+  /** 1-based */
+  page: number;
+  /** `0` when the table is not paged */
+  pageSize: number;
+}
+
+export type TableEmptyKind = "none" | "no-data" | "no-results";
+
+export interface TableStateOptions<T extends object = TableRow> {
+  /** The columns of the table: the sortable ones fill the sort menu, the others are searched unless `searchable: false` */
+  columns: MaybeRefOrGetter<TableColumn[]>;
+  /** The filters of the filter bar */
+  filters?: MaybeRefOrGetter<FilterBarFilter[]>;
+  /** Rows per page. Without it the table is not paged. A ref lets the user change it */
+  pageSize?: number | Ref<number>;
+  /** Fields the search looks at. Default: every column that is not `searchable: false` */
+  searchKeys?: string[];
+  /** Replaces `searchKeys`: the text of a row the search looks at, e.g. a name and an email together */
+  searchText?: (row: T) => string;
+  /** A matcher for the filter with that key, instead of the built-in rule */
+  match?: Record<string, (row: T, value: unknown) => boolean>;
+  /** Replaces the search and every filter */
+  filterFn?: (row: T, value: FilterBarValue) => boolean;
+  /** The data is already filtered, sorted and paged (by a server): the rows are left as they are. Default: `false` */
+  manual?: boolean;
+  /** The number of rows over all the pages in `manual` mode. Default: the length of the data */
+  total?: MaybeRefOrGetter<number>;
+  /** The starting search, filters, sort and page */
+  initial?: { filter?: Partial<FilterBarValue>; page?: number };
+  /** Your own refs (e.g. kept in the URL) instead of the ones the composable creates */
+  filter?: Ref<FilterBarValue>;
+  page?: Ref<number>;
+  /** Messages for `bind.table.empty`. Default: `"No data"` and `"No results"` */
+  empty?: { noData?: string; noResults?: string };
+}
+
+export interface TableState<T extends object = TableRow> {
+  /** The search, the filters and the sort. Replace it, don't mutate it */
+  filter: Ref<FilterBarValue>;
+  /** The sorted column. It is the sort of `filter` */
+  sort: WritableComputedRef<TableSort | undefined>;
+  /** The current page, 1-based and always within the pages. Setting it moves to that page */
+  page: WritableComputedRef<number>;
+  pageSize: Ref<number>;
+  /** The rows of the current page */
+  rows: ComputedRef<T[]>;
+  /** Every row that matches, sorted, before paging */
+  filtered: ComputedRef<T[]>;
+  /** The number of rows over all the pages */
+  total: ComputedRef<number>;
+  pageCount: ComputedRef<number>;
+  /** The rows shown, 1-based: `from` and `to` are `0` when there are none */
+  range: ComputedRef<{ from: number; to: number }>;
+  /** A search or a filter is set */
+  active: ComputedRef<boolean>;
+  /** Why there are no rows: nothing to show, or nothing matches the search and filters. `"none"` when there are rows */
+  emptyKind: ComputedRef<TableEmptyKind>;
+  /** Everything a server needs to answer (use with `manual`) */
+  query: ComputedRef<TableQuery>;
+  /** Clears the search, the filters, the sort and goes to page 1 */
+  reset: () => void;
+  /** Clears the search and the filters and keeps the sort */
+  clearFilters: () => void;
+  /** Props and listeners to spread with `v-bind` on `NFilterBar`, `NTable` and `NPagination` */
+  bind: {
+    filterBar: {
+      modelValue: FilterBarValue;
+      "onUpdate:modelValue": (value: FilterBarValue | undefined) => void;
+      filters: FilterBarFilter[];
+      sortOptions: FilterBarSortOption[];
+    };
+    table: {
+      columns: TableColumn[];
+      data: T[];
+      sort: TableSort | undefined;
+      "onUpdate:sort": (sort: TableSort | undefined) => void;
+      empty: string;
+    };
+    pagination: {
+      modelValue: number;
+      "onUpdate:modelValue": (page: number) => void;
+      total: number;
+      pageSize: number;
+    };
+  };
 }
 
 export const CHIP_SIZES = BUTTON_SIZES;
@@ -2739,6 +2855,8 @@ export interface FilterBarView {
 export interface FilterBarProps {
   /** Default: `"md"` */
   size?: ComponentSize;
+  /** Accent of the radios, checkboxes and yes/no choices in the filter editors. Default: `"primary"` */
+  color?: ButtonColor;
   /** The search, the filters and the sort (`v-model`). It is never mutated, a new object is emitted */
   modelValue?: FilterBarValue;
   /** The filters the user can set */

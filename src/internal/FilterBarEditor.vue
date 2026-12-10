@@ -7,7 +7,12 @@ import {
   watch,
   type PropType,
 } from "vue";
-import type { DateRange, FilterBarFilter, FilterBarOption } from "../types";
+import type {
+  ButtonColor,
+  DateRange,
+  FilterBarFilter,
+  FilterBarOption,
+} from "../types";
 import NCalendar from "../components/NCalendar.vue";
 import NCheckbox from "../components/NCheckbox.vue";
 import NIcon from "../components/NIcon.vue";
@@ -21,6 +26,7 @@ defineOptions({ name: "FilterBarEditor" });
 
 const props = defineProps({
   filter: { type: Object as PropType<FilterBarFilter>, required: true },
+  color: { type: String as PropType<ButtonColor>, default: "primary" },
   yesLabel: { type: String, default: "Yes" },
   noLabel: { type: String, default: "No" },
 });
@@ -102,6 +108,7 @@ const booleanItems = computed(() => [
           v-for="option in options"
           :key="String(option.value)"
           class="n-checkbox n-filter-bar-option"
+          :data-color="color"
         >
           <input
             class="n-checkbox-input"
@@ -131,6 +138,7 @@ const booleanItems = computed(() => [
           v-for="option in options"
           :key="String(option.value)"
           class="n-filter-bar-option"
+          :color="color"
           :model-value="selected.includes(option.value)"
           @update:model-value="toggle(option, Boolean($event))"
         >
@@ -150,6 +158,7 @@ const booleanItems = computed(() => [
       <NRadioGroup
         v-else-if="filter.type === 'boolean'"
         :model-value="model"
+        :color="color"
         :items="booleanItems"
         @update:model-value="set($event)"
       />

@@ -45,6 +45,7 @@ export { default as NInbox } from "./components/NInbox.vue";
 export { default as NInfiniteScroll } from "./components/NInfiniteScroll.vue";
 export { default as NInput } from "./components/NInput.vue";
 export { default as NKanban } from "./components/NKanban.vue";
+export { default as NLabel } from "./components/NLabel.vue";
 export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue";
 export { default as NMain } from "./components/NMain.vue";
 export { default as NMarquee } from "./components/NMarquee.vue";
@@ -86,6 +87,7 @@ export { default as NTooltip } from "./components/NTooltip.vue";
 export { default as NTree } from "./components/NTree.vue";
 export { default as NUser } from "./components/NUser.vue";
 export { toast, useToast } from "./composables/useToast";
+export { useTableState } from "./composables/useTableState";
 export {
   ACCESSIBILITY_CONTRASTS,
   ACCESSIBILITY_FONT_SIZES,
@@ -327,6 +329,7 @@ export type {
   KanbanProps,
   KanbanSize,
   KanbanVariant,
+  LabelProps,
   LoadingIndicatorProps,
   MarqueeItem,
   MarqueeOrientation,
@@ -393,11 +396,15 @@ export type {
   TableBorder,
   TableBreakpoint,
   TableColumn,
+  TableEmptyKind,
   TableProps,
+  TableQuery,
   TableRow,
   TableSize,
   TableSort,
   TableSortDirection,
+  TableState,
+  TableStateOptions,
   TabsActivation,
   TabsOrientation,
   TabsProps,

@@ -1,0 +1,66 @@
+/* Size tokens: override in your CSS, e.g. `:root { --n-label-fs-md: 0.875rem; }` */
+@layer base {
+  :root {
+    --n-label-fs-sm: 0.75rem;
+    --n-label-fs-md: 0.8125rem;
+    --n-label-fs-lg: 0.9375rem;
+  }
+}
+
+@layer components {
+  .n-label {
+    --n-label-fg: var(--n-c-600);
+
+    @variant dark {
+      --n-label-fg: var(--n-c-400);
+    }
+
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: 0.375em;
+    font-size: var(--n-label-fs, 0.8125rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--n-label-fg);
+
+    &[data-size="sm"] {
+      --n-label-fs: var(--n-label-fs-sm);
+    }
+    &[data-size="md"] {
+      --n-label-fs: var(--n-label-fs-md);
+    }
+    &[data-size="lg"] {
+      --n-label-fs: var(--n-label-fs-lg);
+    }
+
+    /* Neutral reads as secondary text, softer than the other colors */
+    &[data-color="neutral"] {
+      --n-label-fg: var(--n-c-500);
+
+      @variant dark {
+        --n-label-fg: var(--n-c-400);
+      }
+    }
+
+    &[data-uppercase] {
+      font-size: calc(var(--n-label-fs, 0.8125rem) * 0.85);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  .n-label-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .n-label-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+  }
+}

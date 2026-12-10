@@ -50,6 +50,7 @@ export const COMPONENTS = [
   "NInfiniteScroll",
   "NInput",
   "NKanban",
+  "NLabel",
   "NLoadingIndicator",
   "NMain",
   "NMarquee",
