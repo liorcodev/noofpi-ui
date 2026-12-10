@@ -1,6 +1,7 @@
 import {
   computed,
   isRef,
+  reactive,
   ref,
   toValue,
   watch,
@@ -153,61 +154,44 @@ export function useTableState<T extends object = TableRow>(
     requestedPage.value = 1;
   }
 
-  // Getters, so what is spread with `v-bind` is read again on every render
-  const bind: TableState<T>["bind"] = {
-    filterBar: {
-      get modelValue() {
-        return filter.value;
-      },
-      "onUpdate:modelValue": (value) => {
+  // Each entry is a computed that gives a new object when something it reads changes. Vue skips updating a
+  // component whose props object is the same as before, so a constant object of getters would never update it.
+  // `reactive` unwraps them, so `table.bind.table` is the object itself in a template
+  const bind = reactive({
+    filterBar: computed(() => ({
+      modelValue: filter.value,
+      "onUpdate:modelValue": (value: FilterBarValue | undefined) => {
         filter.value = value ?? emptyFilter();
       },
-      get filters() {
-        return toValue(options.filters) ?? [];
-      },
-      get sortOptions() {
-        return toValue(options.columns)
-          .filter((column) => column.sortable)
-          .map((column) => ({
-            key: column.key,
-            label: column.label ?? column.key,
-          }));
-      },
-    },
-    table: {
-      get columns() {
-        return toValue(options.columns);
-      },
-      get data() {
-        return rows.value;
-      },
-      get sort() {
-        return sort.value;
-      },
-      "onUpdate:sort": (value) => {
+      filters: toValue(options.filters) ?? [],
+      sortOptions: toValue(options.columns)
+        .filter((column) => column.sortable)
+        .map((column) => ({
+          key: column.key,
+          label: column.label ?? column.key,
+        })),
+    })),
+    table: computed(() => ({
+      columns: toValue(options.columns),
+      data: rows.value,
+      sort: sort.value,
+      "onUpdate:sort": (value: TableSort | undefined) => {
         sort.value = value;
       },
-      get empty() {
-        return emptyKind.value === "no-results"
+      empty:
+        emptyKind.value === "no-results"
           ? (options.empty?.noResults ?? "No results")
-          : (options.empty?.noData ?? "No data");
-      },
-    },
-    pagination: {
-      get modelValue() {
-        return page.value;
-      },
-      "onUpdate:modelValue": (value) => {
+          : (options.empty?.noData ?? "No data"),
+    })),
+    pagination: computed(() => ({
+      modelValue: page.value,
+      "onUpdate:modelValue": (value: number) => {
         page.value = value;
       },
-      get total() {
-        return total.value;
-      },
-      get pageSize() {
-        return pageSize.value > 0 ? pageSize.value : Math.max(total.value, 1);
-      },
-    },
-  };
+      total: total.value,
+      pageSize: pageSize.value > 0 ? pageSize.value : Math.max(total.value, 1),
+    })),
+  }) as unknown as TableState<T>["bind"];
 
   return {
     filter,

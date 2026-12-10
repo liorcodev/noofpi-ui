@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.14.1] - 2026-12-10
+
+### Fixed
+
+- `useTableState`: `bind.pagination` and `bind.filterBar` did not update their components. After a click on page 2 the rows changed but the page buttons stayed on page 1, and there was no way to move on. Each `bind` entry now gives a new object whenever its values change.
+
 ## [1.14.0] - 2026-12-10
 
 ### Added

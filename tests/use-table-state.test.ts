@@ -202,6 +202,9 @@ describe("useTableState", () => {
       .find(".n-pagination-item[aria-label='Page 3']")
       .trigger("click");
     expect(bodyIds()).toEqual(["21", "22", "23", "24", "25"]);
+    expect(wrapper.find(".n-pagination-item[aria-current='page']").text()).toBe(
+      "3",
+    );
 
     const input = wrapper.find("input[type='search'], input");
     await input.setValue("zed");
