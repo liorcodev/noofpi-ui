@@ -1,0 +1,16 @@
+/* Row tokens shared by the menu, context menu, select, sidebar, header links and tabs, so their rows have the same height: override in your CSS, e.g. `:root { --n-item-h: 2.5rem; }` */
+@layer base {
+  :root {
+    --n-item-h: 2.25rem;
+    --n-item-h-sm: 1.75rem;
+    --n-item-h-lg: 2.75rem;
+    --n-item-fs: 0.875rem;
+    --n-item-fs-sm: 0.8125rem;
+    --n-item-fs-lg: 1rem;
+    --n-item-icon: 1.125rem;
+    --n-item-icon-sm: 1rem;
+    --n-item-icon-lg: 1.25rem;
+    /* A floor around the content, so an icon taller than the row grows it without touching the edges */
+    --n-item-py: 0.25rem;
+  }
+}

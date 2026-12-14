@@ -2,14 +2,14 @@
 @layer base {
   :root {
     --n-tabs-gap: 1rem;
-    --n-tabs-fs: 0.875rem;
-    --n-tabs-py: 0.5rem;
+    --n-tabs-fs: var(--n-item-fs);
+    --n-tabs-h: var(--n-item-h);
     --n-tabs-px: 0.875rem;
-    --n-tabs-fs-sm: 0.8125rem;
-    --n-tabs-py-sm: 0.375rem;
+    --n-tabs-fs-sm: var(--n-item-fs-sm);
+    --n-tabs-h-sm: var(--n-item-h-sm);
     --n-tabs-px-sm: 0.625rem;
-    --n-tabs-fs-lg: 1rem;
-    --n-tabs-py-lg: 0.625rem;
+    --n-tabs-fs-lg: var(--n-item-fs-lg);
+    --n-tabs-h-lg: var(--n-item-h-lg);
     --n-tabs-px-lg: 1.125rem;
     --n-tabs-border: var(--ui-neutral-200);
     --n-tabs-fg: var(--ui-neutral-500);
@@ -33,12 +33,12 @@
 
     &[data-size="sm"] {
       --n-tabs-fs: var(--n-tabs-fs-sm);
-      --n-tabs-py: var(--n-tabs-py-sm);
+      --n-tabs-h: var(--n-tabs-h-sm);
       --n-tabs-px: var(--n-tabs-px-sm);
     }
     &[data-size="lg"] {
       --n-tabs-fs: var(--n-tabs-fs-lg);
-      --n-tabs-py: var(--n-tabs-py-lg);
+      --n-tabs-h: var(--n-tabs-h-lg);
       --n-tabs-px: var(--n-tabs-px-lg);
     }
 
@@ -77,12 +77,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: var(--n-tabs-py) var(--n-tabs-px);
+    min-height: var(--n-tabs-h);
+    padding: var(--n-item-py) var(--n-tabs-px);
     border: 0;
     background: none;
     color: var(--n-tabs-fg);
     font: inherit;
     font-size: var(--n-tabs-fs);
+    line-height: 1.25;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;

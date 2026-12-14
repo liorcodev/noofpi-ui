@@ -151,8 +151,17 @@
     background-color: var(--n-select-bg);
     color: var(--n-select-fg);
     box-shadow: var(--n-select-shadow);
-    font-size: 0.875rem;
+    font-size: var(--n-select-fs, var(--n-item-fs));
     list-style: none;
+
+    &[data-size="sm"] {
+      --n-select-fs: var(--n-item-fs-sm);
+      --n-select-item-h: var(--n-item-h-sm);
+    }
+    &[data-size="lg"] {
+      --n-select-fs: var(--n-item-fs-lg);
+      --n-select-item-h: var(--n-item-h-lg);
+    }
 
     &[data-side="bottom"] {
       margin-top: var(--n-select-offset);
@@ -182,7 +191,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 0.625rem;
+    min-height: var(--n-select-item-h, var(--n-item-h));
+    padding: var(--n-item-py) 0.625rem;
     border-radius: calc(var(--ui-radius, 0.5rem) - 0.125rem);
     line-height: 1.25;
     cursor: pointer;

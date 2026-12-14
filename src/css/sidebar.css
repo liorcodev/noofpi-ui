@@ -9,15 +9,19 @@
     --n-sidebar-active-bg: var(--ui-primary-50);
     --n-sidebar-active-fg: var(--ui-primary-700);
     --n-sidebar-label-fs: 0.75rem;
-    --n-sidebar-link-py: 0.5rem;
+    --n-sidebar-fs: var(--n-item-fs);
+    --n-sidebar-item-h: var(--n-item-h);
+    --n-sidebar-icon: var(--n-item-icon);
     --n-sidebar-link-px: 0.75rem;
-    --n-sidebar-fs-sm: 0.8125rem;
+    --n-sidebar-fs-sm: var(--n-item-fs-sm);
+    --n-sidebar-item-h-sm: var(--n-item-h-sm);
+    --n-sidebar-icon-sm: var(--n-item-icon-sm);
     --n-sidebar-label-fs-sm: 0.6875rem;
-    --n-sidebar-link-py-sm: 0.375rem;
     --n-sidebar-link-px-sm: 0.625rem;
-    --n-sidebar-fs-lg: 1rem;
+    --n-sidebar-fs-lg: var(--n-item-fs-lg);
+    --n-sidebar-item-h-lg: var(--n-item-h-lg);
+    --n-sidebar-icon-lg: var(--n-item-icon-lg);
     --n-sidebar-label-fs-lg: 0.8125rem;
-    --n-sidebar-link-py-lg: 0.625rem;
     --n-sidebar-link-px-lg: 0.875rem;
 
     @variant dark {
@@ -47,14 +51,16 @@
 
     &[data-size="sm"] {
       --n-sidebar-fs: var(--n-sidebar-fs-sm);
+      --n-sidebar-item-h: var(--n-sidebar-item-h-sm);
+      --n-sidebar-icon: var(--n-sidebar-icon-sm);
       --n-sidebar-label-fs: var(--n-sidebar-label-fs-sm);
-      --n-sidebar-link-py: var(--n-sidebar-link-py-sm);
       --n-sidebar-link-px: var(--n-sidebar-link-px-sm);
     }
     &[data-size="lg"] {
       --n-sidebar-fs: var(--n-sidebar-fs-lg);
+      --n-sidebar-item-h: var(--n-sidebar-item-h-lg);
+      --n-sidebar-icon: var(--n-sidebar-icon-lg);
       --n-sidebar-label-fs: var(--n-sidebar-label-fs-lg);
-      --n-sidebar-link-py: var(--n-sidebar-link-py-lg);
       --n-sidebar-link-px: var(--n-sidebar-link-px-lg);
     }
 
@@ -125,9 +131,11 @@
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      padding: var(--n-sidebar-link-py) var(--n-sidebar-link-px);
+      min-height: var(--n-sidebar-item-h);
+      padding: var(--n-item-py) var(--n-sidebar-link-px);
       border-radius: var(--ui-radius, 0.5rem);
       font-size: var(--n-sidebar-fs);
+      line-height: 1.25;
       font-weight: 500;
       white-space: nowrap;
       color: var(--ui-neutral-600);
@@ -167,7 +175,7 @@
     }
 
     .n-sidebar-link .n-icon {
-      font-size: var(--n-sidebar-icon-size, 1em);
+      font-size: var(--n-sidebar-icon-size, var(--n-sidebar-icon));
     }
 
     .n-sidebar-initial {

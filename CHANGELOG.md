@@ -2,6 +2,23 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.15.0] - 2026-12-14
+
+### Changed
+
+- Rows of `NMenu`, `NContextMenu`, `NSidebar`, `NSelect`, `NCombobox`, `NHeader` links and `NTabs` now share one height per size: `2.25rem` (`md`), `1.75rem` (`sm`) and `2.75rem` (`lg`). Before, each component got its height from its own padding, line height and icon size, so a menu row (about 34px) and a sidebar row (about 40px) differed. The rows use `min-height`, so an icon taller than the row still grows it.
+- New shared tokens in `item.css`: `--n-item-h`, `--n-item-fs`, `--n-item-icon` (each with `-sm` and `-lg`) and `--n-item-py`. The font, icon and height tokens of those components (`--n-menu-fs`, `--n-sidebar-fs`, `--n-tabs-fs`, `--n-header-link-fs` and others) now default to them. Each component also has its own height token to override, for example `--n-menu-item-h`, `--n-sidebar-item-h`, `--n-header-link-h` and `--n-tabs-h`.
+- `NSidebar` icons default to `--n-sidebar-icon` (`1.125rem` at `md`) instead of `1em`. The `icon-size` prop still overrides it.
+- The list of `NSelect` and `NCombobox` now follows the `size` prop (and `NConfigProvider`), with `sm` and `lg` variants. Before, it was always `md`.
+
+### Fixed
+
+- `NSidebar` had no font size at `md`, so its links used the inherited 16px instead of `0.875rem`.
+
+### Removed
+
+- `--n-sidebar-link-py` and `--n-tabs-py` (each with `-sm` and `-lg`). The row height now comes from `--n-item-h` and `--n-item-py`. Set the new height tokens instead.
+
 ## [1.14.1] - 2026-12-10
 
 ### Fixed

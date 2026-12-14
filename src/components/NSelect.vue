@@ -351,6 +351,7 @@ onBeforeUnmount(() => {
           ref="listbox"
           class="n-select-list"
           role="listbox"
+          :data-size="size"
           :data-side="side"
           :style="listStyle"
           :aria-multiselectable="multiple ? 'true' : undefined"

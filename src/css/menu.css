@@ -2,18 +2,21 @@
 @layer base {
   :root {
     --n-menu-min-w: 12rem;
-    --n-menu-fs: 0.875rem;
+    --n-menu-fs: var(--n-item-fs);
+    --n-menu-item-h: var(--n-item-h);
     --n-menu-py: 0.5rem;
     --n-menu-px: 0.625rem;
-    --n-menu-icon: 1.125rem;
-    --n-menu-fs-sm: 0.8125rem;
+    --n-menu-icon: var(--n-item-icon);
+    --n-menu-fs-sm: var(--n-item-fs-sm);
+    --n-menu-item-h-sm: var(--n-item-h-sm);
     --n-menu-py-sm: 0.375rem;
     --n-menu-px-sm: 0.5rem;
-    --n-menu-icon-sm: 1rem;
-    --n-menu-fs-lg: 1rem;
+    --n-menu-icon-sm: var(--n-item-icon-sm);
+    --n-menu-fs-lg: var(--n-item-fs-lg);
+    --n-menu-item-h-lg: var(--n-item-h-lg);
     --n-menu-py-lg: 0.625rem;
     --n-menu-px-lg: 0.75rem;
-    --n-menu-icon-lg: 1.25rem;
+    --n-menu-icon-lg: var(--n-item-icon-lg);
     --n-menu-offset: 0.375rem;
     --n-menu-gap: 0;
     /* The panel is teleported to the body, so it must sit above dialogs, drawers (60) and popovers (70) */
@@ -106,12 +109,14 @@
   :is(.n-menu-panel, .n-context-menu-panel) {
     &[data-size="sm"] {
       --n-menu-fs: var(--n-menu-fs-sm);
+      --n-menu-item-h: var(--n-menu-item-h-sm);
       --n-menu-py: var(--n-menu-py-sm);
       --n-menu-px: var(--n-menu-px-sm);
       --n-menu-icon: var(--n-menu-icon-sm);
     }
     &[data-size="lg"] {
       --n-menu-fs: var(--n-menu-fs-lg);
+      --n-menu-item-h: var(--n-menu-item-h-lg);
       --n-menu-py: var(--n-menu-py-lg);
       --n-menu-px: var(--n-menu-px-lg);
       --n-menu-icon: var(--n-menu-icon-lg);
@@ -173,7 +178,8 @@
     align-items: center;
     gap: 0.5rem;
     width: 100%;
-    padding: var(--n-menu-py) var(--n-menu-px);
+    min-height: var(--n-menu-item-h);
+    padding: var(--n-item-py) var(--n-menu-px);
     border: 0;
     border-radius: calc(var(--ui-radius, 0.5rem) - 0.125rem);
     background: none;

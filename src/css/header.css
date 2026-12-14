@@ -3,17 +3,20 @@
   :root {
     --n-header-h: 4rem;
     --n-header-brand-fs: 1.125rem;
-    --n-header-link-fs: 0.875rem;
+    --n-header-link-fs: var(--n-item-fs);
+    --n-header-link-h: var(--n-item-h);
     --n-header-link-py: 0.5rem;
     --n-header-link-px: 0.75rem;
     --n-header-h-sm: 3.5rem;
     --n-header-brand-fs-sm: 1rem;
-    --n-header-link-fs-sm: 0.8125rem;
+    --n-header-link-fs-sm: var(--n-item-fs-sm);
+    --n-header-link-h-sm: var(--n-item-h-sm);
     --n-header-link-py-sm: 0.375rem;
     --n-header-link-px-sm: 0.625rem;
     --n-header-h-lg: 4.5rem;
     --n-header-brand-fs-lg: 1.25rem;
-    --n-header-link-fs-lg: 1rem;
+    --n-header-link-fs-lg: var(--n-item-fs-lg);
+    --n-header-link-h-lg: var(--n-item-h-lg);
     --n-header-link-py-lg: 0.625rem;
     --n-header-link-px-lg: 0.875rem;
     --n-header-max-w: 80rem;
@@ -71,6 +74,7 @@
       --n-header-h: var(--n-header-h-sm);
       --n-header-brand-fs: var(--n-header-brand-fs-sm);
       --n-header-link-fs: var(--n-header-link-fs-sm);
+      --n-header-link-h: var(--n-header-link-h-sm);
       --n-header-link-py: var(--n-header-link-py-sm);
       --n-header-link-px: var(--n-header-link-px-sm);
     }
@@ -78,6 +82,7 @@
       --n-header-h: var(--n-header-h-lg);
       --n-header-brand-fs: var(--n-header-brand-fs-lg);
       --n-header-link-fs: var(--n-header-link-fs-lg);
+      --n-header-link-h: var(--n-header-link-h-lg);
       --n-header-link-py: var(--n-header-link-py-lg);
       --n-header-link-px: var(--n-header-link-px-lg);
     }
@@ -167,9 +172,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: var(--n-header-link-py) var(--n-header-link-px);
+      min-height: var(--n-header-link-h);
+      padding: var(--n-item-py) var(--n-header-link-px);
       border-radius: var(--ui-radius, 0.5rem);
       font-size: var(--n-header-link-fs);
+      line-height: 1.25;
       font-weight: 500;
       color: var(--ui-neutral-600);
       text-decoration: none;
