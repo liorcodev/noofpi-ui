@@ -9,7 +9,11 @@ import {
   type PropType,
 } from "vue";
 import { DASHBOARD_KEY } from "../internal/dashboard-context";
-import type { ComponentSize, DashboardBreakpoint } from "../types";
+import type {
+  ComponentSize,
+  DashboardBreakpoint,
+  DashboardScrollbar,
+} from "../types";
 import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NDashboard" });
@@ -19,6 +23,10 @@ const props = defineProps({
   breakpoint: {
     type: String as PropType<DashboardBreakpoint>,
     default: "lg",
+  },
+  scrollbar: {
+    type: String as PropType<DashboardScrollbar>,
+    default: "auto",
   },
   background: { type: String, default: undefined },
   darkBackground: { type: String, default: undefined },
@@ -103,7 +111,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="n-dashboard-backdrop" @click="open = false" />
 
-      <main class="n-dashboard-main">
+      <main class="n-dashboard-main" :data-scrollbar="scrollbar">
         <slot />
       </main>
     </div>

@@ -2,6 +2,22 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.16.0] - 2026-12-15
+
+### Added
+
+- `useCountries` from `noofpi-ui/countries`: country items (ISO code, name in `en` or `he`, circle flag icon) for `NSelect` and `NCombobox`. It needs the optional peers `i18n-iso-countries` and `@iconify-json/circle-flags`. It has its own entry point so that apps without those packages never load them. The flags are inline SVG, so no CSS setup is needed.
+- `NMenu` `width` prop: a fixed width of the panel, any CSS length, e.g. `width="16rem"`.
+- `NDashboard` `scrollbar` prop: `auto` (default), `stable`, `thin` or `hidden`, for the scrollbar of the main area.
+- `NHeader` `background` and `darkBackground` props: the background color in light and dark mode, any CSS color, e.g. `background="transparent"`.
+- `NAvatar` `size` also takes any CSS length, e.g. `size="256px"`. The fallback text and icon scale with it.
+
+- `noofpi-ui/icon-sets` Tailwind plugin: emits every icon of the listed sets, so icon names built at runtime (`` `i-circle-flags-${code}` ``) get their CSS. Tailwind only emits icons whose class it finds written out in the source. Use it in your CSS: `@plugin "noofpi-ui/icon-sets" { sets: circle-flags; }`.
+
+### Fixed
+
+- Icons with their own colors (flags, logos) rendered as a solid single-color shape, because every icon was drawn as a mask. They are now drawn as a background image.
+
 ## [1.15.0] - 2026-12-14
 
 ### Changed

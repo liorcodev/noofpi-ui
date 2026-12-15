@@ -3,6 +3,18 @@ import { describe, expect, it } from "vitest";
 import { NAvatar } from "../src";
 
 describe("NAvatar", () => {
+  it("takes a CSS length as a custom size", () => {
+    const wrapper = mount(NAvatar, { props: { text: "JD", size: "256px" } });
+    expect(wrapper.attributes("data-size")).toBe("custom");
+    expect(wrapper.attributes("style")).toContain("--n-avatar-size: 256px");
+  });
+
+  it("keeps a preset size as data-size without an inline size", () => {
+    const wrapper = mount(NAvatar, { props: { text: "JD", size: "lg" } });
+    expect(wrapper.attributes("data-size")).toBe("lg");
+    expect(wrapper.attributes("style")).toBeUndefined();
+  });
+
   it("renders the image with `alt`", () => {
     const wrapper = mount(NAvatar, {
       props: { src: "/me.png", alt: "Jane Doe" },

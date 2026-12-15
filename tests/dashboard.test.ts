@@ -92,9 +92,29 @@ describe("NSidebar", () => {
 });
 
 describe("NDashboard", () => {
+  it("sets the scrollbar mode of the main area", () => {
+    const wrapper = mountDashboard({ scrollbar: "stable" });
+    expect(wrapper.find("main").attributes("data-scrollbar")).toBe("stable");
+    wrapper.unmount();
+  });
+
+  it("sets the header background from the background props", () => {
+    const wrapper = mount(NHeader, {
+      props: {
+        title: "Acme",
+        background: "transparent",
+        darkBackground: "#000",
+      },
+    });
+    const style = wrapper.attributes("style");
+    expect(style).toContain("--n-header-bg-custom: transparent");
+    expect(style).toContain("--n-header-dark-bg-custom: #000");
+  });
+
   it("renders the header, the sidebar and the main content", () => {
     const wrapper = mountDashboard();
     expect(wrapper.attributes("data-breakpoint")).toBe("lg");
+    expect(wrapper.find("main").attributes("data-scrollbar")).toBe("auto");
     expect(wrapper.find(".n-dashboard-sidebar").text()).toBe("sidebar");
     expect(wrapper.find("main").text()).toBe("content");
     expect(wrapper.text()).toContain("header");

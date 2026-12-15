@@ -51,6 +51,16 @@
       box-sizing: border-box;
       overflow-y: auto;
       padding: var(--n-dashboard-p);
+
+      &[data-scrollbar="stable"] {
+        scrollbar-gutter: stable;
+      }
+      &[data-scrollbar="thin"] {
+        scrollbar-width: thin;
+      }
+      &[data-scrollbar="hidden"] {
+        scrollbar-width: none;
+      }
     }
 
     /* Mobile first: the sidebar is a drawer over the content, opened by the header's button */

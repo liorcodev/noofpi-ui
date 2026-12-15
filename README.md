@@ -62,6 +62,21 @@ Without a Color Theme Studio export, the primary color falls back to noofpi's gr
 
 Components are auto-imported, no `import` needed.
 
+### Countries
+
+`useCountries` from `noofpi-ui/countries` returns country items (code, name, circle flag) for `NSelect` and `NCombobox`. It needs the optional peers `i18n-iso-countries` and `@iconify-json/circle-flags`. The flags are inline SVG, so no CSS setup is needed.
+
+```vue
+<script setup lang="ts">
+import { useCountries } from "noofpi-ui/countries";
+const countries = useCountries(); // or useCountries({ locale: "he", iconClass: "size-5" })
+</script>
+
+<template>
+  <NSelect v-model="country" :items="countries" />
+</template>
+```
+
 ## Theming
 
 Components are styled by `--ui-*` CSS variables. Override them with plain CSS after the import:

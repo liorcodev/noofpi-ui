@@ -6,6 +6,7 @@ import plugin from "tailwindcss/plugin";
 
 // Tailwind plugin: every installed `@iconify-json/<set>` becomes `i-<set>-<icon>` classes (`i-lucide-plus`).
 // Only the icons used in your code are emitted. Lucide ships with noofpi-ui; any other set just needs installing.
+// Icons with their own colors (flags, logos) are drawn as a background image instead of a mask.
 
 const parents = (dir) => {
   const dirs = [];
@@ -15,7 +16,7 @@ const parents = (dir) => {
   }
 };
 
-function findIconSets() {
+export function findIconSets() {
   const roots = new Set([
     ...parents(process.cwd()),
     ...parents(path.dirname(fileURLToPath(import.meta.url))),
@@ -32,15 +33,42 @@ function findIconSets() {
   return sets;
 }
 
-export default plugin((api) =>
+// Iconify paints a monotone icon black in its data URI; any other fill or stroke means the icon has its own colors
+const isColored = (rules) =>
+  /(?:fill|stroke|stop-color)='(?!none'|black'|currentColor')/.test(
+    String(rules["--svg"] ?? ""),
+  );
+
+export function iconRules(prefixes) {
+  let rules = {};
   iconify({
     prefix: false,
-    prefixes: [...findIconSets()].map(([prefix, source]) => ({
-      prefix,
-      source,
-    })),
+    prefixes,
     iconSelector: ".i-{prefix}-{name}",
     maskSelector: "",
     backgroundSelector: "",
-  }).handler(api),
+  }).handler({
+    matchComponents() {},
+    addComponents() {},
+    addUtilities(added) {
+      rules = added;
+    },
+  });
+  for (const rule of Object.values(rules)) {
+    if (!isColored(rule)) continue;
+    rule["--n-icon-bg"] = "transparent";
+    rule["--n-icon-mask"] = "none";
+    rule["background-image"] = "var(--svg)";
+    rule["background-repeat"] = "no-repeat";
+    rule["background-size"] = "100% 100%";
+  }
+  return rules;
+}
+
+export default plugin((api) =>
+  api.addUtilities(
+    iconRules(
+      [...findIconSets()].map(([prefix, source]) => ({ prefix, source })),
+    ),
+  ),
 );

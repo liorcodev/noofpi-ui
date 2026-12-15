@@ -19,6 +19,14 @@ const mountMenu = (
   });
 
 describe("NMenu", () => {
+  it("sets a fixed panel width from the width prop", async () => {
+    const wrapper = mountMenu({ width: "16rem" });
+    await wrapper.get("button").trigger("click");
+    const panel = wrapper.get(".n-menu-panel");
+    expect(panel.attributes("style")).toContain("--n-menu-width: 16rem");
+    wrapper.unmount();
+  });
+
   it("opens from a button trigger and wires up its aria attributes", async () => {
     const wrapper = mountMenu();
     const button = wrapper.get("button");

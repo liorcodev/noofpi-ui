@@ -65,8 +65,8 @@ export interface AvatarProps {
   text?: string;
   /** Fallback icon, used when there's no `text` or `alt` */
   icon?: ButtonIcon;
-  /** Default: `"md"` */
-  size?: AvatarSize;
+  /** A preset size, or any CSS length for a custom one, e.g. `"256px"`. The fallback text and icon scale with it. Default: `"md"` */
+  size?: AvatarSize | (string & {});
   /** Default: `"circle"` */
   shape?: AvatarShape;
   /** Color of the fallback. Default: `"neutral"` */
@@ -1101,6 +1101,10 @@ export interface HeaderProps {
   container?: boolean;
   /** Size of the navigation link icons, any CSS length, e.g. `"1.375em"`. Default: the font size of the links (the `--n-header-icon-size` token) */
   iconSize?: string;
+  /** Background in light mode, any CSS color, e.g. `"transparent"`. Default: the `--n-header-bg` token */
+  background?: string;
+  /** Background in dark mode, any CSS color. Default: the dark `--n-header-bg` token */
+  darkBackground?: string;
   /** Width from which the navigation is shown instead of the menu button. Default: `"md"` */
   breakpoint?: HeaderBreakpoint;
   /** Where the navigation sits in the bar: next to the logo, centered between the logo and the buttons, or next to the buttons. Default: `"left"` */
@@ -1125,11 +1129,22 @@ export const DASHBOARD_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
 
 export type DashboardBreakpoint = (typeof DASHBOARD_BREAKPOINTS)[number];
 
+export const DASHBOARD_SCROLLBARS = [
+  "auto",
+  "stable",
+  "thin",
+  "hidden",
+] as const;
+
+export type DashboardScrollbar = (typeof DASHBOARD_SCROLLBARS)[number];
+
 export interface DashboardProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** Width from which the sidebar is always visible instead of opened by the header's button. Default: `"lg"` */
   breakpoint?: DashboardBreakpoint;
+  /** Scrollbar of the main area: `"stable"` always reserves its space so the content doesn't shift, `"thin"` makes it thin, `"hidden"` hides it. Default: `"auto"` */
+  scrollbar?: DashboardScrollbar;
   /** Background in light mode, any CSS color, e.g. `"white"`. Default: the `--n-dashboard-bg` token */
   background?: string;
   /** Background in dark mode, any CSS color. Default: the dark `--n-dashboard-bg` token */
@@ -1943,6 +1958,8 @@ export interface MenuProps {
   to?: string | HTMLElement | false;
   /** Space between the items, any CSS length, e.g. `"0.125rem"`. Default: `"0"` (the `--n-menu-gap` token) */
   gap?: string;
+  /** Fixed width of the panel, any CSS length, e.g. `"16rem"`. Default: the width of its content, at least `--n-menu-min-w` */
+  width?: string;
   /** Doesn't open. Default: `false` */
   disabled?: boolean;
   /** Open state (`v-model:open`) */

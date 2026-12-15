@@ -37,6 +37,7 @@ const props = defineProps({
     default: "body",
   },
   gap: { type: String, default: undefined },
+  width: { type: String, default: undefined },
   disabled: { type: Boolean, default: false },
 });
 
@@ -367,7 +368,11 @@ onBeforeUnmount(() => {
           :aria-label="label"
           :data-size="size"
           :data-placement="resolvedPlacement"
-          :style="[panelStyle, gap ? { '--n-menu-gap': gap } : undefined]"
+          :style="[
+            panelStyle,
+            gap ? { '--n-menu-gap': gap } : undefined,
+            width ? { '--n-menu-width': width } : undefined,
+          ]"
           @keydown="onKeydown"
           @mouseleave="onPanelLeave"
         >

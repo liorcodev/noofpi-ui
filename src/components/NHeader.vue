@@ -44,6 +44,8 @@ const props = defineProps({
   border: { type: Boolean, default: true },
   container: { type: Boolean, default: true },
   iconSize: { type: String, default: undefined },
+  background: { type: String, default: undefined },
+  darkBackground: { type: String, default: undefined },
   breakpoint: { type: String as PropType<HeaderBreakpoint>, default: "md" },
   navAlign: { type: String as PropType<HeaderNavAlign>, default: "left" },
   linkAs: {
@@ -185,7 +187,11 @@ onBeforeUnmount(() => {
     :data-nav-align="navAlign"
     :data-open="open ? '' : undefined"
     :data-sidebar="hasSidebar ? '' : undefined"
-    :style="iconSize ? { '--n-header-icon-size': iconSize } : undefined"
+    :style="{
+      '--n-header-icon-size': iconSize,
+      '--n-header-bg-custom': background,
+      '--n-header-dark-bg-custom': darkBackground,
+    }"
   >
     <div class="n-header-bar">
       <slot name="logo">

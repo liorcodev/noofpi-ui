@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { defaultSize } from "../internal/config";
 import { computed, ref, watch, type PropType } from "vue";
-import type {
-  AvatarProps,
-  AvatarShape,
-  AvatarSize,
-  ButtonColor,
-  ButtonIcon,
+import {
+  AVATAR_SIZES,
+  type AvatarProps,
+  type AvatarShape,
+  type AvatarSize,
+  type ButtonColor,
+  type ButtonIcon,
 } from "../types";
 
 defineOptions({ name: "NAvatar" });
@@ -19,7 +20,7 @@ const props = defineProps({
     type: [String, Object, Function] as PropType<AvatarProps["icon"]>,
     default: undefined,
   },
-  size: { type: String as PropType<AvatarSize>, default: defaultSize },
+  size: { type: String as PropType<AvatarProps["size"]>, default: defaultSize },
   shape: { type: String as PropType<AvatarShape>, default: "circle" },
   color: { type: String as PropType<ButtonColor>, default: "neutral" },
   bordered: { type: Boolean, default: false },
@@ -32,6 +33,11 @@ watch(
 );
 
 const showImage = computed(() => Boolean(props.src) && !failed.value);
+
+// Anything that isn't a preset size is a CSS length, e.g. "256px"
+const customSize = computed(() =>
+  AVATAR_SIZES.includes(props.size as AvatarSize) ? undefined : props.size,
+);
 
 const initials = computed(() => {
   if (props.text) return props.text;
@@ -47,7 +53,8 @@ const fallbackIcon = computed<ButtonIcon>(() => props.icon ?? "i-lucide-user");
 <template>
   <span
     class="n-avatar"
-    :data-size="size"
+    :data-size="customSize ? 'custom' : size"
+    :style="customSize ? { '--n-avatar-size': customSize } : undefined"
     :data-shape="shape"
     :data-color="color"
     :data-bordered="bordered ? '' : undefined"
