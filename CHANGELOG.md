@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.16.1] - 2026-12-15
+
+### Fixed
+
+- `useCountries` failed in dev with "does not provide an export named 'default'" when noofpi-ui was installed from the registry: Vite doesn't scan inside `node_modules`, so `i18n-iso-countries` (CommonJS) was served unconverted. `noofpiUi()` now pre-bundles it when the app has it installed.
+
 ## [1.16.0] - 2026-12-15
 
 ### Added

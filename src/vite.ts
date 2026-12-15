@@ -1,7 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import MagicString from "magic-string";
 import type { Plugin } from "vite";
+
+// CommonJS packages that noofpi-ui imports. Vite doesn't scan inside node_modules, so without this they are
+// served unconverted in dev and a default import fails
+const CJS_DEPS = ["i18n-iso-countries"];
 
 export const COMPONENTS = [
   "NAccordion",
@@ -127,13 +132,26 @@ export function noofpiUi(
   return {
     name: "noofpi-ui",
     enforce: "post",
-    config: () => ({
-      ssr: { noExternal: ["noofpi-ui"] },
-      optimizeDeps: { exclude: ["noofpi-ui"] },
-      define: options.defaultSize
-        ? { __NOOFPI_UI_DEFAULT_SIZE__: JSON.stringify(options.defaultSize) }
-        : {},
-    }),
+    config: (config) => {
+      const require = createRequire(
+        path.join(config.root ?? process.cwd(), "package.json"),
+      );
+      const installed = CJS_DEPS.filter((name) => {
+        try {
+          require.resolve(name);
+          return true;
+        } catch {
+          return false;
+        }
+      });
+      return {
+        ssr: { noExternal: ["noofpi-ui"] },
+        optimizeDeps: { exclude: ["noofpi-ui"], include: installed },
+        define: options.defaultSize
+          ? { __NOOFPI_UI_DEFAULT_SIZE__: JSON.stringify(options.defaultSize) }
+          : {},
+      };
+    },
     configResolved(config) {
       const file = path.join(config.root, ".noofpi/ui-components.d.ts");
       if (existsSync(file) && readFileSync(file, "utf8") === DTS) return;
