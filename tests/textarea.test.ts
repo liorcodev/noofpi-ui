@@ -19,6 +19,14 @@ describe("NTextarea", () => {
     expect(wrapper.emitted("update:modelValue")![0]).toEqual(["hello"]);
   });
 
+  it("renders a null v-model as an empty textarea with a zero count", () => {
+    const wrapper = mount(NTextarea, {
+      props: { modelValue: null, counter: true },
+    });
+    expect(wrapper.find("textarea").element.value).toBe("");
+    expect(wrapper.find(".n-textarea-counter").text()).toBe("0");
+  });
+
   it("shows the counter only when asked, with the maxlength", () => {
     expect(mount(NTextarea).find(".n-textarea-counter").exists()).toBe(false);
     expect(

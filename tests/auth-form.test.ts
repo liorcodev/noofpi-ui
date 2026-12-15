@@ -22,8 +22,9 @@ const Harness = defineComponent({
         () =>
           h(NInput, {
             modelValue: state.email,
-            "onUpdate:modelValue": (value: string | number | undefined) =>
-              (state.email = String(value ?? "")),
+            "onUpdate:modelValue": (
+              value: string | number | null | undefined,
+            ) => (state.email = String(value ?? "")),
           }),
       ),
     ),

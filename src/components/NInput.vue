@@ -28,7 +28,7 @@ const props = defineProps({
   append: { type: String, default: undefined },
 });
 
-const model = defineModel<string | number>();
+const model = defineModel<string | number | null>();
 const field = inject(FIELD_KEY, null);
 const slots = useSlots();
 const attrs = useAttrs();

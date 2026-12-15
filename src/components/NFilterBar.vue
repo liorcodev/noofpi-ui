@@ -181,7 +181,7 @@ function applySearch(always = false) {
   if (changed) update({ search: searchText.value });
 }
 
-function onSearchInput(value: string | number | undefined) {
+function onSearchInput(value: string | number | null | undefined) {
   searchText.value = String(value ?? "");
   stopTimer();
   if (props.debounce <= 0) applySearch();

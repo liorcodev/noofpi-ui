@@ -42,4 +42,9 @@ describe("NInput", () => {
     expect(wrapper.classes()).toContain("w-64");
     expect(wrapper.find("input").attributes("placeholder")).toBe("Email");
   });
+
+  it("renders a null v-model as an empty field", () => {
+    const wrapper = mount(NInput, { props: { modelValue: null } });
+    expect(wrapper.find("input").element.value).toBe("");
+  });
 });

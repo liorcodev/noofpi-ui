@@ -29,7 +29,7 @@ const props = defineProps({
   invalid: { type: Boolean, default: false },
 });
 
-const model = defineModel<string>();
+const model = defineModel<string | null>();
 const field = inject(FIELD_KEY, null);
 const attrs = useAttrs();
 const el = useTemplateRef<HTMLTextAreaElement>("el");
