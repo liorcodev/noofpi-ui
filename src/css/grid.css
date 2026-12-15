@@ -1,0 +1,24 @@
+/* The classes are assembled in NGrid, so Tailwind can't see them: they are listed here */
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-grid-cols-{1,2,3,4,5,6,7,8,9,10,11,12}");
+
+@utility n-grid-cols-* {
+  grid-template-columns: repeat(--value(integer), minmax(0, 1fr));
+}
+
+@layer components {
+  .n-grid {
+    display: grid;
+
+    &[data-inline] {
+      display: inline-grid;
+    }
+
+    /* As many columns as fit, each at least `minItemWidth`; `min()` keeps a narrow container from overflowing */
+    &[data-auto] {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, var(--n-grid-min)), 1fr)
+      );
+    }
+  }
+}

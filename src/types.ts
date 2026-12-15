@@ -1707,6 +1707,78 @@ export interface SeparatorProps {
   decorative?: boolean;
 }
 
+export const LAYOUT_ALIGNS = [
+  "start",
+  "center",
+  "end",
+  "stretch",
+  "baseline",
+] as const;
+export type LayoutAlign = (typeof LAYOUT_ALIGNS)[number];
+
+export const LAYOUT_JUSTIFIES = [
+  "start",
+  "center",
+  "end",
+  "between",
+  "around",
+  "evenly",
+] as const;
+export type LayoutJustify = (typeof LAYOUT_JUSTIFIES)[number];
+
+/** A step of Tailwind's spacing scale from `0` to `12` (`4` is `1rem`), responsive as `{ base: 2, md: 4 }`, or any CSS length such as `"12px"` (not responsive) */
+export type LayoutGap = Responsive<number> | string;
+
+export const FLEX_DIRECTIONS = [
+  "row",
+  "column",
+  "row-reverse",
+  "column-reverse",
+] as const;
+export type FlexDirection = (typeof FLEX_DIRECTIONS)[number];
+
+export interface FlexProps {
+  /** Element or component to render, e.g. `"ul"`. Default: `"div"` */
+  as?: string | Component;
+  /** Default: `"row"`. Responsive: `{ base: "column", md: "row" }` */
+  direction?: Responsive<FlexDirection>;
+  /** Space between the items. Default: `0` */
+  gap?: LayoutGap;
+  /** Space between the rows, over `gap`. A step of the spacing scale or a CSS length */
+  rowGap?: number | string;
+  /** Space between the columns, over `gap`. A step of the spacing scale or a CSS length */
+  columnGap?: number | string;
+  /** Alignment across the direction. Default: `"stretch"`. Responsive: `{ base: "start", md: "center" }` */
+  align?: Responsive<LayoutAlign>;
+  /** Alignment along the direction. Default: `"start"`. Responsive: `{ base: "start", md: "between" }` */
+  justify?: Responsive<LayoutJustify>;
+  /** Lets the items go to a new line. `"reverse"` stacks the lines the other way. Default: `false`. Responsive: `{ base: false, md: true }` */
+  wrap?: Responsive<boolean | "reverse">;
+  /** Behaves like text in a line (`inline-flex`). Default: `false` */
+  inline?: boolean;
+}
+
+export interface GridProps {
+  /** Element or component to render, e.g. `"ul"`. Default: `"div"` */
+  as?: string | Component;
+  /** Number of equal columns, from `1` to `12`. Default: `1`. Responsive: `{ base: 1, md: 2, lg: 3 }` */
+  columns?: Responsive<number>;
+  /** Fits as many columns as there are room for, each at least this wide (any CSS length, e.g. `"16rem"`). Replaces `columns` */
+  minItemWidth?: string;
+  /** Space between the items. Default: `0` */
+  gap?: LayoutGap;
+  /** Space between the rows, over `gap`. A step of the spacing scale or a CSS length */
+  rowGap?: number | string;
+  /** Space between the columns, over `gap`. A step of the spacing scale or a CSS length */
+  columnGap?: number | string;
+  /** Alignment of the items inside their cell, down the column. Default: `"stretch"`. Responsive */
+  align?: Responsive<LayoutAlign>;
+  /** Alignment of the columns inside the grid, across. Default: `"start"`. Responsive */
+  justify?: Responsive<LayoutJustify>;
+  /** Behaves like text in a line (`inline-grid`). Default: `false` */
+  inline?: boolean;
+}
+
 export type TreeValue = string | number;
 export type TreeSelection = "single" | "multiple";
 
@@ -2860,6 +2932,45 @@ export interface FilterBarValue {
 export interface FilterBarSortOption {
   key: string;
   label: string;
+}
+
+export interface FilterBarStateOptions<T extends object = TableRow> {
+  /** The filters of the filter bar */
+  filters?: MaybeRefOrGetter<FilterBarFilter[]>;
+  /** The fields the user can sort by */
+  sortOptions?: MaybeRefOrGetter<FilterBarSortOption[]>;
+  /** Fields the search looks at. Default: every text and number field of a row */
+  searchKeys?: string[];
+  /** Replaces `searchKeys`: the text of a row the search looks at, e.g. a name and an email together */
+  searchText?: (row: T) => string;
+  /** A matcher for the filter with that key, instead of the built-in rule */
+  match?: Record<string, (row: T, value: unknown) => boolean>;
+  /** Replaces the search and every filter */
+  filterFn?: (row: T, value: FilterBarValue) => boolean;
+  /** The starting search, filters and sort */
+  initial?: Partial<FilterBarValue>;
+  /** Your own ref (e.g. kept in the URL) instead of the one the composable creates */
+  filter?: Ref<FilterBarValue>;
+}
+
+export interface FilterBarState<T extends object = TableRow> {
+  /** The search, the filters and the sort. Replace it, don't mutate it */
+  filter: Ref<FilterBarValue>;
+  /** Every row that matches the search and the filters, sorted */
+  filtered: ComputedRef<T[]>;
+  /** A search or a filter is set */
+  active: ComputedRef<boolean>;
+  /** Clears the search, the filters and the sort */
+  reset: () => void;
+  /** Clears the search and the filters and keeps the sort */
+  clearFilters: () => void;
+  /** Props and listeners to spread with `v-bind` on `NFilterBar` */
+  bind: {
+    modelValue: FilterBarValue;
+    "onUpdate:modelValue": (value: FilterBarValue | undefined) => void;
+    filters: FilterBarFilter[];
+    sortOptions: FilterBarSortOption[];
+  };
 }
 
 /** A saved set of search, filters and sort that `NFilterBar` can switch to */

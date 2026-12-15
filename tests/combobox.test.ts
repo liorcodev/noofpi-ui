@@ -28,6 +28,22 @@ describe("NCombobox", () => {
     wrapper.unmount();
   });
 
+  it("shows the icon of the selected item in the field, except while typing", async () => {
+    const wrapper = mountCombobox({
+      modelValue: "apple",
+      items: [{ label: "Apple", value: "apple", icon: "i-lucide-apple" }],
+    });
+    expect(wrapper.find(".n-combobox-control .n-select-icon").exists()).toBe(
+      true,
+    );
+
+    await wrapper.get('[role="combobox"]').setValue("ap");
+    expect(wrapper.find(".n-combobox-control .n-select-icon").exists()).toBe(
+      false,
+    );
+    wrapper.unmount();
+  });
+
   it("filters by label while typing and picks with Enter, skipping disabled options", async () => {
     const wrapper = mountCombobox();
     const input = wrapper.get<HTMLInputElement>('[role="combobox"]');

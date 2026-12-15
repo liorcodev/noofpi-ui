@@ -1,0 +1,43 @@
+/* Shared by NFlex and NGrid. The classes are assembled in the components, so Tailwind can't see them: they are listed here */
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-layout-align-{start,center,end,stretch,baseline}");
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-layout-justify-{start,center,end,between,around,evenly}");
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-layout-gap-{0,1,2,3,4,5,6,7,8,9,10,11,12}");
+
+@utility n-layout-align-start {
+  align-items: flex-start;
+}
+@utility n-layout-align-center {
+  align-items: center;
+}
+@utility n-layout-align-end {
+  align-items: flex-end;
+}
+@utility n-layout-align-stretch {
+  align-items: stretch;
+}
+@utility n-layout-align-baseline {
+  align-items: baseline;
+}
+
+@utility n-layout-justify-start {
+  justify-content: flex-start;
+}
+@utility n-layout-justify-center {
+  justify-content: center;
+}
+@utility n-layout-justify-end {
+  justify-content: flex-end;
+}
+@utility n-layout-justify-between {
+  justify-content: space-between;
+}
+@utility n-layout-justify-around {
+  justify-content: space-around;
+}
+@utility n-layout-justify-evenly {
+  justify-content: space-evenly;
+}
+
+@utility n-layout-gap-* {
+  gap: calc(var(--spacing, 0.25rem) * --value(integer));
+}

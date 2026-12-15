@@ -250,6 +250,11 @@ onBeforeUnmount(() => {
       :data-disabled="disabled ? '' : undefined"
       @click="onControlClick"
     >
+      <NIcon
+        v-if="selected?.icon && !typing"
+        :name="selected.icon"
+        class="n-select-icon"
+      />
       <input
         :id="field?.id"
         ref="input"

@@ -2,6 +2,15 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `NFlex`: a flex container with props instead of utility classes: `direction`, `gap`, `rowGap`, `columnGap`, `align`, `justify`, `wrap`, `inline` and `as`. `direction`, `align`, `justify`, `wrap` and `gap` can be responsive: `:direction="{ base: 'column', md: 'row' }"`. `gap` is a step of the spacing scale (`0` to `12`) or any CSS length.
+- `NGrid`: a grid container with `columns` (`1` to `12`, responsive), `minItemWidth` for a grid that fits as many columns as there is room for, and the same `gap`, `align`, `justify`, `inline` and `as` as `NFlex`.
+- `NCombobox` shows the icon of the selected item in the field, like `NSelect` does, until the user types.
+- `useFilterBar`: the search, filters and sort of a list kept in one place, for `NFilterBar` without a table. Spread `bind` on the filter bar and show `filtered`. It is what `useTableState` does for the filter bar, without columns, sorting by header or paging.
+
 ## [1.16.1] - 2026-12-15
 
 ### Fixed

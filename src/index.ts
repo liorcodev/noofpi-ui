@@ -34,10 +34,12 @@ export { default as NFieldArray } from "./components/NFieldArray.vue";
 export { default as NFileUpload } from "./components/NFileUpload.vue";
 export { default as NFileExplorer } from "./components/NFileExplorer.vue";
 export { default as NFilterBar } from "./components/NFilterBar.vue";
+export { default as NFlex } from "./components/NFlex.vue";
 export { default as NFooter } from "./components/NFooter.vue";
 export { default as NForm } from "./components/NForm.vue";
 export { default as NFormField } from "./components/NFormField.vue";
 export { default as NGlow } from "./components/NGlow.vue";
+export { default as NGrid } from "./components/NGrid.vue";
 export { default as NHeader } from "./components/NHeader.vue";
 export { default as NHeroPage } from "./components/NHeroPage.vue";
 export { default as NIcon } from "./components/NIcon.vue";
@@ -88,6 +90,7 @@ export { default as NTree } from "./components/NTree.vue";
 export { default as NUser } from "./components/NUser.vue";
 export { toast, useToast } from "./composables/useToast";
 export { useTableState } from "./composables/useTableState";
+export { useFilterBar } from "./composables/useFilterBar";
 export {
   ACCESSIBILITY_CONTRASTS,
   ACCESSIBILITY_FONT_SIZES,
@@ -131,6 +134,7 @@ export {
   FILE_EXPLORER_ACTIONS,
   FILE_EXPLORER_SORT_KEYS,
   FILTER_BAR_FILTER_TYPES,
+  FLEX_DIRECTIONS,
   FOOTER_BRAND_ALIGNS,
   FOOTER_COPYRIGHT_ALIGNS,
   GLOW_EFFECTS,
@@ -145,6 +149,8 @@ export {
   INFINITE_SCROLL_DIRECTIONS,
   KANBAN_SIZES,
   KANBAN_VARIANTS,
+  LAYOUT_ALIGNS,
+  LAYOUT_JUSTIFIES,
   MARQUEE_ORIENTATIONS,
   MARQUEE_SIZES,
   MENU_PLACEMENTS,
@@ -294,8 +300,12 @@ export type {
   FilterBarProps,
   FilterBarSort,
   FilterBarSortOption,
+  FilterBarState,
+  FilterBarStateOptions,
   FilterBarValue,
   FilterBarView,
+  FlexDirection,
+  FlexProps,
   FooterBrandAlign,
   FooterButton,
   FooterColumn,
@@ -310,6 +320,7 @@ export type {
   GlowRingStyle,
   GlowShape,
   GlowSparkleShape,
+  GridProps,
   HeaderBreakpoint,
   HeaderButton,
   HeaderItem,
@@ -332,6 +343,9 @@ export type {
   KanbanSize,
   KanbanVariant,
   LabelProps,
+  LayoutAlign,
+  LayoutGap,
+  LayoutJustify,
   LoadingIndicatorProps,
   MarqueeItem,
   MarqueeOrientation,

@@ -1,0 +1,36 @@
+/* The classes are assembled in NFlex, so Tailwind can't see them: they are listed here */
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-flex-direction-{row,column,row-reverse,column-reverse}");
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-flex-{wrap,nowrap,wrap-reverse}");
+
+@utility n-flex-direction-row {
+  flex-direction: row;
+}
+@utility n-flex-direction-column {
+  flex-direction: column;
+}
+@utility n-flex-direction-row-reverse {
+  flex-direction: row-reverse;
+}
+@utility n-flex-direction-column-reverse {
+  flex-direction: column-reverse;
+}
+
+@utility n-flex-wrap {
+  flex-wrap: wrap;
+}
+@utility n-flex-nowrap {
+  flex-wrap: nowrap;
+}
+@utility n-flex-wrap-reverse {
+  flex-wrap: wrap-reverse;
+}
+
+@layer components {
+  .n-flex {
+    display: flex;
+
+    &[data-inline] {
+      display: inline-flex;
+    }
+  }
+}
