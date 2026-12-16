@@ -49,9 +49,7 @@ const percent = computed(() =>
     : 0,
 );
 
-const hasHead = computed(
-  () => !!props.label || !!slots.label || props.showValue,
-);
+const hasHead = () => !!props.label || !!slots.label || props.showValue;
 const isInvalid = computed(() => props.invalid || field?.invalid.value);
 
 function onInput(event: Event) {
@@ -69,7 +67,7 @@ function onInput(event: Event) {
     :data-invalid="isInvalid ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"
   >
-    <div v-if="hasHead" class="n-slider-head">
+    <div v-if="hasHead()" class="n-slider-head">
       <span v-if="label || slots.label" :id="labelId" class="n-slider-label">
         <slot name="label">{{ label }}</slot>
       </span>

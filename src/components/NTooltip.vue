@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  computed,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -65,9 +64,7 @@ let previousDescription: string | null = null;
 const FOCUSABLE =
   'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const GAP = 10;
-const hasContent = computed(
-  () => Boolean(props.text) || Boolean(slots.content),
-);
+const hasContent = () => Boolean(props.text) || Boolean(slots.content);
 
 function clearTimers() {
   clearTimeout(showTimer);
@@ -77,7 +74,7 @@ function clearTimers() {
 }
 
 function show(immediate = false) {
-  if (props.disabled || !hasContent.value) return;
+  if (props.disabled || !hasContent()) return;
   clearTimeout(hideTimer);
   hideTimer = undefined;
   if (open.value || showTimer) return;
@@ -235,7 +232,7 @@ onBeforeUnmount(() => {
   <Teleport v-if="mounted" :to="to || 'body'" :disabled="to === false">
     <Transition name="n-tooltip">
       <div
-        v-if="open && !disabled && hasContent"
+        v-if="open && !disabled && hasContent()"
         :id="id"
         ref="panel"
         class="n-tooltip"

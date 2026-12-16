@@ -33,10 +33,8 @@ const percent = computed(() =>
   props.max > 0 ? Math.round((clamped.value / props.max) * 100) : 0,
 );
 
-const hasHead = computed(
-  () =>
-    !!props.label || !!slots.label || (props.showValue && !indeterminate.value),
-);
+const hasHead = () =>
+  !!props.label || !!slots.label || (props.showValue && !indeterminate.value);
 </script>
 
 <template>
@@ -47,7 +45,7 @@ const hasHead = computed(
     :data-size="size"
     :data-indeterminate="indeterminate ? '' : undefined"
   >
-    <div v-if="hasHead" class="n-progress-head">
+    <div v-if="hasHead()" class="n-progress-head">
       <span v-if="label || slots.label" :id="labelId" class="n-progress-label">
         <slot name="label">{{ label }}</slot>
       </span>

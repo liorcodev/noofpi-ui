@@ -49,15 +49,11 @@ const slots = defineSlots<{
   bottom?: () => unknown;
 }>();
 
-const hasBrand = computed(
-  () =>
-    !!(props.title || props.logo || props.description) ||
-    props.buttons.length > 0 ||
-    !!slots.brand,
-);
-const hasMain = computed(
-  () => hasBrand.value || props.columns.length > 0 || !!slots.columns,
-);
+const hasBrand = () =>
+  !!(props.title || props.logo || props.description) ||
+  props.buttons.length > 0 ||
+  !!slots.brand;
+const hasMain = () => hasBrand() || props.columns.length > 0 || !!slots.columns;
 const { activeItem } = useCurrentLocation();
 const allItems = computed(() =>
   props.columns.flatMap((column) => column.items),
@@ -92,8 +88,8 @@ function buttonAttrs({ to, ...button }: FooterButton) {
     :data-border="border ? '' : undefined"
     :data-container="container ? '' : undefined"
   >
-    <div v-if="hasMain" class="n-footer-main">
-      <div v-if="hasBrand" class="n-footer-brand-block">
+    <div v-if="hasMain()" class="n-footer-main">
+      <div v-if="hasBrand()" class="n-footer-brand-block">
         <slot name="brand">
           <component
             :is="linkAs"

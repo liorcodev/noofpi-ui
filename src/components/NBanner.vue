@@ -89,9 +89,8 @@ const arrow = computed(() =>
   props.linkIcon === true ? "i-lucide-arrow-right" : props.linkIcon,
 );
 
-const hasActions = computed(
-  () => Boolean(props.actions?.length) || Boolean(slots.actions),
-);
+const hasActions = () =>
+  Boolean(props.actions?.length) || Boolean(slots.actions);
 
 // On a solid banner the accent is the background, so buttons switch to inverted neutral
 const solid = computed(() => props.variant === "solid");
@@ -175,7 +174,7 @@ function dismiss() {
               class="n-banner-link-icon"
             />
           </component>
-          <div v-if="hasActions" class="n-banner-actions">
+          <div v-if="hasActions()" class="n-banner-actions">
             <slot name="actions">
               <NButton
                 v-for="(action, index) in actions"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useSlots, computed, type PropType } from "vue";
+import { useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
   ButtonIcon,
@@ -34,10 +34,8 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const hasLabel = computed(
-  () =>
-    (props.label !== undefined && props.label !== "") || Boolean(slots.default),
-);
+const hasLabel = () =>
+  (props.label !== undefined && props.label !== "") || Boolean(slots.default);
 </script>
 
 <template>
@@ -61,7 +59,7 @@ const hasLabel = computed(
         aria-hidden="true"
       />
     </slot>
-    <span v-if="hasLabel" class="n-label-text">
+    <span v-if="hasLabel()" class="n-label-text">
       <slot>{{ label }}</slot>
     </span>
     <slot name="trailing">

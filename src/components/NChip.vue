@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defaultSize } from "../internal/config";
-import { computed, useSlots, type PropType } from "vue";
+import { useSlots, type PropType } from "vue";
 import type { ButtonColor, ChipPosition, ChipSize } from "../types";
 
 defineOptions({ name: "NChip" });
@@ -18,10 +18,8 @@ const props = defineProps({
 const slots = useSlots();
 
 // Without text (or a `content` slot) the chip is a plain dot, which is decorative
-const hasContent = computed(
-  () =>
-    (props.text !== undefined && props.text !== "") || Boolean(slots.content),
-);
+const hasContent = () =>
+  (props.text !== undefined && props.text !== "") || Boolean(slots.content);
 </script>
 
 <template>
@@ -31,10 +29,10 @@ const hasContent = computed(
     data-standalone=""
     :data-color="color"
     :data-size="size"
-    :data-text="hasContent ? '' : undefined"
-    :aria-hidden="hasContent ? undefined : 'true'"
+    :data-text="hasContent() ? '' : undefined"
+    :aria-hidden="hasContent() ? undefined : 'true'"
   >
-    <span v-if="hasContent" class="n-chip-text">
+    <span v-if="hasContent()" class="n-chip-text">
       <slot name="content">{{ text }}</slot>
     </span>
   </span>
@@ -47,10 +45,10 @@ const hasContent = computed(
       :data-size="size"
       :data-position="position"
       :data-inset="inset ? '' : undefined"
-      :data-text="hasContent ? '' : undefined"
-      :aria-hidden="hasContent ? undefined : 'true'"
+      :data-text="hasContent() ? '' : undefined"
+      :aria-hidden="hasContent() ? undefined : 'true'"
     >
-      <span v-if="hasContent" class="n-chip-text">
+      <span v-if="hasContent()" class="n-chip-text">
         <slot name="content">{{ text }}</slot>
       </span>
     </span>

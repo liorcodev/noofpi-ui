@@ -2,6 +2,13 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.17.2] - 2026-12-16
+
+### Fixed
+
+- A slot that a parent adds or removes after the first render (`<template v-if="..." #trailing>`) now updates the component. `NInput`, `NButton`, `NAlert`, `NBanner`, `NToast`, `NEmptyState`, `NBadge`, `NLabel`, `NSeparator`, `NChip`, `NTooltip`, `NProgress`, `NSlider`, `NSection`, `NFooter`, `NHeader` and the sidebar button of `NDashboard` cached whether a slot exists, so they kept rendering an empty block, or never showed the new one.
+- `NInput` no longer renders an icon without a name (and the Vue warning "Invalid prop: type check failed for prop name") when its `leading` or `trailing` slot is removed and no `icon` or `trailingIcon` is set.
+
 ## [1.17.1] - 2026-12-15
 
 ### Fixed

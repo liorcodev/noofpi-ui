@@ -55,7 +55,7 @@ const slots = useSlots();
 
 const isNativeButton = computed(() => props.as === "button");
 const isDisabled = computed(() => props.disabled || props.loading);
-const hasLabel = computed(() => Boolean(props.label) || Boolean(slots.default));
+const hasLabel = () => Boolean(props.label) || Boolean(slots.default);
 
 function vnodeText(nodes: unknown): string {
   if (typeof nodes === "string") return nodes;
@@ -70,16 +70,12 @@ function isLowercaseLabel() {
   const text = props.label ?? vnodeText(slots.default?.());
   return !/[\p{Lu}\p{N}]/u.test(text);
 }
-const hasLeading = computed(
-  () => props.loading || Boolean(props.icon) || Boolean(slots.leading),
-);
-const hasTrailing = computed(
-  () => Boolean(props.trailingIcon) || Boolean(slots.trailing),
-);
+const hasLeading = () =>
+  props.loading || Boolean(props.icon) || Boolean(slots.leading);
+const hasTrailing = () =>
+  Boolean(props.trailingIcon) || Boolean(slots.trailing);
 // Without a label the button is a square (or a circle) around its icon
-const iconOnly = computed(
-  () => !hasLabel.value && (hasLeading.value || hasTrailing.value),
-);
+const iconOnly = () => !hasLabel() && (hasLeading() || hasTrailing());
 
 // The `n-size-*`, `n-shape-*` and `n-block` utilities come from noofpi-ui's CSS, which also enumerates every
 // breakpoint variant of them (Tailwind can't see classes assembled here)
@@ -104,8 +100,8 @@ const classes = computed(() => [
     :aria-busy="loading ? 'true' : undefined"
     :data-variant="variant"
     :data-color="color"
-    :data-icon-only="iconOnly ? '' : undefined"
-    :data-lowercase="hasLabel && isLowercaseLabel() ? '' : undefined"
+    :data-icon-only="iconOnly() ? '' : undefined"
+    :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
     :data-loading="loading ? '' : undefined"
   >
     <slot name="leading">
@@ -125,7 +121,7 @@ const classes = computed(() => [
       </svg>
       <ButtonIconView v-else-if="icon" :icon="icon" />
     </slot>
-    <span v-if="hasLabel" class="n-button-label">
+    <span v-if="hasLabel()" class="n-button-label">
       <slot>{{ label }}</slot>
     </span>
     <slot name="trailing">

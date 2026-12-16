@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  computed,
   onBeforeUnmount,
   onMounted,
   provide,
@@ -52,7 +51,7 @@ const BREAKPOINT_REM = { sm: 40, md: 48, lg: 64, xl: 80 } as const;
 
 provide(DASHBOARD_KEY, {
   open,
-  hasSidebar: computed(() => !!slots.sidebar),
+  hasSidebar: () => !!slots.sidebar,
   desktop,
   panelId,
   toggle: () => (open.value = !open.value),

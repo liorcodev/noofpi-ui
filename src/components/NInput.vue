@@ -33,18 +33,11 @@ const field = inject(FIELD_KEY, null);
 const slots = useSlots();
 const attrs = useAttrs();
 
-const hasLeading = computed(
-  () => Boolean(props.icon) || Boolean(slots.leading),
-);
-const hasTrailing = computed(
-  () => Boolean(props.trailingIcon) || Boolean(slots.trailing),
-);
-const hasPrepend = computed(
-  () => Boolean(props.prepend) || Boolean(slots.prepend),
-);
-const hasAppend = computed(
-  () => Boolean(props.append) || Boolean(slots.append),
-);
+const hasLeading = () => Boolean(props.icon) || Boolean(slots.leading);
+const hasTrailing = () =>
+  Boolean(props.trailingIcon) || Boolean(slots.trailing);
+const hasPrepend = () => Boolean(props.prepend) || Boolean(slots.prepend);
+const hasAppend = () => Boolean(props.append) || Boolean(slots.append);
 // `class` and `style` style the wrapper, everything else is a native attribute of the `<input>`
 const inputAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs;
@@ -58,15 +51,15 @@ const inputAttrs = computed(() => {
     :data-size="size"
     :class="attrs.class"
     :style="attrs.style as any"
-    :data-addon="hasPrepend || hasAppend ? '' : undefined"
+    :data-addon="hasPrepend() || hasAppend() ? '' : undefined"
   >
-    <span v-if="hasPrepend" class="n-input-addon n-input-prepend">
+    <span v-if="hasPrepend()" class="n-input-addon n-input-prepend">
       <slot name="prepend">{{ prepend }}</slot>
     </span>
     <span
       class="n-input-field"
-      :data-leading="hasLeading ? '' : undefined"
-      :data-trailing="hasTrailing ? '' : undefined"
+      :data-leading="hasLeading() ? '' : undefined"
+      :data-trailing="hasTrailing() ? '' : undefined"
     >
       <input
         v-model="model"
@@ -77,14 +70,16 @@ const inputAttrs = computed(() => {
         :aria-describedby="field?.describedBy.value"
         v-bind="inputAttrs"
       />
-      <span v-if="hasLeading" class="n-input-leading">
-        <slot name="leading"><NIcon :name="icon!" /></slot>
+      <span v-if="hasLeading()" class="n-input-leading">
+        <slot name="leading"><NIcon v-if="icon" :name="icon" /></slot>
       </span>
-      <span v-if="hasTrailing" class="n-input-trailing">
-        <slot name="trailing"><NIcon :name="trailingIcon!" /></slot>
+      <span v-if="hasTrailing()" class="n-input-trailing">
+        <slot name="trailing">
+          <NIcon v-if="trailingIcon" :name="trailingIcon" />
+        </slot>
       </span>
     </span>
-    <span v-if="hasAppend" class="n-input-addon n-input-append">
+    <span v-if="hasAppend()" class="n-input-addon n-input-append">
       <slot name="append">{{ append }}</slot>
     </span>
   </span>

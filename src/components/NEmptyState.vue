@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defaultSize } from "../internal/config";
-import { computed, useSlots, type PropType } from "vue";
+import { useSlots, type PropType } from "vue";
 import type {
   ButtonColor,
   ButtonIcon,
@@ -35,9 +35,8 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const hasActions = computed(
-  () => Boolean(props.actions.length) || Boolean(slots.actions),
-);
+const hasActions = () =>
+  Boolean(props.actions.length) || Boolean(slots.actions);
 </script>
 
 <template>
@@ -63,7 +62,7 @@ const hasActions = computed(
         <slot>{{ description }}</slot>
       </div>
     </div>
-    <div v-if="hasActions" class="n-empty-state-actions">
+    <div v-if="hasActions()" class="n-empty-state-actions">
       <slot name="actions">
         <NButton
           v-for="(action, index) in actions"

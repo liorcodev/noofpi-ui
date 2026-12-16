@@ -52,9 +52,8 @@ const COLOR_ICONS: Partial<Record<ButtonColor, string>> = {
 
 const leadingIcon = computed(() => props.icon ?? COLOR_ICONS[props.color]);
 
-const hasActions = computed(
-  () => Boolean(props.actions?.length) || Boolean(slots.actions),
-);
+const hasActions = () =>
+  Boolean(props.actions?.length) || Boolean(slots.actions);
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let startedAt = 0;
@@ -127,7 +126,7 @@ onBeforeUnmount(stop);
       <p v-if="description || $slots.description" class="n-toast-description">
         <slot name="description">{{ description }}</slot>
       </p>
-      <div v-if="hasActions" class="n-toast-actions">
+      <div v-if="hasActions()" class="n-toast-actions">
         <slot name="actions">
           <NButton
             v-for="(action, index) in actions"

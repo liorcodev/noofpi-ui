@@ -80,11 +80,9 @@ const slots = defineSlots<{
 
 const root = ref<HTMLElement>();
 const dashboard = inject(DASHBOARD_KEY, undefined);
-const hasSidebar = computed(() => !!dashboard?.hasSidebar.value);
+const hasSidebar = () => !!dashboard?.hasSidebar();
 // The buttons always stay in the bar, so the menu holds the navigation only. Without anything to show there's no menu button
-const hasMenu = computed(
-  () => props.items.length > 0 || !!slots.nav || !!slots.mobile,
-);
+const hasMenu = () => props.items.length > 0 || !!slots.nav || !!slots.mobile;
 const toggle = ref<InstanceType<typeof NButton>>();
 const panelId = useId();
 const scrolled = ref(false);
@@ -186,7 +184,7 @@ onBeforeUnmount(() => {
     :data-breakpoint="breakpoint"
     :data-nav-align="navAlign"
     :data-open="open ? '' : undefined"
-    :data-sidebar="hasSidebar ? '' : undefined"
+    :data-sidebar="hasSidebar() ? '' : undefined"
     :style="{
       '--n-header-icon-size': iconSize,
       '--n-header-bg-custom': background,
@@ -235,7 +233,7 @@ onBeforeUnmount(() => {
       </div>
 
       <NButton
-        v-if="hasMenu"
+        v-if="hasMenu()"
         ref="toggle"
         class="n-header-toggle"
         variant="ghost"
@@ -248,7 +246,7 @@ onBeforeUnmount(() => {
       />
 
       <NButton
-        v-if="dashboard?.hasSidebar.value"
+        v-if="dashboard?.hasSidebar()"
         class="n-header-sidebar-toggle"
         variant="ghost"
         color="neutral"
@@ -262,7 +260,7 @@ onBeforeUnmount(() => {
 
     <Transition name="n-header-panel">
       <div
-        v-if="open && hasMenu"
+        v-if="open && hasMenu()"
         :id="panelId"
         class="n-header-panel"
         @click="onPanelClick"

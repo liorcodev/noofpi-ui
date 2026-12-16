@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useSlots, type PropType } from "vue";
+import { useSlots, type PropType } from "vue";
 import type {
   ComponentSize,
   SeparatorAlign,
@@ -26,7 +26,7 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const labeled = computed(() => Boolean(props.label) || Boolean(slots.default));
+const labeled = () => Boolean(props.label) || Boolean(slots.default);
 </script>
 
 <template>
@@ -40,9 +40,9 @@ const labeled = computed(() => Boolean(props.label) || Boolean(slots.default));
     :data-orientation="orientation"
     :data-align="align"
     :data-variant="variant"
-    :data-labeled="labeled ? '' : undefined"
+    :data-labeled="labeled() ? '' : undefined"
   >
-    <span v-if="labeled" class="n-separator-label">
+    <span v-if="labeled()" class="n-separator-label">
       <slot>{{ label }}</slot>
     </span>
   </div>

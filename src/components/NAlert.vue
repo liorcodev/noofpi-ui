@@ -51,9 +51,8 @@ const COLOR_ICONS: Partial<Record<ButtonColor, string>> = {
 
 const leadingIcon = computed(() => props.icon ?? COLOR_ICONS[props.color]);
 
-const hasActions = computed(
-  () => Boolean(props.actions?.length) || Boolean(slots.actions),
-);
+const hasActions = () =>
+  Boolean(props.actions?.length) || Boolean(slots.actions);
 
 // On a solid alert the accent is the background, so buttons switch to inverted neutral
 const solid = computed(() => props.variant === "solid");
@@ -88,7 +87,7 @@ const solid = computed(() => props.variant === "solid");
       <div v-if="description || $slots.default" class="n-alert-description">
         <slot>{{ description }}</slot>
       </div>
-      <div v-if="hasActions" class="n-alert-actions">
+      <div v-if="hasActions()" class="n-alert-actions">
         <slot name="actions">
           <NButton
             v-for="(action, index) in actions"

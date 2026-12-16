@@ -35,18 +35,16 @@ const style = computed(() => ({
   "--n-section-color": resolveColor(props.color, 600),
 }));
 
-const hasHeader = computed(
-  () =>
-    props.eyebrow ||
-    props.title ||
-    props.description ||
-    props.icon ||
-    slots.eyebrow ||
-    slots.title ||
-    slots.description ||
-    slots.icon ||
-    slots.actions,
-);
+const hasHeader = () =>
+  props.eyebrow ||
+  props.title ||
+  props.description ||
+  props.icon ||
+  slots.eyebrow ||
+  slots.title ||
+  slots.description ||
+  slots.icon ||
+  slots.actions;
 </script>
 
 <template>
@@ -57,7 +55,7 @@ const hasHeader = computed(
     :data-align="align"
     :style="style"
   >
-    <header v-if="hasHeader" class="n-section-header">
+    <header v-if="hasHeader()" class="n-section-header">
       <slot name="icon">
         <span v-if="icon" class="n-section-icon" aria-hidden="true">
           <span v-if="typeof icon === 'string'" :class="icon" />

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defaultSize } from "../internal/config";
-import { computed, useSlots, type PropType } from "vue";
+import { useSlots, type PropType } from "vue";
 import type {
   BadgeProps,
   BadgeSize,
@@ -33,10 +33,8 @@ const props = defineProps({
 
 const slots = useSlots();
 
-const hasLabel = computed(
-  () =>
-    (props.label !== undefined && props.label !== "") || Boolean(slots.default),
-);
+const hasLabel = () =>
+  (props.label !== undefined && props.label !== "") || Boolean(slots.default);
 
 function vnodeText(nodes: unknown): string {
   if (typeof nodes === "string") return nodes;
@@ -63,7 +61,7 @@ function isLowercaseLabel() {
     :data-color="color"
     :data-size="size"
     :data-pill="pill ? '' : undefined"
-    :data-lowercase="hasLabel && isLowercaseLabel() ? '' : undefined"
+    :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
   >
     <slot name="leading">
       <span
@@ -78,7 +76,7 @@ function isLowercaseLabel() {
         aria-hidden="true"
       />
     </slot>
-    <span v-if="hasLabel" class="n-badge-label">
+    <span v-if="hasLabel()" class="n-badge-label">
       <slot>{{ label }}</slot>
     </span>
     <slot name="trailing">
