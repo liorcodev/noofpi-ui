@@ -3,6 +3,8 @@ import { defaultSize } from "../internal/config";
 import { sortRows } from "../utils/table";
 import { computed, type PropType } from "vue";
 import type {
+  ButtonIcon,
+  ButtonProps,
   TableBorder,
   TableBreakpoint,
   TableColumn,
@@ -11,6 +13,8 @@ import type {
   TableSize,
   TableSort,
 } from "../types";
+import NButton from "./NButton.vue";
+import NMenu from "./NMenu.vue";
 
 defineOptions({ name: "NTable" });
 
@@ -41,6 +45,20 @@ const props = defineProps({
   loadingLabel: { type: String, default: "Loading…" },
   clickable: { type: Boolean, default: false },
   manualSort: { type: Boolean, default: false },
+  rowActions: {
+    type: Function as PropType<TableProps<T>["rowActions"]>,
+    default: undefined,
+  },
+  actionsKey: { type: String, default: "actions" },
+  actionsLabel: { type: String, default: "Row actions" },
+  actionsIcon: {
+    type: [String, Object, Function] as PropType<ButtonIcon>,
+    default: "i-lucide-ellipsis-vertical",
+  },
+  actionsButton: {
+    type: Object as PropType<ButtonProps>,
+    default: undefined,
+  },
 });
 
 const emit = defineEmits<{
@@ -78,6 +96,13 @@ defineSlots<
 
 function cell(row: T, key: string) {
   return (row as TableRow)[key];
+}
+
+// The menu of a row in the `actionsKey` column; a row without any item gets an empty cell
+function actionsOf(row: T, index: number, column: TableColumn) {
+  if (!props.rowActions || column.key !== props.actionsKey) return undefined;
+  const items = props.rowActions(row, index);
+  return (items as unknown[]).flat().length ? items : undefined;
 }
 
 const rows = computed(() =>
@@ -210,7 +235,25 @@ function onRowClick(row: T, index: number, event: Event) {
                   :index="index"
                   :column="column"
                 >
-                  {{ cell(row, column.key) }}
+                  <template v-if="rowActions && column.key === actionsKey">
+                    <NMenu
+                      v-if="actionsOf(row, index, column)"
+                      :items="actionsOf(row, index, column)"
+                      :label="actionsLabel"
+                      placement="bottom-end"
+                    >
+                      <NButton
+                        variant="ghost"
+                        color="neutral"
+                        size="xs"
+                        :icon="actionsIcon"
+                        :aria-label="actionsLabel"
+                        :title="actionsLabel"
+                        v-bind="actionsButton"
+                      />
+                    </NMenu>
+                  </template>
+                  <template v-else>{{ cell(row, column.key) }}</template>
                 </slot>
               </span>
             </td>

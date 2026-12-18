@@ -36,6 +36,17 @@ describe("NPageHeader", () => {
     expect(wrapper.find(".n-page-header-description").exists()).toBe(false);
   });
 
+  it("draws a divider only when asked", () => {
+    expect(
+      mount(NPageHeader, { props: { title: "x" } }).attributes("data-divider"),
+    ).toBeUndefined();
+    expect(
+      mount(NPageHeader, {
+        props: { title: "x", divider: true },
+      }).attributes("data-divider"),
+    ).toBe("");
+  });
+
   it("prefers slots over props and renders actions", () => {
     const wrapper = mount(NPageHeader, {
       props: { title: "x", icon: "i-lucide-user" },

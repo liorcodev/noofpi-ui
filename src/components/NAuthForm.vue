@@ -34,6 +34,10 @@ const props = defineProps({
   /** Text between the providers and the fields */
   separator: { type: String, default: "or" },
   submitLabel: { type: String, default: "Continue" },
+  /** Accessible name of the button that shows a `revealable` password */
+  showPasswordLabel: { type: String, default: "Show password" },
+  /** Accessible name of the button that hides a `revealable` password */
+  hidePasswordLabel: { type: String, default: "Hide password" },
   /** Spinner on the submit button and no resubmitting, for a submit handled outside `form` */
   loading: { type: Boolean, default: false },
   /** A failure to show above the submit button, e.g. "Wrong email or password" */
@@ -170,7 +174,7 @@ watch(
                 type="button"
                 class="n-auth-reveal"
                 :aria-label="
-                  revealed[field.name] ? 'Hide password' : 'Show password'
+                  revealed[field.name] ? hidePasswordLabel : showPasswordLabel
                 "
                 :aria-pressed="revealed[field.name] ? 'true' : 'false'"
                 @click="revealed[field.name] = !revealed[field.name]"

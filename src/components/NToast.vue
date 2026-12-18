@@ -32,6 +32,7 @@ const props = defineProps({
     type: [String, Object, Function] as PropType<ButtonIcon>,
     default: "i-lucide-x",
   },
+  closeLabel: { type: String, default: "Close" },
   actions: {
     type: Array as PropType<ToastProps["actions"]>,
     default: undefined,
@@ -147,7 +148,7 @@ onBeforeUnmount(stop);
       shape="circle"
       size="xs"
       :icon="closeIcon"
-      aria-label="Close"
+      :aria-label="closeLabel"
       @click="emit('close')"
     />
   </div>

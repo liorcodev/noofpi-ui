@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { h } from "vue";
 import { NButton } from "../src";
 import { responsiveClasses } from "../src/utils/responsive";
@@ -78,6 +78,19 @@ describe("NButton", () => {
 
     const labelled = mount(NButton, { props: { icon: Icon, label: "Add" } });
     expect(labelled.attributes("data-icon-only")).toBeUndefined();
+  });
+
+  it("warns about an icon-only button without an accessible name", () => {
+    const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mount(NButton, { props: { icon: Icon } });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0]![0]).toContain("aria-label");
+
+    spy.mockClear();
+    mount(NButton, { props: { icon: Icon }, attrs: { "aria-label": "Add" } });
+    mount(NButton, { props: { icon: Icon, label: "Add" } });
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
   });
 
   it("renders string icons as classes and component icons as components", () => {

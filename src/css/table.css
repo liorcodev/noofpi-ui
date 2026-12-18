@@ -54,7 +54,7 @@
 }
 
 /* Sort and spinner icons used by NTable itself; Tailwind can't see them in a package it doesn't scan */
-@source inline("i-lucide-{chevrons-up-down,arrow-up,arrow-down,loader-circle}");
+@source inline("i-lucide-{chevrons-up-down,arrow-up,arrow-down,loader-circle,ellipsis-vertical}");
 
 @layer components {
   .n-table {

@@ -4,6 +4,7 @@
 @import "./accordion.css";
 @import "./alert.css";
 @import "./avatar.css";
+@import "./avatar-upload.css";
 @import "./badge.css";
 @import "./banner.css";
 @import "./blobs.css";
@@ -75,6 +76,7 @@
 @import "./tooltip.css";
 @import "./tree.css";
 @import "./user.css";
+@import "./user-menu.css";
 
 /* Iconify icons by name: `i-lucide-plus` (Lucide is bundled). Install `@iconify-json/<set>` and `i-<set>-<icon>` works too. */
 @plugin "./icons.js";

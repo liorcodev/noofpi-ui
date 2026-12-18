@@ -3,6 +3,7 @@ import { computed, inject, ref, useId, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonIcon, ComponentSize, FileUploadError } from "../types";
 import { defaultSize } from "../internal/config";
+import { fillMessage, matchesAccept } from "../utils/file";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
@@ -22,6 +23,9 @@ const props = defineProps({
   description: { type: String, default: undefined },
   invalid: { type: Boolean, default: false },
   removeLabel: { type: String, default: "Remove file" },
+  acceptError: { type: String, default: undefined },
+  sizeError: { type: String, default: undefined },
+  countError: { type: String, default: undefined },
   icon: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
     default: "i-lucide-upload-cloud",
@@ -58,27 +62,24 @@ const isInvalid = computed(
 );
 
 function accepted(file: File) {
-  if (!props.accept) return true;
-  return props.accept
-    .split(",")
-    .map((value) => value.trim().toLowerCase())
-    .filter(Boolean)
-    .some((pattern) => {
-      if (pattern.startsWith("."))
-        return file.name.toLowerCase().endsWith(pattern);
-      if (pattern.endsWith("/*"))
-        return file.type.toLowerCase().startsWith(pattern.slice(0, -1));
-      return file.type.toLowerCase() === pattern;
-    });
+  return matchesAccept(file, props.accept);
 }
 
 function fail(type: FileUploadError["type"], file?: File, max?: number) {
-  const message =
+  const custom =
     type === "accept"
-      ? `${file?.name ?? "This file"} is not an accepted file type.`
+      ? props.acceptError
       : type === "size"
-        ? `${file?.name ?? "This file"} is too large.`
-        : `You can upload at most ${max} file${max === 1 ? "" : "s"}.`;
+        ? props.sizeError
+        : props.countError;
+  const message =
+    custom !== undefined
+      ? fillMessage(custom, file, max)
+      : type === "accept"
+        ? `${file?.name ?? "This file"} is not an accepted file type.`
+        : type === "size"
+          ? `${file?.name ?? "This file"} is too large.`
+          : `You can upload at most ${max} file${max === 1 ? "" : "s"}.`;
   error.value = { type, file, message };
   emit("error", error.value);
 }

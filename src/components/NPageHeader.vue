@@ -24,6 +24,7 @@ defineProps({
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   size: { type: String as PropType<PageHeaderSize>, default: defaultSize },
   headingAs: { type: String, default: "h1" },
+  divider: { type: Boolean, default: false },
 });
 
 const slots = useSlots();
@@ -35,6 +36,7 @@ const slots = useSlots();
     class="n-page-header"
     :data-size="size"
     :data-color="color"
+    :data-divider="divider ? '' : undefined"
   >
     <slot name="icon">
       <span v-if="icon" class="n-page-header-icon" aria-hidden="true">

@@ -3,6 +3,7 @@ export { default as NAccordion } from "./components/NAccordion.vue";
 export { default as NAlert } from "./components/NAlert.vue";
 export { default as NAuthForm } from "./components/NAuthForm.vue";
 export { default as NAvatar } from "./components/NAvatar.vue";
+export { default as NAvatarUpload } from "./components/NAvatarUpload.vue";
 export { default as NBadge } from "./components/NBadge.vue";
 export { default as NBanner } from "./components/NBanner.vue";
 export { default as NBlobs } from "./components/NBlobs.vue";
@@ -88,6 +89,7 @@ export { default as NToggleGroup } from "./components/NToggleGroup.vue";
 export { default as NTooltip } from "./components/NTooltip.vue";
 export { default as NTree } from "./components/NTree.vue";
 export { default as NUser } from "./components/NUser.vue";
+export { default as NUserMenu } from "./components/NUserMenu.vue";
 export { toast, useToast } from "./composables/useToast";
 export { useTableState } from "./composables/useTableState";
 export { useFilterBar } from "./composables/useFilterBar";
@@ -217,6 +219,7 @@ export type {
   AvatarProps,
   AvatarShape,
   AvatarSize,
+  AvatarUploadProps,
   BadgeProps,
   BadgeSize,
   BadgeVariant,
@@ -445,6 +448,7 @@ export type {
   TreeSelection,
   TreeValue,
   UserProps,
+  UserMenuProps,
 } from "./types";
 export {
   ACCESSIBILITY_LABELS,

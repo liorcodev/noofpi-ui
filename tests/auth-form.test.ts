@@ -142,6 +142,20 @@ describe("NAuthForm", () => {
     expect(wrapper.emitted("submit")).toBeUndefined();
   });
 
+  it("names the password reveal button with its labels", async () => {
+    const wrapper = mount(NAuthForm, {
+      props: {
+        fields: [{ name: "password", type: "password", revealable: true }],
+        showPasswordLabel: "Anzeigen",
+        hidePasswordLabel: "Verbergen",
+      },
+    });
+    const reveal = wrapper.get(".n-auth-reveal");
+    expect(reveal.attributes("aria-label")).toBe("Anzeigen");
+    await reveal.trigger("click");
+    expect(reveal.attributes("aria-label")).toBe("Verbergen");
+  });
+
   it("empties the inputs and the errors when `clear` is toggled", async () => {
     const wrapper = mount(NAuthForm, {
       props: { fields: [...fields], schema: loginSchema },

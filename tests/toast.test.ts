@@ -24,6 +24,23 @@ describe("useToast", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it("has color shortcuts that take a message or an error as the description", () => {
+    const { toasts, error, success } = useToast();
+    error("Upload failed", new Error("Too large"));
+    error("Plain", "text");
+    error("Caught", { status: 500 });
+    success("Saved", undefined, { duration: 0, description: "All good" });
+
+    expect(
+      toasts.value.map((t) => [t.title, t.description, t.color, t.duration]),
+    ).toEqual([
+      ["Upload failed", "Too large", "error", undefined],
+      ["Plain", "text", "error", undefined],
+      ["Caught", undefined, "error", undefined],
+      ["Saved", "All good", "success", 0],
+    ]);
+  });
+
   it("updates in place when the id is reused, and clear removes all", () => {
     const { toasts, add, clear } = useToast();
     const onClose = vi.fn();
@@ -77,6 +94,19 @@ describe("NToaster", () => {
     await wrapper.get(".n-toast-close").trigger("click");
     expect(useToast().toasts.value).toEqual([]);
     expect(onClose).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+  });
+
+  it("names the close button with `closeLabel`", async () => {
+    const wrapper = mount(NToaster);
+    useToast().add({ title: "A" });
+    useToast().add({ title: "B", closeLabel: "Schließen" });
+    await wrapper.vm.$nextTick();
+
+    const labels = wrapper
+      .findAll(".n-toast-close")
+      .map((button) => button.attributes("aria-label"));
+    expect(labels).toEqual(["Close", "Schließen"]);
     wrapper.unmount();
   });
 

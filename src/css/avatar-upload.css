@@ -1,0 +1,175 @@
+@source inline("i-lucide-{camera,x}");
+
+@layer components {
+  .n-avatar-upload {
+    --n-avatar-upload-radius: 9999px;
+    --n-avatar-upload-badge-size: 1.75rem;
+    --n-avatar-upload-overlay-icon-size: 1.5rem;
+    --n-avatar-upload-remove-inset: calc(22.4% - 0.75rem);
+    --n-avatar-upload-badge-inset: calc(
+      22.4% - var(--n-avatar-upload-badge-size) / 2
+    );
+    --n-avatar-upload-overlay: color-mix(in oklab, #000 50%, transparent);
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+
+    &[data-shape="rounded"],
+    &[data-shape="square"] {
+      --n-avatar-upload-remove-inset: 0.5rem;
+      --n-avatar-upload-badge-inset: 0.5rem;
+    }
+    &[data-shape="rounded"] {
+      --n-avatar-upload-radius: var(--ui-radius, 0.5rem);
+    }
+    &[data-shape="square"] {
+      --n-avatar-upload-radius: 0px;
+    }
+  }
+
+  .n-avatar-upload-frame {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .n-avatar-upload-trigger {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--n-avatar-upload-radius);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: var(--n-avatar-upload-overlay);
+      opacity: 1;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ui-primary-500);
+      outline-offset: 2px;
+    }
+
+    /* No hover on touch screens, so the camera stays visible */
+    @media (hover: none) {
+      background: var(--n-avatar-upload-overlay);
+      opacity: 0.7;
+    }
+  }
+
+  .n-avatar-upload[data-dragging] .n-avatar-upload-trigger,
+  .n-avatar-upload[data-loading] .n-avatar-upload-trigger {
+    background: var(--n-avatar-upload-overlay);
+    opacity: 1;
+  }
+
+  .n-avatar-upload[data-disabled] .n-avatar-upload-trigger {
+    cursor: not-allowed;
+    opacity: 0;
+  }
+
+  /* `.n-icon` sets the size of every icon (and comes later), so this needs the higher specificity */
+  .n-avatar-upload-trigger > .n-avatar-upload-icon {
+    width: var(--n-avatar-upload-overlay-icon-size);
+    height: var(--n-avatar-upload-overlay-icon-size);
+  }
+
+  /* A camera that is always in view, so the avatar shows that it can be changed before the pointer reaches it. It
+     is inside the avatar (like the remove button) and gives way to the overlay, which has its own camera */
+  .n-avatar-upload-badge {
+    position: absolute;
+    inset-block-end: var(--n-avatar-upload-badge-inset);
+    inset-inline-end: var(--n-avatar-upload-badge-inset);
+    z-index: 1;
+    display: grid;
+    width: var(--n-avatar-upload-badge-size);
+    height: var(--n-avatar-upload-badge-size);
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--n-c-500);
+    box-shadow: 0 0 0 2px var(--ui-bg, #fff);
+    color: #fff;
+    font-size: calc(var(--n-avatar-upload-badge-size) * 0.536);
+    pointer-events: none;
+    transition: opacity 0.15s;
+
+    &[data-color="primary"] {
+      --n-c-500: var(--ui-primary-500);
+    }
+    &[data-color="neutral"] {
+      --n-c-500: var(--ui-neutral-500);
+    }
+    &[data-color="success"] {
+      --n-c-500: var(--ui-success-500);
+    }
+    &[data-color="secondary"] {
+      --n-c-500: var(--ui-secondary-500);
+    }
+    &[data-color="info"] {
+      --n-c-500: var(--ui-info-500);
+    }
+    &[data-color="warning"] {
+      --n-c-500: var(--ui-warning-500);
+    }
+    &[data-color="error"] {
+      --n-c-500: var(--ui-error-500);
+    }
+  }
+
+  .n-avatar-upload-frame:hover > .n-avatar-upload-badge,
+  .n-avatar-upload-frame:focus-within > .n-avatar-upload-badge,
+  .n-avatar-upload[data-dragging] .n-avatar-upload-badge,
+  .n-avatar-upload[data-loading] .n-avatar-upload-badge,
+  .n-avatar-upload[data-disabled] .n-avatar-upload-badge {
+    opacity: 0;
+  }
+
+  @media (hover: none) {
+    .n-avatar-upload-badge {
+      opacity: 0;
+    }
+  }
+
+  /* `.n-button` sets `position: relative`, so this needs the higher specificity. The button sits inside the avatar
+     (on a circle, along the diagonal), so it never covers what surrounds it, like a glow. It shows with the overlay */
+  .n-avatar-upload-frame > .n-avatar-upload-remove {
+    position: absolute;
+    inset-block-start: var(--n-avatar-upload-remove-inset);
+    inset-inline-end: var(--n-avatar-upload-remove-inset);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .n-avatar-upload-frame:hover > .n-avatar-upload-remove,
+  .n-avatar-upload-frame:focus-within > .n-avatar-upload-remove,
+  .n-avatar-upload[data-dragging] .n-avatar-upload-remove {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .n-avatar-upload-frame > .n-avatar-upload-remove {
+      opacity: 1;
+    }
+  }
+
+  .n-avatar-upload-error {
+    color: var(--ui-error-600);
+    font-size: 0.8125rem;
+    text-align: center;
+
+    @variant dark {
+      color: var(--ui-error-400);
+    }
+  }
+}

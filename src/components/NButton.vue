@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { defaultSize } from "../internal/config";
-import { computed, useSlots, type PropType } from "vue";
+import {
+  computed,
+  onMounted,
+  useAttrs,
+  useSlots,
+  warn,
+  type PropType,
+} from "vue";
 import type {
   ButtonColor,
   ButtonIcon,
@@ -76,6 +83,15 @@ const hasTrailing = () =>
   Boolean(props.trailingIcon) || Boolean(slots.trailing);
 // Without a label the button is a square (or a circle) around its icon
 const iconOnly = () => !hasLabel() && (hasLeading() || hasTrailing());
+
+const attrs = useAttrs();
+// An icon-only button has no text, so it needs `aria-label` (or `aria-labelledby`) to have an accessible name
+onMounted(() => {
+  if (iconOnly() && !attrs["aria-label"] && !attrs["aria-labelledby"])
+    warn(
+      "<NButton> has an icon but no label. Add an `aria-label` so screen readers can announce it.",
+    );
+});
 
 // The `n-size-*`, `n-shape-*` and `n-block` utilities come from noofpi-ui's CSS, which also enumerates every
 // breakpoint variant of them (Tailwind can't see classes assembled here)

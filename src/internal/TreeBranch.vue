@@ -120,9 +120,7 @@ function onDrop(item: TreeItem, event: DragEvent) {
         <span
           v-if="hasChildren(item)"
           class="n-tree-toggle"
-          role="button"
-          tabindex="-1"
-          :aria-label="isExpanded(item) ? 'Collapse' : 'Expand'"
+          aria-hidden="true"
           @click.stop="emit('toggle', item)"
         >
           <NIcon

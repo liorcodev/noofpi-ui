@@ -1,5 +1,5 @@
 import { computed, shallowRef } from "vue";
-import type { Toast, ToastOptions } from "../types";
+import type { ButtonColor, Toast, ToastOptions } from "../types";
 
 // Shared by every `useToast()` caller and the `NToaster` that renders it
 const toasts = shallowRef<Toast[]>([]);
@@ -38,14 +38,45 @@ function clear() {
   for (const toast of removed) toast.onClose?.();
 }
 
+// A caught value is `unknown`: a string or an `Error` (or anything with a `message`) becomes the description
+function describe(detail: unknown): string | undefined {
+  if (typeof detail === "string") return detail;
+  const message = (detail as { message?: unknown } | null | undefined)?.message;
+  return typeof message === "string" ? message : undefined;
+}
+
+function shortcut(color: ButtonColor) {
+  return (title: string, detail?: unknown, options?: ToastOptions): Toast =>
+    add({
+      ...options,
+      title,
+      description: describe(detail) ?? options?.description,
+      color,
+    });
+}
+
 /**
  * Shows toasts rendered by `<NToaster />` (mount it once, e.g. in `app.vue`):
  * `toast.add({ title: "Saved", color: "success" })`
  *
+ * `success`, `error`, `warning` and `info` are shortcuts for `add` with that color:
+ * `toast.error("Upload failed", error)`. The second argument is the description: a string, or anything with a
+ * `message` (like a caught `Error`); the third is more `ToastOptions`.
+ *
  * Imported bindings are typed correctly in templates by vue-tsc, unlike a local `const toast = useToast()`
  * read through a property (`toast.add`), so prefer importing `toast` there.
  */
-export const toast = { toasts: list, add, update, remove, clear };
+export const toast = {
+  toasts: list,
+  add,
+  update,
+  remove,
+  clear,
+  success: shortcut("success"),
+  error: shortcut("error"),
+  warning: shortcut("warning"),
+  info: shortcut("info"),
+};
 
 /** Same object as `toast`, for code that prefers a composable */
 export function useToast() {

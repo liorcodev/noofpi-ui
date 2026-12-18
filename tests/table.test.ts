@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { NTable, type TableColumn } from "../src";
 
 const columns: TableColumn[] = [
@@ -120,6 +120,69 @@ describe("NTable", () => {
     );
     expect(wrapper.get(".n-table-scroll").attributes("data-limited")).toBe("");
     expect(wrapper.get("caption").text()).toBe("People");
+  });
+
+  it("renders a row actions menu in the actions column", async () => {
+    const onSelect = vi.fn();
+    const rowActions = vi.fn((row: object) =>
+      (row as { id: string }).id === "c"
+        ? []
+        : [{ label: `Edit ${(row as { id: string }).id}`, onSelect }],
+    );
+    const wrapper = mount(NTable, {
+      props: {
+        columns: [...columns, { key: "actions", label: "Actions" }],
+        data,
+        rowActions,
+        actionsLabel: "Aktionen",
+      },
+      attachTo: document.body,
+    });
+    await wrapper.vm.$nextTick();
+
+    const buttons = wrapper.findAll("td button");
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]!.attributes("aria-label")).toBe("Aktionen");
+    expect(wrapper.findAll(".n-table-row")[2]!.findAll("td")[3]!.text()).toBe(
+      "",
+    );
+
+    await buttons[1]!.trigger("click");
+    const item = document.body.querySelector<HTMLElement>('[role="menuitem"]');
+    expect(item?.textContent).toContain("Edit b");
+    item!.click();
+    expect(onSelect).toHaveBeenCalledOnce();
+    wrapper.unmount();
+  });
+
+  it("styles the actions button with actionsButton", async () => {
+    const wrapper = mount(NTable, {
+      props: {
+        columns: [{ key: "actions", label: "Actions" }],
+        data: [{ id: "a" }],
+        rowActions: () => [{ label: "Edit" }],
+        actionsButton: { size: "lg", variant: "outline" },
+      },
+    });
+    await wrapper.vm.$nextTick();
+    const button = wrapper.get("td button");
+    expect(button.classes()).toContain("n-size-lg");
+    expect(button.attributes("data-variant")).toBe("outline");
+    expect(button.attributes("data-color")).toBe("neutral");
+    expect(button.attributes("aria-label")).toBe("Row actions");
+  });
+
+  it("lets a cell slot replace the actions menu", () => {
+    const wrapper = mount(NTable, {
+      props: {
+        columns: [{ key: "actions", label: "Actions" }],
+        data,
+        rowActions: () => [{ label: "Edit" }],
+      },
+      slots: { "cell-actions": "<i>custom</i>" },
+    });
+    expect(wrapper.findAll("td")[0]!.text()).toBe("custom");
+    expect(wrapper.find("td button").exists()).toBe(false);
   });
 
   it("emits rowClick for clickable rows, but not for clicks on controls", async () => {

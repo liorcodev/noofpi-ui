@@ -75,6 +75,38 @@ export interface AvatarProps {
   bordered?: boolean;
 }
 
+export interface AvatarUploadProps extends Omit<AvatarProps, "bordered"> {
+  /** Native `accept` filter. Default: `"image/jpeg,image/png,image/webp"` */
+  accept?: string;
+  /** Maximum bytes of the picture */
+  maxSize?: number;
+  /** Dims the avatar, shows a spinner and blocks changes, e.g. while the app uploads. Default: `false` */
+  loading?: boolean;
+  disabled?: boolean;
+  /** Shows the remove button when there is a picture. Default: `true` */
+  removable?: boolean;
+  /** Shows a small badge on the avatar that tells it can be changed. Default: `true` */
+  badge?: boolean;
+  /** Icon of the badge. Default: `"i-lucide-camera"` */
+  badgeIcon?: ButtonIcon;
+  /** Color of the badge. Default: `"primary"` */
+  badgeColor?: ButtonColor;
+  /** Icon in the overlay that shows when the pointer is over the avatar. Default: `"i-lucide-camera"` */
+  overlayIcon?: ButtonIcon;
+  /** Diameter of the badge, any CSS length; its icon scales with it. Default: `"1.75rem"` (the `--n-avatar-upload-badge-size` token) */
+  badgeSize?: string;
+  /** Size of the overlay icon, any CSS length. Default: `"1.5rem"` (the `--n-avatar-upload-overlay-icon-size` token) */
+  overlayIconSize?: string;
+  /** Accessible name of the button that picks a picture. Default: `"Change picture"` */
+  changeLabel?: string;
+  /** Accessible name of the remove button. Default: `"Remove picture"` */
+  removeLabel?: string;
+  /** Message for a file that doesn't match `accept`; `{name}` is the file name. Default: `"<name> is not an accepted image type."` */
+  acceptError?: string;
+  /** Message for a file over `maxSize`; `{name}` is the file name. Default: `"<name> is too large."` */
+  sizeError?: string;
+}
+
 export const PAGE_HEADER_SIZES = ["sm", "md", "lg"] as const;
 
 export type PageHeaderSize = (typeof PAGE_HEADER_SIZES)[number];
@@ -93,6 +125,8 @@ export interface PageHeaderProps {
   size?: PageHeaderSize;
   /** Element of the title. Default: `"h1"` */
   headingAs?: string;
+  /** Draws a line under the header. Default: `false` */
+  divider?: boolean;
 }
 
 export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
@@ -549,6 +583,37 @@ export interface UserProps {
   size?: AvatarSize;
 }
 
+export interface UserMenuProps {
+  /** Heading of the menu, with `description` and `badge`; also the source of the avatar's initials */
+  name?: string;
+  /** Text under the name in the menu, e.g. the email */
+  description?: string;
+  /** Badge under the name in the menu, e.g. the role */
+  badge?: BadgeProps;
+  /** Props of the avatar (`NAvatar`) in the trigger. `alt` defaults to `name` */
+  avatar?: AvatarProps;
+  /** Size of the avatar. Default: `"md"` */
+  size?: AvatarSize;
+  /** Items below the user, as in `NMenu`. An array of arrays is a list of groups, divided by separators */
+  items?: MenuItem[] | MenuItem[][];
+  /** Accessible name of the trigger and the menu. Default: `"User menu"` */
+  label?: string;
+  /** Where the menu opens, relative to the avatar. Default: `"bottom-end"` */
+  placement?: MenuPlacement;
+  /** Fixed width of the menu, any CSS length. Default: `"16rem"` */
+  width?: string;
+  /** Space between the items, any CSS length */
+  gap?: string;
+  /** Element or component of the links, e.g. `NuxtLink`. Default: `"a"` */
+  linkAs?: string | Component;
+  /** Teleport target of the menu, or `false` to render in place. Default: `"body"` */
+  to?: string | HTMLElement | false;
+  /** Doesn't open. Default: `false` */
+  disabled?: boolean;
+  /** Open state (`v-model:open`) */
+  open?: boolean;
+}
+
 export const BADGE_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export const BADGE_VARIANTS = ["solid", "outline", "soft", "subtle"] as const;
 
@@ -666,6 +731,12 @@ export interface FileUploadProps {
   description?: string;
   invalid?: boolean;
   removeLabel?: string;
+  /** Message for a file that doesn't match `accept`; `{name}` is the file name. Default: `"<name> is not an accepted file type."` */
+  acceptError?: string;
+  /** Message for a file over `maxSize`; `{name}` is the file name. Default: `"<name> is too large."` */
+  sizeError?: string;
+  /** Message for going over `maxFiles`; `{max}` is the limit. Default: `"You can upload at most <max> files."` */
+  countError?: string;
   icon?: ButtonIcon;
   /** Selected files (`v-model`) */
   modelValue?: File[];
@@ -894,9 +965,17 @@ export interface TableProps<T extends object = TableRow> {
   sort?: TableSort;
   /** The `data` is already sorted (e.g. by the server); the table only reports `update:sort`. Default: `false` */
   manualSort?: boolean;
+  /** The items of a row's actions menu. The menu fills the `actionsKey` column unless it has its own `cell-<key>` slot; a row with no items gets an empty cell. Use an array of arrays for groups */
+  rowActions?: (row: T, index: number) => MenuItem[] | MenuItem[][];
+  /** Key of the column that holds the actions menu. Default: `"actions"` */
+  actionsKey?: string;
+  /** Accessible name and tooltip of the menu button. Default: `"Row actions"` */
+  actionsLabel?: string;
+  /** Icon of the menu button. Default: `"i-lucide-ellipsis-vertical"` */
+  actionsIcon?: ButtonIcon;
+  /** Props of the menu button, over its defaults (`variant: "ghost"`, `color: "neutral"`, `size: "xs"`), e.g. `{ size: "sm", variant: "outline" }` */
+  actionsButton?: ButtonProps;
 }
-
-/** What `useTableState` sends to a server in `manual` mode */
 export interface TableQuery {
   search: string;
   filters: Record<string, unknown>;
@@ -1963,6 +2042,8 @@ export interface ToastProps {
   close?: boolean;
   /** Replaces the close button's `i-lucide-x` icon */
   closeIcon?: ButtonIcon;
+  /** Accessible name of the close button. Default: `"Close"` */
+  closeLabel?: string;
   actions?: ToastAction[];
   /** Milliseconds before the toast closes itself (paused while hovered or focused); `0` keeps it until closed. Default: `5000` */
   duration?: number;

@@ -160,6 +160,35 @@ describe("NFileUpload", () => {
     wrapper.unmount();
   });
 
+  it("uses custom error messages with {name} and {max}", async () => {
+    const wrapper = mount(NFileUpload, {
+      props: {
+        multiple: true,
+        maxSize: 1,
+        maxFiles: 1,
+        acceptError: "{name}: falscher Typ",
+        sizeError: "{name}: zu groß",
+        countError: "Höchstens {max}",
+        accept: "image/*",
+      },
+    });
+    const input = wrapper.get<HTMLInputElement>('input[type="file"]');
+    files(input.element, [new File(["x"], "a.txt", { type: "text/plain" })]);
+    await input.trigger("change");
+    expect(wrapper.get('[role="alert"]').text()).toBe("a.txt: falscher Typ");
+
+    files(input.element, [new File(["xx"], "b.png", { type: "image/png" })]);
+    await input.trigger("change");
+    expect(wrapper.get('[role="alert"]').text()).toBe("b.png: zu groß");
+
+    files(input.element, [
+      new File(["a"], "c.png", { type: "image/png" }),
+      new File(["b"], "d.png", { type: "image/png" }),
+    ]);
+    await input.trigger("change");
+    expect(wrapper.get('[role="alert"]').text()).toBe("Höchstens 1");
+  });
+
   it("renders custom file content with a remove callback", async () => {
     const wrapper = mount(NFileUpload, {
       props: { modelValue: [new File(["x"], "one.txt")] },

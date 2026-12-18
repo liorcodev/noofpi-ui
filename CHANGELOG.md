@@ -2,6 +2,25 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.18.0] - 2026-12-18
+
+### Added
+
+- `NUserMenu`: the avatar menu of a signed-in user. An avatar button opens a menu that starts with the user (`name`, `description` and a `badge` such as the role) and goes on with your `items` (or groups of items). It takes `label`, `placement` (default `"bottom-end"`), `width`, `linkAs`, `disabled` and `v-model:open`, emits `select`, and its default slot replaces the avatar button. Hovering the avatar shows the `name` (or the `label`) as a tooltip.
+- `NTable` has a `rowActions` prop: a function from a row to the items of its actions menu (`MenuItem[]`, or an array of arrays for groups). The menu, a ghost icon button named by `actionsLabel`, fills the `actions` column (`actionsKey` changes which) unless that column has its own `cell-actions` slot, and a row without items gets an empty cell. `actionsIcon` replaces the button's icon, and `actionsButton` takes any `NButton` props (`size`, `variant`, `color`, ...) for it.
+- `NAvatarUpload`: an avatar the user clicks, or drops an image onto, to change it. A small camera badge on the avatar shows that it can be changed; the badge gives way to the hover overlay. `badge` turns it off, `badgeIcon` and `badgeColor` change it, and `overlayIcon` changes the icon of the hover overlay. `badgeSize` and `overlayIconSize` (or the `--n-avatar-upload-badge-size` and `--n-avatar-upload-overlay-icon-size` tokens) set their sizes. It checks `accept` and `maxSize`, previews the picked image at once and emits `select` (with the `File`), `remove` and `error`; the app does the upload. It has `loading`, `disabled`, `removable`, label props (`changeLabel`, `removeLabel`, `acceptError`, `sizeError`) and takes the `NAvatar` props (`src`, `alt`, `size`, `shape` and so on). Its `reset()` drops the preview, e.g. after a failed upload.
+- `acceptError`, `sizeError` and `countError` props on `NFileUpload` replace its English validation messages (`{name}` is the file name and `{max}` the limit). The default messages are unchanged.
+- `toast.success()`, `toast.error()`, `toast.warning()` and `toast.info()` (also on `useToast()`) show a toast of that color from a title, an optional description (a string, or a caught `Error`) and optional `ToastOptions`: `toast.error("Upload failed", error)`.
+- `NPageHeader` has a `divider` prop that draws a line under the header.
+- `NButton` logs a development warning when it has an icon but no label and no `aria-label` or `aria-labelledby`, because an icon-only button has no accessible name.
+- `NToast` has a `closeLabel` prop, and `NAuthForm` has `showPasswordLabel` and `hidePasswordLabel` props, for the accessible names of their buttons. They were fixed English text ("Close", "Show password", "Hide password"), and their defaults are unchanged.
+
+### Fixed
+
+- `NTree` no longer exposes the expand arrow of a node as a separate button named "Expand" or "Collapse". The node already announces `aria-expanded`, so the arrow is hidden from assistive technology.
+
 ## [1.17.2] - 2026-12-16
 
 ### Fixed

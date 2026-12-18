@@ -5,9 +5,11 @@
     --n-page-header-title-size: 1.75rem;
     --n-page-header-desc-size: 1rem;
     --n-page-header-desc: var(--ui-neutral-500);
+    --n-page-header-divider: var(--ui-neutral-200);
 
     @variant dark {
       --n-page-header-desc: var(--ui-neutral-400);
+      --n-page-header-divider: var(--ui-neutral-800);
     }
 
     display: flex;
@@ -15,6 +17,11 @@
     align-items: center;
     gap: var(--n-page-header-gap);
     min-width: 0;
+
+    &[data-divider] {
+      padding-bottom: var(--n-page-header-gap);
+      border-bottom: 1px solid var(--n-page-header-divider);
+    }
 
     &[data-size="sm"] {
       --n-page-header-gap: 0.75rem;
