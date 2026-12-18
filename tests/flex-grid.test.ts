@@ -78,7 +78,7 @@ describe("NGrid", () => {
         columns: { base: 1, md: 2, lg: 3 },
         gap: 4,
         align: "center",
-        justify: "between",
+        justify: { base: "start", md: "center" },
       },
     });
     expect(wrapper.classes()).toEqual(
@@ -88,9 +88,13 @@ describe("NGrid", () => {
         "lg:n-grid-cols-3",
         "n-layout-gap-4",
         "n-layout-align-center",
-        "n-layout-justify-between",
+        "n-grid-justify-start",
+        "md:n-grid-justify-center",
       ]),
     );
+    expect(
+      wrapper.classes().some((name) => name.includes("n-layout-justify")),
+    ).toBe(false);
   });
 
   it("minItemWidth replaces columns", () => {

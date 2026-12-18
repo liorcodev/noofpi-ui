@@ -1852,8 +1852,8 @@ export interface GridProps {
   columnGap?: number | string;
   /** Alignment of the items inside their cell, down the column. Default: `"stretch"`. Responsive */
   align?: Responsive<LayoutAlign>;
-  /** Alignment of the columns inside the grid, across. Default: `"start"`. Responsive */
-  justify?: Responsive<LayoutJustify>;
+  /** Alignment of the items inside their cell, across (`justify-items`). Default: `"stretch"`. Responsive */
+  justify?: Responsive<LayoutAlign>;
   /** Behaves like text in a line (`inline-grid`). Default: `false` */
   inline?: boolean;
 }

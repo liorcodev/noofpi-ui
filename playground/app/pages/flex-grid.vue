@@ -164,6 +164,14 @@ const cell =
       </div>
 
       <div class="space-y-2">
+        <h3 class="font-medium">:columns="2" justify="center"</h3>
+        <NGrid :columns="2" justify="center">
+          <div :class="box">centered in its cell</div>
+          <div :class="box">centered in its cell</div>
+        </NGrid>
+      </div>
+
+      <div class="space-y-2">
         <h3 class="font-medium">NFlex inside NGrid cells</h3>
         <NGrid :columns="{ base: 1, md: 2 }" :gap="4">
           <NCard v-for="n in 2" :key="n">

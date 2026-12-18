@@ -4,6 +4,12 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.18.2] - 2026-12-18
+
+### Fixed
+
+- `NGrid` `justify` now aligns the items inside their cell across (`justify-items`, values `start`, `center`, `end`, `stretch` and `baseline`), like `align` does down the column. It was `justify-content`, which does nothing when `columns` or `minItemWidth` make the columns fill the grid. To place the columns of a grid with fixed-width columns, use a class such as `justify-center`.
+
 ## [1.18.1] - 2026-12-18
 
 ### Fixed

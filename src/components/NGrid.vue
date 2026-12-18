@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type PropType } from "vue";
-import type { GridProps, LayoutAlign, LayoutJustify } from "../types";
+import type { GridProps, LayoutAlign } from "../types";
 import { layoutClasses, layoutStyle } from "../internal/layout";
 import { responsiveClasses, type Responsive } from "../utils/responsive";
 
@@ -33,7 +33,7 @@ const props = defineProps({
     default: undefined,
   },
   justify: {
-    type: [String, Object] as PropType<Responsive<LayoutJustify>>,
+    type: [String, Object] as PropType<Responsive<LayoutAlign>>,
     default: undefined,
   },
   inline: { type: Boolean, default: false },
@@ -45,7 +45,10 @@ const classes = computed(() => [
   ...(props.columns === undefined || props.minItemWidth
     ? []
     : responsiveClasses(props.columns, (value) => `n-grid-cols-${value}`)),
-  ...layoutClasses(props),
+  ...(props.justify === undefined
+    ? []
+    : responsiveClasses(props.justify, (value) => `n-grid-justify-${value}`)),
+  ...layoutClasses({ gap: props.gap, align: props.align }),
 ]);
 
 const style = computed(() => ({
