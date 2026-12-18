@@ -26,6 +26,7 @@
     }
     &[data-shape="square"] {
       --n-avatar-upload-radius: 0px;
+      --n-avatar-upload-badge-inset: 0px;
     }
   }
 

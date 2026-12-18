@@ -64,6 +64,18 @@ const effects = [
 
 <template>
   <main>
+    <section class="mx-auto max-w-3xl space-y-4 px-6 py-12">
+      <h2 class="text-2xl font-semibold">Square avatar upload</h2>
+      <NAvatarUpload
+        alt="Jane Doe"
+        size="xl"
+        shape="square"
+        badge-icon="i-lucide-pencil"
+        badge-color="success"
+        overlay-icon="i-lucide-upload"
+      />
+    </section>
+
     <header
       class="mx-auto grid min-h-screen max-w-3xl place-content-center px-6 text-center"
     >

@@ -4,6 +4,12 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-18
+
+### Fixed
+
+- `NAvatarUpload` positions the badge at the corner of square avatars instead of too close to the center.
+
 ## [1.18.0] - 2026-12-18
 
 ### Added
