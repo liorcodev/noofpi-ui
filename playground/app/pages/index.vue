@@ -10,6 +10,29 @@ const sunset = art("#f97316", "#7c3aed", "Sunset");
 const ocean = art("#06b6d4", "#1e3a8a", "Ocean");
 const forest = art("#22c55e", "#064e3b", "Forest");
 
+const verifiedOn = {
+  icon: "i-lucide-badge-check",
+  color: "success",
+  label: "Verified",
+} as const;
+const verifiedOff = {
+  icon: "i-lucide-badge-alert",
+  color: "warning",
+  label: "Needs verification",
+} as const;
+
+const confirmed = ref("nothing");
+const slowOpen = ref(false);
+const slowLoading = ref(false);
+const confirmSlow = () => {
+  slowLoading.value = true;
+  setTimeout(() => {
+    slowLoading.value = false;
+    slowOpen.value = false;
+    confirmed.value = "banned";
+  }, 2000);
+};
+
 const cards = [
   {
     title: "Plan",
@@ -74,6 +97,80 @@ const effects = [
         badge-color="success"
         overlay-icon="i-lucide-upload"
       />
+    </section>
+
+    <section class="mx-auto max-w-3xl space-y-4 px-6 py-12">
+      <h2 class="text-2xl font-semibold">NStatusIcon</h2>
+      <div class="flex items-center gap-6 text-xl">
+        <NStatusIcon :value="true" :on="verifiedOn" :off="verifiedOff" />
+        <NStatusIcon :value="false" :on="verifiedOn" :off="verifiedOff" />
+        <NStatusIcon
+          :value="false"
+          :on="verifiedOn"
+          :off="verifiedOff"
+          class="text-3xl"
+        />
+        <NStatusIcon :on="verifiedOn" :off="verifiedOff" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl space-y-4 px-6 py-12">
+      <h2 class="text-2xl font-semibold">NDataList truncate + copyable</h2>
+      <div class="w-80 rounded-xl border border-neutral-300 p-4">
+        <NDataList
+          title="Account"
+          icon="i-lucide-user"
+          truncate
+          copy-color="neutral"
+          :items="[
+            { label: 'Name', value: 'Jane Doe' },
+            {
+              label: 'Email',
+              value:
+                'jane.doe.with.a.very.long.address@example-company-domain.com',
+              copyable: true,
+            },
+            {
+              label: 'Address',
+              value:
+                '1234 Extremely Long Street Name, Apartment 56B, Springfield',
+            },
+          ]"
+        />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl space-y-4 px-6 py-12">
+      <h2 class="text-2xl font-semibold">NConfirm</h2>
+      <div class="flex items-center gap-4">
+        <NConfirm
+          title="Delete user?"
+          description="This can't be undone."
+          confirm-label="Delete"
+          color="error"
+          @confirm="confirmed = 'deleted'"
+        >
+          <NButton
+            icon="i-lucide-trash"
+            variant="ghost"
+            color="error"
+            aria-label="Delete user"
+          />
+        </NConfirm>
+        <NConfirm
+          v-model:open="slowOpen"
+          title="Ban user?"
+          description="Confirm takes two seconds, then closes."
+          confirm-label="Ban"
+          color="warning"
+          :loading="slowLoading"
+          :close-on-confirm="false"
+          @confirm="confirmSlow"
+        >
+          <NButton label="Slow action" variant="outline" color="warning" />
+        </NConfirm>
+        <span class="text-sm text-neutral-500">last: {{ confirmed }}</span>
+      </div>
     </section>
 
     <header

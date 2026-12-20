@@ -614,6 +614,22 @@ export interface UserMenuProps {
   open?: boolean;
 }
 
+export interface StatusIconItem {
+  icon: ButtonIcon;
+  color: ButtonColor;
+  /** Accessible name and tooltip */
+  label: string;
+}
+
+export interface StatusIconProps {
+  /** `true` shows `on`, `false` shows `off`. Without it nothing is shown */
+  value?: boolean;
+  /** Shown when `value` is `true` */
+  on?: StatusIconItem;
+  /** Shown when `value` is `false` */
+  off?: StatusIconItem;
+}
+
 export const BADGE_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export const BADGE_VARIANTS = ["solid", "outline", "soft", "subtle"] as const;
 
@@ -874,6 +890,8 @@ export interface DataListItem {
   label: string;
   /** Value of the row, emphasized, at the end */
   value?: string | number;
+  /** Shows a copy button next to the label that copies the value. Needs a value. Default: `false` */
+  copyable?: boolean;
 }
 
 export interface DataListProps {
@@ -890,6 +908,19 @@ export interface DataListProps {
   size?: DataListSize;
   /** Lines between the rows. Default: `true` */
   divided?: boolean;
+  /**
+   * Keeps the label whole and cuts a long value with an ellipsis, showing the
+   * full text as its `title`. A custom `value` slot needs its own truncating
+   * element (e.g. `<span class="truncate">`) around the text, and the list's
+   * parent needs `min-width: 0` when it is a flex item. Default: `false`
+   */
+  truncate?: boolean;
+  /** Color of the copy button of a `copyable` row. Default: `"primary"` */
+  copyColor?: ButtonColor;
+  /** Accessible name of the copy button of a `copyable` row. Default: `"Copy"` */
+  copyLabel?: string;
+  /** Accessible name of that button right after copying. Default: `"Copied"` */
+  copiedLabel?: string;
 }
 
 export const TABLE_SIZES = ["sm", "md", "lg"] as const;
@@ -2247,6 +2278,27 @@ export interface DialogProps {
   closeIcon?: ButtonIcon;
   /** Accessible name of the close button. Default: `"Close"` */
   closeLabel?: string;
+  /** Where the dialog is rendered (a selector or an element), or `false` to render in place. Default: `"body"` */
+  to?: string | HTMLElement | false;
+  /** Open state (`v-model:open`) */
+  open?: boolean;
+}
+
+export interface ConfirmProps {
+  title?: string;
+  description?: string;
+  /** Default: `"Confirm"` */
+  confirmLabel?: string;
+  /** Default: `"Cancel"` */
+  cancelLabel?: string;
+  /** Color of the confirm button. Default: `"primary"` (use `"error"` for a destructive action) */
+  color?: ButtonColor;
+  /** Shows a spinner on the confirm button, disables cancel and stops the dialog from being dismissed. Default: `false` */
+  loading?: boolean;
+  /** The trigger doesn't open the dialog. Default: `false` */
+  disabled?: boolean;
+  /** Closes the dialog when confirm is pressed. Turn it off to close it yourself (`v-model:open`) when an async action ends. Default: `true` */
+  closeOnConfirm?: boolean;
   /** Where the dialog is rendered (a selector or an element), or `false` to render in place. Default: `"body"` */
   to?: string | HTMLElement | false;
   /** Open state (`v-model:open`) */

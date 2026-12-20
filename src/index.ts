@@ -22,6 +22,7 @@ export { default as NColorPicker } from "./components/NColorPicker.vue";
 export { default as NCombobox } from "./components/NCombobox.vue";
 export { default as NCommandPalette } from "./components/NCommandPalette.vue";
 export { default as NConfigProvider } from "./components/NConfigProvider.vue";
+export { default as NConfirm } from "./components/NConfirm.vue";
 export { default as NContextMenu } from "./components/NContextMenu.vue";
 export { default as NCopyButton } from "./components/NCopyButton.vue";
 export { default as NDashboard } from "./components/NDashboard.vue";
@@ -76,6 +77,7 @@ export { default as NSidebar } from "./components/NSidebar.vue";
 export { default as NSkeleton } from "./components/NSkeleton.vue";
 export { default as NSlider } from "./components/NSlider.vue";
 export { default as NStat } from "./components/NStat.vue";
+export { default as NStatusIcon } from "./components/NStatusIcon.vue";
 export { default as NStepper } from "./components/NStepper.vue";
 export { default as NSwitch } from "./components/NSwitch.vue";
 export { default as NTable } from "./components/NTable.vue";
@@ -262,6 +264,7 @@ export type {
   ColorPickerFormat,
   ColorPickerProps,
   ComboboxProps,
+  ConfirmProps,
   CopyButtonProps,
   DashboardBreakpoint,
   DashboardScrollbar,
@@ -403,6 +406,8 @@ export type {
   SliderProps,
   SliderSize,
   StatProps,
+  StatusIconItem,
+  StatusIconProps,
   StatTrend,
   StepperItem,
   StepperOrientation,

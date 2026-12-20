@@ -84,6 +84,38 @@ describe("NDataList", () => {
     expect(wrapper.attributes("data-divided")).toBeUndefined();
   });
 
+  it("truncates values only when asked, with the full text as title", () => {
+    const plain = mount(NDataList, { props: { items } });
+    expect(plain.attributes("data-truncate")).toBeUndefined();
+    expect(plain.get("dd").attributes("title")).toBeUndefined();
+
+    const truncated = mount(NDataList, { props: { items, truncate: true } });
+    expect(truncated.attributes("data-truncate")).toBeDefined();
+    expect(truncated.findAll("dd").map((dd) => dd.attributes("title"))).toEqual(
+      ["3 days", "0"],
+    );
+  });
+
+  it("shows a copy button only on copyable rows that have a value", () => {
+    const wrapper = mount(NDataList, {
+      props: {
+        copyLabel: "Copy email",
+        copyColor: "neutral",
+        items: [
+          { label: "Email", value: "a@b.com", copyable: true },
+          { label: "Phone", value: "123" },
+          { label: "Fax", copyable: true },
+        ],
+      },
+    });
+    const rows = wrapper.findAll(".n-data-list-row");
+    const button = rows[0]!.get("dt .n-data-list-copy");
+    expect(button.attributes("aria-label")).toBe("Copy email");
+    expect(button.attributes("data-color")).toBe("neutral");
+    expect(rows[1]!.find(".n-data-list-copy").exists()).toBe(false);
+    expect(rows[2]!.find(".n-data-list-copy").exists()).toBe(false);
+  });
+
   it("prefers label and value slots", () => {
     const wrapper = mount(NDataList, {
       props: { items },

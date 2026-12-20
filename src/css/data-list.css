@@ -154,6 +154,11 @@
     color: var(--n-data-list-label);
   }
 
+  .n-data-list-copy {
+    margin-inline-start: 0.25rem;
+    vertical-align: middle;
+  }
+
   .n-data-list-value {
     min-width: 0;
     margin: 0;
@@ -161,5 +166,16 @@
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     text-align: end;
+  }
+
+  .n-data-list[data-truncate] .n-data-list-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .n-data-list[data-truncate] .n-data-list-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

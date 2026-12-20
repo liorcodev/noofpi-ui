@@ -1,0 +1,39 @@
+@layer components {
+  /* Sized by font-size like `.n-icon`; override with any utility, e.g. `class="text-xl"` */
+  .n-status-icon {
+    color: var(--n-c-500);
+
+    @variant dark {
+      color: var(--n-c-400);
+    }
+
+    &[data-color="primary"] {
+      --n-c-400: var(--ui-primary-400);
+      --n-c-500: var(--ui-primary-500);
+    }
+    &[data-color="neutral"] {
+      --n-c-400: var(--ui-neutral-400);
+      --n-c-500: var(--ui-neutral-500);
+    }
+    &[data-color="success"] {
+      --n-c-400: var(--ui-success-400);
+      --n-c-500: var(--ui-success-500);
+    }
+    &[data-color="secondary"] {
+      --n-c-400: var(--ui-secondary-400);
+      --n-c-500: var(--ui-secondary-500);
+    }
+    &[data-color="info"] {
+      --n-c-400: var(--ui-info-400);
+      --n-c-500: var(--ui-info-500);
+    }
+    &[data-color="warning"] {
+      --n-c-400: var(--ui-warning-400);
+      --n-c-500: var(--ui-warning-500);
+    }
+    &[data-color="error"] {
+      --n-c-400: var(--ui-error-400);
+      --n-c-500: var(--ui-error-500);
+    }
+  }
+}

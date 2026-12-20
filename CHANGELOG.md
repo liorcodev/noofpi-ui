@@ -4,6 +4,15 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-20
+
+### Added
+
+- `NStatusIcon`: an icon that shows one of two states, such as an email's verified or unverified. `value` picks between `on` and `off`, each an `{ icon, color, label }` that you pass; the label is also the icon's accessible name and tooltip. Without a `value` nothing is shown. It is sized by font-size like `NIcon`. The icon classes (e.g. `i-lucide-badge-check`) must appear as plain strings in your source for Tailwind to include them.
+- `NConfirm`: asks "are you sure?" before an action. Its default slot is the trigger (e.g. a button); clicking it opens a dialog with the `title` and `description`, a cancel button and a confirm button (`cancelLabel`, `confirmLabel`, `color`). It emits `confirm`, closes unless `closeOnConfirm` is off, and takes `v-model:open`, `disabled` and `to`. While `loading`, the confirm button shows a spinner, cancel is disabled and the dialog can't be dismissed. Cancel has the initial focus.
+- `NDataList` items have a `copyable` flag that shows a copy button next to the label, which copies the value. `copyColor`, `copyLabel` and `copiedLabel` set that button's color and name.
+- `NDataList` has a `truncate` prop. It keeps each label whole and cuts a long value with an ellipsis, with the full text as the value's `title`. A custom `value` slot needs its own truncating element around the text.
+
 ## [1.18.2] - 2026-12-18
 
 ### Fixed

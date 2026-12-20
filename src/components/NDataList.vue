@@ -8,6 +8,7 @@ import type {
   DataListProps,
   DataListSize,
 } from "../types";
+import NCopyButton from "./NCopyButton.vue";
 
 defineOptions({ name: "NDataList" });
 
@@ -25,6 +26,10 @@ defineProps({
   items: { type: Array as PropType<DataListItem[]>, default: () => [] },
   size: { type: String as PropType<DataListSize>, default: defaultSize },
   divided: { type: Boolean, default: true },
+  truncate: { type: Boolean, default: false },
+  copyColor: { type: String as PropType<ButtonColor>, default: "primary" },
+  copyLabel: { type: String, default: "Copy" },
+  copiedLabel: { type: String, default: "Copied" },
 });
 
 defineSlots<{
@@ -50,6 +55,7 @@ const slots = useSlots();
     :data-color="color"
     :data-size="size"
     :data-divided="divided ? '' : undefined"
+    :data-truncate="truncate ? '' : undefined"
   >
     <div
       v-if="title || slots.title || icon || slots.icon"
@@ -69,8 +75,22 @@ const slots = useSlots();
       <div v-for="(item, index) in items" :key="index" class="n-data-list-row">
         <dt class="n-data-list-label">
           <slot name="label" :item="item" :index="index">{{ item.label }}</slot>
+          <NCopyButton
+            v-if="item.copyable && item.value != null && item.value !== ''"
+            class="n-data-list-copy"
+            size="xs"
+            :color="copyColor"
+            :text="String(item.value)"
+            :aria-label="copyLabel"
+            :copied-label="copiedLabel"
+          />
         </dt>
-        <dd class="n-data-list-value">
+        <dd
+          class="n-data-list-value"
+          :title="
+            truncate && item.value != null ? String(item.value) : undefined
+          "
+        >
           <slot name="value" :item="item" :index="index">{{ item.value }}</slot>
         </dd>
       </div>

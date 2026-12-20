@@ -1,0 +1,6 @@
+@layer components {
+  /* The trigger keeps its own layout; only its clicks are caught */
+  .n-confirm {
+    display: contents;
+  }
+}
