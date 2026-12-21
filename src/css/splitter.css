@@ -1,0 +1,93 @@
+/* Tokens: override in your CSS, e.g. `:root { --n-splitter-handle: 0.75rem; }` */
+@layer base {
+  :root {
+    --n-splitter-handle: 0.625rem;
+    --n-splitter-line: var(--ui-neutral-200);
+
+    @variant dark {
+      --n-splitter-line: var(--ui-neutral-800);
+    }
+  }
+}
+
+@layer components {
+  /* A vertical splitter needs a height of its own (e.g. `class="h-96"`) */
+  .n-splitter {
+    display: flex;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+    }
+  }
+
+  .n-splitter-pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+
+    &[data-pane="start"] {
+      flex: 0 0
+        calc(
+          (100% - var(--n-splitter-handle)) * var(--n-splitter-pos, 50) / 100
+        );
+    }
+    &[data-pane="end"] {
+      flex: 1 1 0;
+    }
+  }
+
+  .n-splitter-handle {
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--n-splitter-handle);
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    outline: none;
+    cursor: col-resize;
+
+    .n-splitter[data-orientation="vertical"] & {
+      cursor: row-resize;
+    }
+    .n-splitter[data-disabled] & {
+      cursor: default;
+    }
+  }
+
+  .n-splitter-grip {
+    background-color: var(--n-splitter-line);
+    border-radius: 9999px;
+    transition: background-color 0.15s ease;
+
+    .n-splitter[data-orientation="horizontal"] & {
+      width: 2px;
+      height: 100%;
+    }
+    .n-splitter[data-orientation="vertical"] & {
+      width: 100%;
+      height: 2px;
+    }
+
+    .n-splitter-handle:hover &,
+    .n-splitter-handle:focus-visible &,
+    .n-splitter[data-dragging] & {
+      background-color: var(--ui-primary-500);
+    }
+    .n-splitter[data-disabled] .n-splitter-handle:hover & {
+      background-color: var(--n-splitter-line);
+    }
+  }
+
+  .n-splitter[data-dragging] {
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-splitter-grip {
+      transition: none;
+    }
+  }
+}

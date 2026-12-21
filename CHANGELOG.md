@@ -4,6 +4,19 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-21
+
+### Added
+
+- `NButton` has a `tooltip` prop: a text, or an object of `NTooltip` props (`{ text, placement, delay, ... }`). The button is wrapped in an `NTooltip`, which also shows while it is disabled. An empty text shows no tooltip, so it can follow the state: `<NButton :disabled="restricted" :tooltip="reason" />`. Without the prop nothing changes.
+- `NStatusBadge`: an `NBadge` with a status dot. `status` is the value from your data and `statuses` is your own map of values to `{ color, label, pulse }`; there are no built-in statuses, and an unlisted value is shown as it is, in neutral. `label`, `color` and `pulse` override the status. `variant` defaults to `soft` and `pill` to `true`.
+- `NDateTime`: a `<time>` that formats a `value` (a `Date`, a timestamp or a date string) in a locale-aware way. `format` is `relative` ("2 hours ago", kept current every `refresh` ms, with the exact time as a tooltip), `date`, `time` or `datetime` (default). Also `locale`, `dateStyle`, `timeStyle`, `timeZone`, `tooltip` and `empty`.
+- `NCountry`, from `noofpi-ui/countries`: the flag and name of an ISO country `code`, in `locale` `en` or `he`, with `flagOnly`, `nameOnly`, `size` and `iconClass` (classes put on the flag, e.g. `size-6`, to size it apart from the text, like `useCountries`). It needs the optional peers of `useCountries`. The vite plugin auto-imports it when they are installed.
+- `NCodeBlock`: shows `code`, or a `json` value as formatted JSON, with a copy button. `language` colors JSON, TypeScript / JavaScript (`ts`, `tsx`, `js`, `jsx`) and Bash (`bash`, `sh`, `shell`, `zsh`); any other language is plain text. `title`, `lineNumbers`, `wrap`, `maxHeight` and `copyable` are optional.
+- `NKbd`: a keyboard shortcut. `keys` is `"mod+k"` or an array; `mod` is `⌘` on Apple platforms and `Ctrl` elsewhere (`mac` forces it), and a screen reader hears the key names. The default slot is a single key.
+- `NSplitter`: two resizable panes (`start` and `end` slots), side by side or stacked (`orientation`). `v-model:size` is the percent of the first pane, with `min`, `max`, `defaultSize` and `step`. The handle works by dragging, with the arrow keys, Home and End, and a double click resets it. It follows right-to-left layouts and emits `resizeEnd`.
+- `NTour`: a guided walkthrough. `steps` are `{ target, title, content, placement }`, where `target` is a selector, an element or a function; a step without one is centered. It takes `v-model:open` and `v-model:step`, emits `finish` and `skip`, has `title` and `content` slots, and its labels are props.
+
 ## [1.19.0] - 2026-12-20
 
 ### Added

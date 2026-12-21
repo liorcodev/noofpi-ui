@@ -1,0 +1,39 @@
+/* Size tokens: override in your CSS, e.g. `:root { --n-country-fs-md: 1.125rem; }` */
+@layer base {
+  :root {
+    --n-country-fs-sm: 0.875rem;
+    --n-country-fs-md: 1rem;
+    --n-country-fs-lg: 1.25rem;
+  }
+}
+
+@layer components {
+  .n-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--n-country-fs, 1rem);
+    line-height: 1.25;
+    vertical-align: middle;
+
+    &[data-size="sm"] {
+      --n-country-fs: var(--n-country-fs-sm);
+    }
+    &[data-size="md"] {
+      --n-country-fs: var(--n-country-fs-md);
+    }
+    &[data-size="lg"] {
+      --n-country-fs: var(--n-country-fs-lg);
+    }
+  }
+
+  .n-country-flag {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .n-country-name {
+    min-width: 0;
+  }
+}

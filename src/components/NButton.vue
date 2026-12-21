@@ -6,6 +6,7 @@ import {
   useAttrs,
   useSlots,
   warn,
+  type FunctionalComponent,
   type PropType,
 } from "vue";
 import type {
@@ -14,12 +15,18 @@ import type {
   ButtonProps,
   ButtonShape,
   ButtonSize,
+  ButtonTooltip,
   ButtonVariant,
 } from "../types";
 import ButtonIconView from "../internal/ButtonIcon.vue";
+import NTooltip from "./NTooltip.vue";
 import { responsiveClasses, type Responsive } from "../utils/responsive";
 
-defineOptions({ name: "NButton" });
+// Attributes belong to the button, not to the tooltip wrapper around it
+defineOptions({ name: "NButton", inheritAttrs: false });
+
+// Renders just the button, so `$el` stays the button when there is no tooltip
+const Bare: FunctionalComponent = (_, { slots }) => slots.default?.()[0];
 
 const props = defineProps({
   as: {
@@ -56,6 +63,10 @@ const props = defineProps({
     default: undefined,
   },
   disabled: { type: Boolean, default: false },
+  tooltip: {
+    type: [String, Object] as PropType<string | ButtonTooltip>,
+    default: undefined,
+  },
 });
 
 const slots = useSlots();
@@ -84,6 +95,12 @@ const hasTrailing = () =>
 // Without a label the button is a square (or a circle) around its icon
 const iconOnly = () => !hasLabel() && (hasLeading() || hasTrailing());
 
+// The button is wrapped whenever `tooltip` is set, even to an empty string, so a changing text never remounts it
+const wrapper = computed(() => (props.tooltip === undefined ? Bare : NTooltip));
+const tooltipProps = computed(() =>
+  typeof props.tooltip === "string" ? { text: props.tooltip } : props.tooltip,
+);
+
 const attrs = useAttrs();
 // An icon-only button has no text, so it needs `aria-label` (or `aria-labelledby`) to have an accessible name
 onMounted(() => {
@@ -106,42 +123,49 @@ const classes = computed(() => [
 </script>
 
 <template>
-  <component
-    :is="as"
-    :class="classes"
-    :type="isNativeButton ? type : undefined"
-    :disabled="isNativeButton && isDisabled ? true : undefined"
-    :aria-disabled="!isNativeButton && isDisabled ? 'true' : undefined"
-    :tabindex="!isNativeButton && isDisabled ? -1 : undefined"
-    :aria-busy="loading ? 'true' : undefined"
-    :data-variant="variant"
-    :data-color="color"
-    :data-icon-only="iconOnly() ? '' : undefined"
-    :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
-    :data-loading="loading ? '' : undefined"
-  >
-    <slot name="leading">
-      <ButtonIconView v-if="loading && loadingIcon" :icon="loadingIcon" spin />
-      <svg
-        v-else-if="loading"
-        class="n-button-icon n-spin"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="3"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="9" opacity=".25" />
-        <path d="M21 12a9 9 0 0 0-9-9" />
-      </svg>
-      <ButtonIconView v-else-if="icon" :icon="icon" />
-    </slot>
-    <span v-if="hasLabel()" class="n-button-label">
-      <slot>{{ label }}</slot>
-    </span>
-    <slot name="trailing">
-      <ButtonIconView v-if="trailingIcon" :icon="trailingIcon" />
-    </slot>
+  <component :is="wrapper" v-bind="tooltipProps">
+    <component
+      :is="as"
+      :class="classes"
+      :type="isNativeButton ? type : undefined"
+      :disabled="isNativeButton && isDisabled ? true : undefined"
+      :aria-disabled="!isNativeButton && isDisabled ? 'true' : undefined"
+      :tabindex="!isNativeButton && isDisabled ? -1 : undefined"
+      :aria-busy="loading ? 'true' : undefined"
+      :data-variant="variant"
+      :data-color="color"
+      :data-icon-only="iconOnly() ? '' : undefined"
+      :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
+      :data-loading="loading ? '' : undefined"
+      v-bind="attrs"
+    >
+      <slot name="leading">
+        <ButtonIconView
+          v-if="loading && loadingIcon"
+          :icon="loadingIcon"
+          spin
+        />
+        <svg
+          v-else-if="loading"
+          class="n-button-icon n-spin"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" opacity=".25" />
+          <path d="M21 12a9 9 0 0 0-9-9" />
+        </svg>
+        <ButtonIconView v-else-if="icon" :icon="icon" />
+      </slot>
+      <span v-if="hasLabel()" class="n-button-label">
+        <slot>{{ label }}</slot>
+      </span>
+      <slot name="trailing">
+        <ButtonIconView v-if="trailingIcon" :icon="trailingIcon" />
+      </slot>
+    </component>
   </component>
 </template>

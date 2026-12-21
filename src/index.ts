@@ -17,6 +17,7 @@ export { default as NCheckButton } from "./components/NCheckButton.vue";
 export { default as NCheckbox } from "./components/NCheckbox.vue";
 export { default as NCheckboxGroup } from "./components/NCheckboxGroup.vue";
 export { default as NChip } from "./components/NChip.vue";
+export { default as NCodeBlock } from "./components/NCodeBlock.vue";
 export { default as NCollapsible } from "./components/NCollapsible.vue";
 export { default as NColorPicker } from "./components/NColorPicker.vue";
 export { default as NCombobox } from "./components/NCombobox.vue";
@@ -29,6 +30,7 @@ export { default as NDashboard } from "./components/NDashboard.vue";
 export { default as NDataList } from "./components/NDataList.vue";
 export { default as NDatePicker } from "./components/NDatePicker.vue";
 export { default as NDateTimePicker } from "./components/NDateTimePicker.vue";
+export { default as NDateTime } from "./components/NDateTime.vue";
 export { default as NDialog } from "./components/NDialog.vue";
 export { default as NDrawer } from "./components/NDrawer.vue";
 export { default as NEmptyState } from "./components/NEmptyState.vue";
@@ -49,6 +51,7 @@ export { default as NInbox } from "./components/NInbox.vue";
 export { default as NInfiniteScroll } from "./components/NInfiniteScroll.vue";
 export { default as NInput } from "./components/NInput.vue";
 export { default as NKanban } from "./components/NKanban.vue";
+export { default as NKbd } from "./components/NKbd.vue";
 export { default as NLabel } from "./components/NLabel.vue";
 export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue";
 export { default as NMain } from "./components/NMain.vue";
@@ -76,7 +79,9 @@ export { default as NShapes } from "./components/NShapes.vue";
 export { default as NSidebar } from "./components/NSidebar.vue";
 export { default as NSkeleton } from "./components/NSkeleton.vue";
 export { default as NSlider } from "./components/NSlider.vue";
+export { default as NSplitter } from "./components/NSplitter.vue";
 export { default as NStat } from "./components/NStat.vue";
+export { default as NStatusBadge } from "./components/NStatusBadge.vue";
 export { default as NStatusIcon } from "./components/NStatusIcon.vue";
 export { default as NStepper } from "./components/NStepper.vue";
 export { default as NSwitch } from "./components/NSwitch.vue";
@@ -89,6 +94,7 @@ export { default as NToast } from "./components/NToast.vue";
 export { default as NToaster } from "./components/NToaster.vue";
 export { default as NToggleGroup } from "./components/NToggleGroup.vue";
 export { default as NTooltip } from "./components/NTooltip.vue";
+export { default as NTour } from "./components/NTour.vue";
 export { default as NTree } from "./components/NTree.vue";
 export { default as NUser } from "./components/NUser.vue";
 export { default as NUserMenu } from "./components/NUserMenu.vue";
@@ -123,6 +129,10 @@ export {
   CHAT_MESSAGE_STATUSES,
   CHIP_POSITIONS,
   CHIP_SIZES,
+  COUNTRY_LOCALES,
+  DATE_TIME_FORMATS,
+  DATE_TIME_STYLES,
+  SPLITTER_ORIENTATIONS,
   CHOICE_ORIENTATIONS,
   COLLAPSIBLE_VARIANTS,
   COLOR_PICKER_FORMATS,
@@ -243,6 +253,7 @@ export type {
   ButtonProps,
   ButtonShape,
   ButtonSize,
+  ButtonTooltip,
   ButtonVariant,
   CalendarProps,
   CardProps,
@@ -259,6 +270,7 @@ export type {
   ChipSize,
   ChoiceItem,
   ChoiceOrientation,
+  CodeBlockProps,
   CollapsibleProps,
   CollapsibleVariant,
   ColorPickerFormat,
@@ -266,6 +278,8 @@ export type {
   ComboboxProps,
   ConfirmProps,
   CopyButtonProps,
+  CountryLocale,
+  CountryProps,
   DashboardBreakpoint,
   DashboardScrollbar,
   DashboardProps,
@@ -274,6 +288,9 @@ export type {
   DataListSize,
   DatePickerProps,
   DateRange,
+  DateTimeFormat,
+  DateTimeProps,
+  DateTimeStyle,
   DateTimePickerProps,
   DialogPlacement,
   DialogProps,
@@ -348,6 +365,7 @@ export type {
   KanbanProps,
   KanbanSize,
   KanbanVariant,
+  KbdProps,
   LabelProps,
   LayoutAlign,
   LayoutGap,
@@ -405,7 +423,11 @@ export type {
   SkeletonShape,
   SliderProps,
   SliderSize,
+  SplitterOrientation,
+  SplitterProps,
   StatProps,
+  StatusBadgeItem,
+  StatusBadgeProps,
   StatusIconItem,
   StatusIconProps,
   StatTrend,
@@ -448,6 +470,8 @@ export type {
   TooltipPlacement,
   TooltipProps,
   TooltipVariant,
+  TourProps,
+  TourStep,
   TreeItem,
   TreeProps,
   TreeSelection,

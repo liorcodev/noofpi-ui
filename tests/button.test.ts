@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
-import { h } from "vue";
+import { h, nextTick } from "vue";
 import { NButton } from "../src";
 import { responsiveClasses } from "../src/utils/responsive";
 
@@ -132,5 +132,51 @@ describe("NButton", () => {
     });
     expect(wrapper.classes()).toContain("rounded-full");
     expect(wrapper.attributes("data-testid")).toBe("btn");
+  });
+
+  it("wraps the button in a tooltip only when `tooltip` is set", async () => {
+    const plain = mount(NButton, { props: { label: "x" } });
+    expect(plain.element.tagName).toBe("BUTTON");
+
+    const wrapper = mount(NButton, {
+      props: {
+        label: "Ban",
+        disabled: true,
+        tooltip: "Cannot modify yourself",
+      },
+      attrs: { class: "mine", "data-testid": "btn" },
+      attachTo: document.body,
+    });
+    const button = wrapper.get("button");
+    expect(wrapper.find(".n-tooltip-trigger").exists()).toBe(true);
+    expect(button.classes()).toContain("mine");
+    expect(button.attributes("data-testid")).toBe("btn");
+
+    await wrapper.get(".n-tooltip-trigger").trigger("mouseenter");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(
+      document.body.querySelector('[role="tooltip"]')?.textContent,
+    ).toContain("Cannot modify yourself");
+    wrapper.unmount();
+    document.body.innerHTML = "";
+  });
+
+  it("passes tooltip props from an object and shows nothing for an empty text", async () => {
+    const wrapper = mount(NButton, {
+      props: {
+        label: "x",
+        tooltip: { text: "Hi", placement: "bottom", delay: 0 },
+      },
+      attachTo: document.body,
+    });
+    await wrapper.get(".n-tooltip-trigger").trigger("mouseenter");
+    await nextTick();
+    const tooltip = document.body.querySelector('[role="tooltip"]');
+    expect(tooltip?.getAttribute("data-placement")).toBe("bottom");
+    await wrapper.setProps({ tooltip: "" });
+    expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+    expect(wrapper.find("button").exists()).toBe(true);
+    wrapper.unmount();
+    document.body.innerHTML = "";
   });
 });

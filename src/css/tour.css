@@ -1,0 +1,141 @@
+/* Tokens: override in your CSS, e.g. `:root { --n-tour-dim: rgb(0 0 0 / 0.7); }` */
+@layer base {
+  :root {
+    --n-tour-z: 70;
+    --n-tour-dim: rgb(0 0 0 / 0.55);
+    --n-tour-w: 22rem;
+    --n-tour-bg: #fff;
+    --n-tour-fg: var(--ui-neutral-800);
+    --n-tour-muted: var(--ui-neutral-500);
+    --n-tour-border: var(--ui-neutral-200);
+    --n-tour-ring: var(--ui-primary-500);
+    --n-tour-shadow:
+      0 20px 40px -8px rgb(0 0 0 / 0.25), 0 8px 16px -4px rgb(0 0 0 / 0.15);
+
+    @variant dark {
+      --n-tour-dim: rgb(0 0 0 / 0.7);
+      --n-tour-bg: var(--ui-neutral-900);
+      --n-tour-fg: var(--ui-neutral-100);
+      --n-tour-muted: var(--ui-neutral-400);
+      --n-tour-border: var(--ui-neutral-800);
+      --n-tour-ring: var(--ui-primary-400);
+    }
+  }
+}
+
+@layer components {
+  .n-tour {
+    position: fixed;
+    inset: 0;
+    z-index: var(--n-tour-z);
+    overflow: hidden;
+    /* Without the dimmed overlay the page stays usable around the card */
+    pointer-events: none;
+
+    &[data-overlay] .n-tour-backdrop {
+      pointer-events: auto;
+    }
+  }
+
+  .n-tour-backdrop {
+    position: absolute;
+    inset: 0;
+
+    .n-tour[data-overlay] &[data-solo] {
+      background-color: var(--n-tour-dim);
+    }
+  }
+
+  /* The dimming is its shadow, so the spot itself is a hole in it */
+  .n-tour-spot {
+    position: absolute;
+    border-radius: calc(var(--ui-radius, 0.5rem) + 0.125rem);
+    box-shadow: 0 0 0 2px var(--n-tour-ring);
+    pointer-events: none;
+    transition:
+      top 0.25s ease,
+      left 0.25s ease,
+      width 0.25s ease,
+      height 0.25s ease;
+
+    .n-tour[data-overlay] & {
+      box-shadow:
+        0 0 0 2px var(--n-tour-ring),
+        0 0 0 100vmax var(--n-tour-dim);
+    }
+  }
+
+  .n-tour-card {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(var(--n-tour-w), calc(100vw - 1.5rem));
+    padding: 1rem;
+    border: 1px solid var(--n-tour-border);
+    border-radius: calc(var(--ui-radius, 0.5rem) + 0.25rem);
+    background-color: var(--n-tour-bg);
+    color: var(--n-tour-fg);
+    box-shadow: var(--n-tour-shadow);
+    outline: none;
+    pointer-events: auto;
+    transition:
+      top 0.25s ease,
+      left 0.25s ease;
+  }
+
+  .n-tour-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .n-tour-content {
+    color: var(--n-tour-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .n-tour-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .n-tour-progress {
+    color: var(--n-tour-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .n-tour-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .n-tour-enter-active,
+  .n-tour-leave-active {
+    transition: opacity 0.18s ease;
+  }
+
+  .n-tour-enter-from,
+  .n-tour-leave-to {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-tour-spot,
+    .n-tour-card {
+      transition: none;
+    }
+    .n-tour-enter-active,
+    .n-tour-leave-active {
+      transition: opacity 0.01ms;
+    }
+  }
+}

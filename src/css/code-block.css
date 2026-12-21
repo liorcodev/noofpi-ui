@@ -1,0 +1,170 @@
+@layer base {
+  :root {
+    --n-code-bg: var(--ui-neutral-50);
+    --n-code-fg: var(--ui-neutral-800);
+    --n-code-border: var(--ui-neutral-200);
+    --n-code-muted: var(--ui-neutral-400);
+    --n-code-key: var(--ui-primary-700);
+    --n-code-string: var(--ui-success-700);
+    --n-code-number: var(--ui-info-700);
+    --n-code-boolean: var(--ui-warning-700);
+    --n-code-null: var(--ui-neutral-500);
+    --n-code-keyword: var(--ui-secondary-600);
+    --n-code-function: var(--ui-primary-700);
+    --n-code-type: var(--ui-info-700);
+    --n-code-variable: var(--ui-warning-700);
+    --n-code-flag: var(--ui-info-700);
+
+    @variant dark {
+      --n-code-bg: var(--ui-neutral-900);
+      --n-code-fg: var(--ui-neutral-100);
+      --n-code-border: var(--ui-neutral-800);
+      --n-code-muted: var(--ui-neutral-500);
+      --n-code-key: var(--ui-primary-300);
+      --n-code-string: var(--ui-success-300);
+      --n-code-number: var(--ui-info-300);
+      --n-code-boolean: var(--ui-warning-300);
+      --n-code-null: var(--ui-neutral-400);
+      --n-code-keyword: var(--ui-secondary-400);
+      --n-code-function: var(--ui-primary-300);
+      --n-code-type: var(--ui-info-300);
+      --n-code-variable: var(--ui-warning-300);
+      --n-code-flag: var(--ui-info-300);
+    }
+  }
+}
+
+@layer components {
+  .n-code-block {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--n-code-border);
+    border-radius: var(--ui-radius, 0.5rem);
+    background-color: var(--n-code-bg);
+    color: var(--n-code-fg);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .n-code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.875rem;
+    border-bottom: 1px solid var(--n-code-border);
+    color: var(--n-code-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &:dir(rtl) {
+      padding: 0.25rem 0.875rem 0.25rem 0.5rem;
+    }
+  }
+
+  .n-code-block-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .n-code-block-copy {
+    position: absolute;
+    inset-block-start: 0.375rem;
+    inset-inline-end: 0.375rem;
+    z-index: 1;
+  }
+
+  .n-code-block-scroll {
+    overflow: auto;
+    padding: 0.75rem 0;
+    /* Left to right, whatever the page direction: code is never mirrored */
+    direction: ltr;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-primary-500);
+      outline-offset: -2px;
+    }
+  }
+
+  .n-code-block-code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    counter-reset: n-line;
+  }
+
+  .n-code-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0.875rem;
+    counter-increment: n-line;
+  }
+
+  .n-code-line-text {
+    min-height: 1lh;
+    white-space: pre;
+  }
+
+  .n-code-block[data-wrap] {
+    .n-code-block-code {
+      width: auto;
+    }
+    .n-code-line-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .n-code-block[data-line-numbers] .n-code-line {
+    grid-template-columns: calc(var(--n-code-digits, 2) * 1ch) minmax(0, 1fr);
+    column-gap: 1.25rem;
+
+    &::before {
+      content: counter(n-line);
+      color: var(--n-code-muted);
+      text-align: end;
+      user-select: none;
+    }
+  }
+
+  .n-token[data-token="key"] {
+    color: var(--n-code-key);
+  }
+  .n-token[data-token="string"] {
+    color: var(--n-code-string);
+  }
+  .n-token[data-token="number"] {
+    color: var(--n-code-number);
+  }
+  .n-token[data-token="boolean"] {
+    color: var(--n-code-boolean);
+  }
+  .n-token[data-token="null"] {
+    color: var(--n-code-null);
+    font-style: italic;
+  }
+  .n-token[data-token="keyword"] {
+    color: var(--n-code-keyword);
+  }
+  .n-token[data-token="function"] {
+    color: var(--n-code-function);
+  }
+  .n-token[data-token="type"] {
+    color: var(--n-code-type);
+  }
+  .n-token[data-token="variable"] {
+    color: var(--n-code-variable);
+  }
+  .n-token[data-token="flag"] {
+    color: var(--n-code-flag);
+  }
+  .n-token[data-token="comment"] {
+    color: var(--n-code-muted);
+    font-style: italic;
+  }
+}

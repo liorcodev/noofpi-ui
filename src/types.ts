@@ -1151,7 +1151,11 @@ export interface ButtonProps {
   /** Replaces the built-in spinner */
   loadingIcon?: ButtonIcon;
   disabled?: boolean;
+  /** Tooltip text, or `NTooltip` props such as `{ text, placement, delay }`. An empty text shows none, so it can follow the state: `:tooltip="reason"`. Wraps the button in an `NTooltip`, which also works while it is disabled */
+  tooltip?: string | ButtonTooltip;
 }
+
+export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
 
 export const HEADER_SHADOWS = [
   "none",
@@ -3173,4 +3177,167 @@ export interface FilterBarProps {
   /** Default: `"No"` */
   noLabel?: string;
   disabled?: boolean;
+}
+
+/** How one of your statuses looks. Every field is optional */
+export interface StatusBadgeItem {
+  /** Default: `"neutral"` */
+  color?: ButtonColor;
+  /** Text shown instead of the status value itself, e.g. a translation */
+  label?: string;
+  /** The dot sends out a ring, e.g. for a live state */
+  pulse?: boolean;
+}
+
+export interface StatusBadgeProps {
+  /** The value from your data (`"active"`, `"banned"`, `1`, ...). It is looked up in `statuses` and, without a match, shown as it is in neutral */
+  status?: string | number;
+  /** Your statuses, by value: `{ active: { color: "success" }, banned: { color: "error", label: "Banned" } }`. There are no built-in ones */
+  statuses?: Record<string, StatusBadgeItem>;
+  /** Replaces the text. The default slot replaces it too */
+  label?: string;
+  /** Replaces the color of the status */
+  color?: ButtonColor;
+  /** Default: `"soft"` */
+  variant?: BadgeVariant;
+  size?: BadgeSize;
+  /** Replaces the `pulse` of the status. Default: `false` */
+  pulse?: boolean;
+  /** Default: `true` */
+  pill?: boolean;
+}
+
+export const DATE_TIME_FORMATS = [
+  "relative",
+  "date",
+  "time",
+  "datetime",
+] as const;
+export const DATE_TIME_STYLES = ["short", "medium", "long", "full"] as const;
+
+export type DateTimeFormat = (typeof DATE_TIME_FORMATS)[number];
+export type DateTimeStyle = (typeof DATE_TIME_STYLES)[number];
+
+export interface DateTimeProps {
+  /** A `Date`, a timestamp in milliseconds, or a date string. Nothing valid shows `empty` */
+  value?: Date | string | number | null;
+  /** `relative` is "2 hours ago" and keeps updating. Default: `"datetime"` */
+  format?: DateTimeFormat;
+  /** A BCP 47 tag such as `"he"`. Default: the locale of the browser */
+  locale?: string;
+  /** Length of the date, for `date` and `datetime`. Default: `"medium"` */
+  dateStyle?: DateTimeStyle;
+  /** Length of the time, for `time` and `datetime`. Default: `"short"` */
+  timeStyle?: DateTimeStyle;
+  /** An IANA zone such as `"UTC"`. Default: the zone of the browser */
+  timeZone?: string;
+  /** Shows the exact date and time in a tooltip. Default: `true` for `relative`, `false` for the others */
+  tooltip?: boolean;
+  /** Shown when there is no valid value. Default: `"—"` */
+  empty?: string;
+  /** Milliseconds between updates of a `relative` time. `0` stops them. Default: `30000` */
+  refresh?: number;
+}
+
+export const COUNTRY_LOCALES = ["en", "he"] as const;
+export type CountryLocale = (typeof COUNTRY_LOCALES)[number];
+
+export interface CountryProps {
+  /** ISO 3166-1 alpha-2 code, e.g. `"IL"`. An unknown code is shown as text, without a flag */
+  code?: string;
+  /** Language of the name. Default: `"en"` */
+  locale?: CountryLocale;
+  /** Shows just the flag, with the name as its accessible name and `title` */
+  flagOnly?: boolean;
+  /** Shows just the name */
+  nameOnly?: boolean;
+  /** Size of the flag and the text. Default: `"md"` */
+  size?: ComponentSize;
+  /** Classes put on the flag, e.g. `"size-6"`, to size it apart from the text. Like `iconClass` of `useCountries` */
+  iconClass?: string;
+}
+
+export interface CodeBlockProps {
+  /** The text to show. Any language works, but only JSON, TypeScript / JavaScript and Bash are colored */
+  code?: string;
+  /** A value to show as formatted JSON, instead of `code`. Sets `language` to `"json"` unless given */
+  json?: unknown;
+  /** Shown in the header. Colors the code when it is `"json"`, `"ts"` (also `tsx`, `js`, `jsx`) or `"bash"` (also `sh`, `shell`, `zsh`) */
+  language?: string;
+  /** Shown in the header, instead of `language` */
+  title?: string;
+  /** Shows a copy button. Default: `true` */
+  copyable?: boolean;
+  /** Numbers the lines. Default: `false` */
+  lineNumbers?: boolean;
+  /** Wraps long lines instead of scrolling. Default: `false` */
+  wrap?: boolean;
+  /** CSS max-height of the code, which then scrolls, e.g. `"20rem"` */
+  maxHeight?: string;
+  /** Accessible name of the copy button. Default: `"Copy"` */
+  copyLabel?: string;
+  /** Accessible name of that button right after copying. Default: `"Copied"` */
+  copiedLabel?: string;
+}
+
+export interface KbdProps {
+  /** Keys of a shortcut, as an array or joined with `+`: `"mod+k"`. Use an array for the `+` key itself. Without it the default slot is a single key */
+  keys?: string | string[];
+  size?: ComponentSize;
+  /** Draws the Apple symbols (`⌘`, `⌥`, `⇧`) and turns `mod` into `⌘`. Default: detected from the platform */
+  mac?: boolean;
+}
+
+export const SPLITTER_ORIENTATIONS = ["horizontal", "vertical"] as const;
+export type SplitterOrientation = (typeof SPLITTER_ORIENTATIONS)[number];
+
+export interface SplitterProps {
+  /** `horizontal` puts the panes side by side, `vertical` stacks them. Default: `"horizontal"` */
+  orientation?: SplitterOrientation;
+  /** Size of the first pane in percent (`v-model:size`). Default: `50` */
+  size?: number;
+  /** The size that a double click on the handle returns to. Default: `50` */
+  defaultSize?: number;
+  /** Smallest size of the first pane, in percent. Default: `10` */
+  min?: number;
+  /** Largest size of the first pane, in percent. Default: `90` */
+  max?: number;
+  /** Percent a key press moves the handle (Shift moves it five times as much). Default: `2` */
+  step?: number;
+  disabled?: boolean;
+  /** Accessible name of the handle. Default: `"Resize"` */
+  handleLabel?: string;
+}
+
+export interface TourStep {
+  /** Element to highlight: a CSS selector, an element, or a function that returns one. Without it, or when it is not found, the step is centered */
+  target?: string | HTMLElement | (() => HTMLElement | null | undefined);
+  title?: string;
+  content?: string;
+  /** Side of the target the card goes on. Default: `"bottom"` */
+  placement?: TooltipPlacement;
+}
+
+export interface TourProps {
+  steps: TourStep[];
+  /** Open state (`v-model:open`) */
+  open?: boolean;
+  /** Index of the current step (`v-model:step`) */
+  step?: number;
+  /** Space around the highlighted element, in px. Default: `8` */
+  padding?: number;
+  /** Dims the page around the highlighted element. Default: `true` */
+  overlay?: boolean;
+  /** Skips the tour when the dimmed area is clicked. Default: `false` */
+  closeOnOverlay?: boolean;
+  /** Where the tour is rendered (a selector or an element), or `false` to render in place. Default: `"body"` */
+  to?: string | HTMLElement | false;
+  /** Default: `"Next"` */
+  nextLabel?: string;
+  /** Default: `"Back"` */
+  prevLabel?: string;
+  /** Default: `"Done"` */
+  doneLabel?: string;
+  /** Default: `"Skip"` */
+  skipLabel?: string;
 }

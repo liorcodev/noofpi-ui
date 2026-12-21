@@ -1,0 +1,81 @@
+/* Size tokens: override in your CSS, e.g. `:root { --n-kbd-h-md: 1.75rem; }` */
+@layer base {
+  :root {
+    --n-kbd-h-sm: 1.125rem;
+    --n-kbd-fs-sm: 0.625rem;
+    --n-kbd-h-md: 1.375rem;
+    --n-kbd-fs-md: 0.75rem;
+    --n-kbd-h-lg: 1.625rem;
+    --n-kbd-fs-lg: 0.875rem;
+
+    --n-kbd-bg: var(--ui-neutral-50);
+    --n-kbd-fg: var(--ui-neutral-700);
+    --n-kbd-border: var(--ui-neutral-200);
+    --n-kbd-edge: var(--ui-neutral-300);
+
+    @variant dark {
+      --n-kbd-bg: var(--ui-neutral-800);
+      --n-kbd-fg: var(--ui-neutral-200);
+      --n-kbd-border: var(--ui-neutral-700);
+      --n-kbd-edge: var(--ui-neutral-600);
+    }
+  }
+}
+
+@layer components {
+  .n-kbd {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    vertical-align: middle;
+    font-family: inherit;
+
+    &[data-size="sm"] {
+      --n-kbd-h: var(--n-kbd-h-sm);
+      --n-kbd-fs: var(--n-kbd-fs-sm);
+    }
+    &[data-size="md"] {
+      --n-kbd-h: var(--n-kbd-h-md);
+      --n-kbd-fs: var(--n-kbd-fs-md);
+    }
+    &[data-size="lg"] {
+      --n-kbd-h: var(--n-kbd-h-lg);
+      --n-kbd-fs: var(--n-kbd-fs-lg);
+    }
+  }
+
+  .n-kbd-key {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--n-kbd-h, 1.375rem);
+    height: var(--n-kbd-h, 1.375rem);
+    padding-inline: calc(var(--n-kbd-h, 1.375rem) * 0.3);
+    border: 1px solid var(--n-kbd-border);
+    border-bottom-color: var(--n-kbd-edge);
+    border-radius: calc(var(--ui-radius, 0.5rem) * 0.6);
+    background-color: var(--n-kbd-bg);
+    color: var(--n-kbd-fg);
+    box-shadow: 0 1px 0 var(--n-kbd-edge);
+    font-family: inherit;
+    font-size: var(--n-kbd-fs, 0.75rem);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* The spoken form of the shortcut, since the keys themselves are hidden from screen readers */
+  .n-kbd-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

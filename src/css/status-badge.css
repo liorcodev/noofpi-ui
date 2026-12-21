@@ -1,0 +1,40 @@
+@layer components {
+  /* Follows the text color of the badge and its size */
+  .n-status-dot {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--n-badge-fs, 0.75rem) * 0.6);
+    height: calc(var(--n-badge-fs, 0.75rem) * 0.6);
+    border-radius: 9999px;
+    background-color: currentColor;
+
+    &[data-pulse]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: currentColor;
+      animation: n-status-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  }
+
+  @keyframes n-status-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    75%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .n-status-dot[data-pulse]::after {
+      animation: none;
+      opacity: 0.35;
+      transform: scale(1.8);
+    }
+  }
+}
