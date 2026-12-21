@@ -4,6 +4,12 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-21
+
+### Fixed
+
+- `NFilterBar` gives its form fields a `name`, so browsers no longer report a form field without an `id` or `name`: the search field is named `search`, and the text field, the number field and the checkboxes of a filter's editor are named after the filter's `key` (a checkbox also after its option value).
+
 ## [1.21.0] - 2026-12-21
 
 ### Added

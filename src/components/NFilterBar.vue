@@ -380,6 +380,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
         enterkeyhint="search"
         :model-value="searchText"
         :placeholder="searchPlaceholder"
+        name="search"
         :aria-label="searchLabel"
         :disabled="disabled"
         @update:model-value="onSearchInput"

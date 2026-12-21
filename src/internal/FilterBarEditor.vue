@@ -138,6 +138,7 @@ const booleanItems = computed(() => [
           v-for="option in options"
           :key="String(option.value)"
           class="n-filter-bar-option"
+          :name="`${filter.key}-${String(option.value)}`"
           :color="color"
           :model-value="selected.includes(option.value)"
           @update:model-value="toggle(option, Boolean($event))"
@@ -187,6 +188,7 @@ const booleanItems = computed(() => [
         :model-value="typeof model === 'number' ? model : undefined"
         :min="bound(filter.min)"
         :max="bound(filter.max)"
+        :name="filter.key"
         :placeholder="filter.placeholder"
         :aria-label="filter.label"
         @update:model-value="set($event)"
@@ -195,6 +197,7 @@ const booleanItems = computed(() => [
       <NInput
         v-else
         v-model="text"
+        :name="filter.key"
         :placeholder="filter.placeholder"
         :aria-label="filter.label"
         autocomplete="off"
