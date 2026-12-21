@@ -4,6 +4,16 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-21
+
+### Added
+
+- `NTitle`: a compact title for a card or a section: an `icon` in the `color` (default `primary`) before the `title`, with an optional muted `description` under it. `variant` is `plain` (default, the icon alone), `soft` (a tinted tile, like the icon of `NStat` and `NDataList`), `solid` or `outline`, the last three putting the icon in a tile. `tileSize` is the tile's width and height: `md` (default, 2.25rem) or `lg` (2.5rem, the size of the `NDataList` icon). `size` is `sm`, `md` or `lg`, and `headingAs` is the title element (default `h3`). The default slot replaces the title, and the `icon` and `description` slots replace theirs. Unlike `NLabel` it is a heading, and unlike `NSection` and `NPageHeader` it is small enough to sit inside a card. The size tokens are `--n-title-fs-{sm,md,lg}`.
+
+### Fixed
+
+- `NDateTime` reads a date-time string without a zone, such as the SQLite `CURRENT_TIMESTAMP` `2026-12-21 14:45:00`, as UTC. It was read as local time, so a value saved just now showed as hours ago. A string with a `Z` or an offset, a date-only string, a timestamp and a `Date` are read as before.
+
 ## [1.20.0] - 2026-12-21
 
 ### Added

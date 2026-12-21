@@ -1,0 +1,127 @@
+/* Size tokens: override in your CSS, e.g. `:root { --n-title-fs-md: 1.125rem; }` */
+@layer base {
+  :root {
+    --n-title-fs-sm: 0.9375rem;
+    --n-title-fs-md: 1rem;
+    --n-title-fs-lg: 1.25rem;
+    --n-title-tile-md: 2.25rem;
+    --n-title-tile-lg: 2.5rem;
+  }
+}
+
+@layer components {
+  .n-title {
+    --n-title-fg: var(--n-c-600);
+    --n-title-desc: var(--ui-neutral-500);
+    --n-title-lh: 1.5;
+    --n-title-tile: var(--n-title-tile-md);
+    --n-title-tint: var(--n-c-100);
+    --n-title-tint-fg: var(--n-c-700);
+    --n-title-edge: var(--n-c-500);
+
+    @variant dark {
+      --n-title-fg: var(--n-c-400);
+      --n-title-desc: var(--ui-neutral-400);
+      --n-title-tint: color-mix(in oklab, var(--n-c-500) 20%, transparent);
+      --n-title-tint-fg: var(--n-c-300);
+      --n-title-edge: var(--n-c-400);
+    }
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+
+    &[data-size="sm"] {
+      --n-title-fs: var(--n-title-fs-sm);
+    }
+    &[data-size="md"] {
+      --n-title-fs: var(--n-title-fs-md);
+    }
+    &[data-size="lg"] {
+      --n-title-fs: var(--n-title-fs-lg);
+    }
+
+    &[data-tile="lg"] {
+      --n-title-tile: var(--n-title-tile-lg);
+    }
+
+    /* Every variant but plain puts the icon in a tile, centered against the text */
+    &:not([data-variant="plain"]) {
+      align-items: center;
+      gap: 0.75rem;
+
+      .n-title-icon {
+        justify-content: center;
+        width: var(--n-title-tile);
+        height: var(--n-title-tile);
+        border-radius: calc(var(--ui-radius, 0.5rem) * 0.75);
+
+        > svg,
+        > span {
+          width: 1.25em;
+          height: 1.25em;
+        }
+      }
+    }
+
+    &[data-variant="soft"] .n-title-icon {
+      background-color: var(--n-title-tint);
+      color: var(--n-title-tint-fg);
+    }
+    &[data-variant="outline"] .n-title-icon {
+      box-shadow: inset 0 0 0 1px var(--n-title-edge);
+    }
+    &[data-variant="solid"] .n-title-icon {
+      background-color: var(--n-c-500);
+      color: #fff;
+
+      @variant dark {
+        background-color: var(--n-c-400);
+        color: var(--n-c-950);
+      }
+    }
+    &[data-variant="solid"][data-color="neutral"] .n-title-icon {
+      background-color: var(--n-c-900);
+
+      @variant dark {
+        background-color: var(--n-c-50);
+        color: var(--n-c-900);
+      }
+    }
+  }
+
+  .n-title-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: calc(var(--n-title-fs, 1rem) * var(--n-title-lh));
+    color: var(--n-title-fg);
+    font-size: var(--n-title-fs, 1rem);
+
+    > svg,
+    > span {
+      width: 1.1em;
+      height: 1.1em;
+    }
+  }
+
+  .n-title-text {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .n-title-heading {
+    margin: 0;
+    font-size: var(--n-title-fs, 1rem);
+    font-weight: 600;
+    line-height: var(--n-title-lh);
+  }
+
+  .n-title-description {
+    margin: 0;
+    color: var(--n-title-desc);
+    font-size: calc(var(--n-title-fs, 1rem) * 0.875);
+    line-height: 1.4;
+  }
+}

@@ -105,6 +105,7 @@ export const COMPONENTS = [
   "NTagsInput",
   "NTextarea",
   "NTimeline",
+  "NTitle",
   "NToast",
   "NToaster",
   "NToggleGroup",

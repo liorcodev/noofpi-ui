@@ -35,10 +35,21 @@ const DAY = 86400;
 const now = ref(Date.now());
 let timer: ReturnType<typeof setInterval> | undefined;
 
+// A date-time string without a zone (e.g. SQLite "2026-12-21 14:45:00") is UTC
+const NO_ZONE = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/;
+
+function parse(value: Date | string | number) {
+  if (value instanceof Date) return value;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (NO_ZONE.test(trimmed)) return new Date(`${trimmed.replace(" ", "T")}Z`);
+  }
+  return new Date(value);
+}
+
 const date = computed(() => {
   if (props.value === undefined || props.value === null) return null;
-  const parsed =
-    props.value instanceof Date ? props.value : new Date(props.value);
+  const parsed = parse(props.value);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 });
 

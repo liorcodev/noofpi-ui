@@ -47,6 +47,15 @@ describe("NDateTime", () => {
     live.unmount();
   });
 
+  it("reads a date-time string without a zone as UTC", () => {
+    const iso = (value: string) =>
+      mount(NDateTime, { props: { value } }).attributes("datetime");
+    expect(iso("2026-12-21 14:45:00")).toBe("2026-12-21T14:45:00.000Z");
+    expect(iso("2026-12-21T14:45:00")).toBe("2026-12-21T14:45:00.000Z");
+    expect(iso("2026-12-21T14:45:00+02:00")).toBe("2026-12-21T12:45:00.000Z");
+    expect(iso("2026-12-21")).toBe("2026-12-21T00:00:00.000Z");
+  });
+
   it("shows `empty` without a valid value, and the exact time as a tooltip when relative", async () => {
     expect(mount(NDateTime).text()).toBe("—");
     expect(

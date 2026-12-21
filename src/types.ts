@@ -129,6 +129,34 @@ export interface PageHeaderProps {
   divider?: boolean;
 }
 
+export const TITLE_VARIANTS = ["plain", "soft", "solid", "outline"] as const;
+
+export type TitleVariant = (typeof TITLE_VARIANTS)[number];
+
+export const TITLE_TILE_SIZES = ["md", "lg"] as const;
+
+export type TitleTileSize = (typeof TITLE_TILE_SIZES)[number];
+
+export interface TitleProps {
+  /** Element or component to render, e.g. `"header"`. Default: `"div"` */
+  as?: string | Component;
+  title?: string;
+  /** Muted text under the title */
+  description?: string;
+  /** Icon before the title */
+  icon?: ButtonIcon;
+  /** Color of the icon. Default: `"primary"` (the Color Theme Studio theme) */
+  color?: ButtonColor;
+  /** `"plain"` is the icon alone; the others put it in a tile. Default: `"plain"` */
+  variant?: TitleVariant;
+  /** Size of the icon tile of the `soft`, `solid` and `outline` variants: `"md"` is 2.25rem, `"lg"` is 2.5rem. Default: `"md"` */
+  tileSize?: TitleTileSize;
+  /** Default: `"md"` */
+  size?: ComponentSize;
+  /** Element of the title. Default: `"h3"` */
+  headingAs?: string;
+}
+
 export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
 
 export type HeroPageLayout = (typeof HERO_PAGE_LAYOUTS)[number];

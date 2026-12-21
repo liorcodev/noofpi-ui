@@ -1,6 +1,6 @@
 {
   "name": "noofpi-ui",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "Tailwind-based Vue components for noofpi, themable with Color Theme Studio",
   "license": "MIT",
   "author": "Lior Cohen",
@@ -57,7 +57,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.166",
+    "@iconify-json/lucide": "^1.2.168",
     "@iconify/tailwind4": "^1.2.3",
     "magic-string": "^0.30.21"
   },
@@ -79,17 +79,17 @@
   "devDependencies": {
     "@iconify-json/circle-flags": "^1.2.15",
     "@types/node": "^24.19.5",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^20.14.6",
     "i18n-iso-countries": "^7.14.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "vite": "^8.4.3",
+    "vite": "^8.4.5",
     "vitest": "^4.1.12",
-    "vue": "^3.5.47",
-    "vue-tsc": "^3.4.1",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4",
     "zod": "^4.6.7"
   }
 }

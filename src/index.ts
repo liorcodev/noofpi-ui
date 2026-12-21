@@ -90,6 +90,7 @@ export { default as NTabs } from "./components/NTabs.vue";
 export { default as NTagsInput } from "./components/NTagsInput.vue";
 export { default as NTextarea } from "./components/NTextarea.vue";
 export { default as NTimeline } from "./components/NTimeline.vue";
+export { default as NTitle } from "./components/NTitle.vue";
 export { default as NToast } from "./components/NToast.vue";
 export { default as NToaster } from "./components/NToaster.vue";
 export { default as NToggleGroup } from "./components/NToggleGroup.vue";
@@ -205,6 +206,8 @@ export {
   TABS_VARIANTS,
   TIMELINE_ORIENTATIONS,
   TIMELINE_SIZES,
+  TITLE_TILE_SIZES,
+  TITLE_VARIANTS,
   TOAST_POSITIONS,
   TOOLTIP_PLACEMENTS,
   TOOLTIP_VARIANTS,
@@ -460,6 +463,9 @@ export type {
   TimelineOrientation,
   TimelineProps,
   TimelineSize,
+  TitleProps,
+  TitleTileSize,
+  TitleVariant,
   Toast,
   ToastAction,
   ToastOptions,
