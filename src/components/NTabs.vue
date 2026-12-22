@@ -6,9 +6,11 @@ import type {
   TabItem,
   TabsActivation,
   TabsOrientation,
+  TabsTrack,
   TabsVariant,
 } from "../types";
 import { defaultSize } from "../internal/config";
+import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTabs" });
@@ -21,6 +23,8 @@ const props = defineProps({
     default: "horizontal",
   },
   variant: { type: String as PropType<TabsVariant>, default: "line" },
+  /** Background behind the `pill` tabs: `"filled"` is the gray track, `"outline"` a border with a transparent background, `"none"` neither */
+  track: { type: String as PropType<TabsTrack>, default: "filled" },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   /** `"automatic"` selects a tab as arrow keys focus it, `"manual"` waits for Enter or Space */
   activation: {
@@ -111,6 +115,7 @@ function onKeydown(event: KeyboardEvent) {
     :data-color="color"
     :data-orientation="orientation"
     :data-variant="variant"
+    :data-track="track"
   >
     <div
       ref="list"
@@ -137,6 +142,15 @@ function onKeydown(event: KeyboardEvent) {
         <slot name="label" :item="item" :selected="item === current">
           <NIcon v-if="item.icon" :name="item.icon" class="n-tabs-icon" />
           <span>{{ item.label }}</span>
+          <NBadge
+            v-if="item.badge !== undefined && item.badge !== ''"
+            class="n-tabs-badge"
+            variant="soft"
+            size="sm"
+            pill
+            :color="item.badgeColor ?? 'neutral'"
+            :label="item.badge"
+          />
         </slot>
       </button>
     </div>

@@ -52,12 +52,14 @@ export { default as NInfiniteScroll } from "./components/NInfiniteScroll.vue";
 export { default as NInput } from "./components/NInput.vue";
 export { default as NKanban } from "./components/NKanban.vue";
 export { default as NKbd } from "./components/NKbd.vue";
+export { default as NKeyValue } from "./components/NKeyValue.vue";
 export { default as NLabel } from "./components/NLabel.vue";
 export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue";
 export { default as NMain } from "./components/NMain.vue";
 export { default as NMarquee } from "./components/NMarquee.vue";
 export { default as NMenu } from "./components/NMenu.vue";
 export { default as NNumberInput } from "./components/NNumberInput.vue";
+export { default as NOverflowList } from "./components/NOverflowList.vue";
 export { default as NPageHeader } from "./components/NPageHeader.vue";
 export { default as NPagination } from "./components/NPagination.vue";
 export { default as NParallax } from "./components/NParallax.vue";
@@ -72,6 +74,7 @@ export { default as NScrollReveal } from "./components/NScrollReveal.vue";
 export { default as NScrollStack } from "./components/NScrollStack.vue";
 export { default as NScrollSteps } from "./components/NScrollSteps.vue";
 export { default as NScrollToTop } from "./components/NScrollToTop.vue";
+export { default as NSecretInput } from "./components/NSecretInput.vue";
 export { default as NSelect } from "./components/NSelect.vue";
 export { default as NSeparator } from "./components/NSeparator.vue";
 export { default as NSection } from "./components/NSection.vue";
@@ -84,6 +87,7 @@ export { default as NStat } from "./components/NStat.vue";
 export { default as NStatusBadge } from "./components/NStatusBadge.vue";
 export { default as NStatusIcon } from "./components/NStatusIcon.vue";
 export { default as NStepper } from "./components/NStepper.vue";
+export { default as NSticky } from "./components/NSticky.vue";
 export { default as NSwitch } from "./components/NSwitch.vue";
 export { default as NTable } from "./components/NTable.vue";
 export { default as NTabs } from "./components/NTabs.vue";
@@ -164,6 +168,7 @@ export {
   INFINITE_SCROLL_DIRECTIONS,
   KANBAN_SIZES,
   KANBAN_VARIANTS,
+  KEY_VALUE_SIZES,
   LAYOUT_ALIGNS,
   LAYOUT_JUSTIFIES,
   MARQUEE_ORIENTATIONS,
@@ -203,6 +208,7 @@ export {
   TABLE_SORT_DIRECTIONS,
   TABS_ACTIVATIONS,
   TABS_ORIENTATIONS,
+  TABS_TRACKS,
   TABS_VARIANTS,
   TIMELINE_ORIENTATIONS,
   TIMELINE_SIZES,
@@ -369,6 +375,8 @@ export type {
   KanbanSize,
   KanbanVariant,
   KbdProps,
+  KeyValueProps,
+  KeyValueSize,
   LabelProps,
   LayoutAlign,
   LayoutGap,
@@ -382,6 +390,7 @@ export type {
   MenuPlacement,
   MenuProps,
   NoofpiFormLike,
+  OverflowListProps,
   PageHeaderProps,
   PageHeaderSize,
   PaginationProps,
@@ -413,6 +422,7 @@ export type {
   ScrollStepsSide,
   SectionAlign,
   SectionProps,
+  SecretInputProps,
   SeparatorProps,
   SeparatorVariant,
   ShapeAnimation,
@@ -438,6 +448,7 @@ export type {
   StepperOrientation,
   StepperProps,
   StepperSize,
+  StickyProps,
   SwitchProps,
   SwitchSize,
   TabItem,
@@ -458,6 +469,7 @@ export type {
   TabsOrientation,
   TabsProps,
   TagsInputProps,
+  TabsTrack,
   TabsVariant,
   TimelineItem,
   TimelineOrientation,

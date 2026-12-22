@@ -1,0 +1,76 @@
+/* Shares the label and value colors and the font sizes of `NDataList`, so a pair looks like one of its rows */
+@layer components {
+  .n-key-value {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.5;
+
+    &,
+    &[data-size="md"] {
+      font-size: var(--n-data-list-fs-md);
+    }
+    &[data-size="sm"] {
+      font-size: var(--n-data-list-fs-sm);
+    }
+    &[data-size="lg"] {
+      font-size: var(--n-data-list-fs-lg);
+    }
+
+    &[data-inline] {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
+  .n-key-value-label {
+    min-width: 0;
+    color: var(--n-data-list-label);
+
+    .n-key-value[data-inline] > & {
+      flex-shrink: 0;
+    }
+  }
+
+  .n-key-value-value {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    margin: 0;
+    color: var(--n-data-list-value);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+
+    .n-key-value[data-inline] > & {
+      justify-content: flex-end;
+      text-align: end;
+    }
+  }
+
+  .n-key-value-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .n-key-value[data-truncate] {
+    .n-key-value-label {
+      white-space: nowrap;
+    }
+
+    .n-key-value-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .n-key-value-copy {
+    flex-shrink: 0;
+  }
+}

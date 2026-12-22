@@ -4,6 +4,22 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-22
+
+### Added
+
+- `NKeyValue`: a single label and value, for one fact such as an email on a detail page (`NDataList` is the list of them). `label` and `value` set the pair, and the `label` and `value` slots replace them. `inline` puts them on one line with the value at the end, `size` is `sm`, `md` or `lg`, `truncate` cuts a long value with an ellipsis (the full text is its `title`), and `copyable` adds a copy button (`copyColor`, `copyLabel` and `copiedLabel`). It uses the colors and font sizes of `NDataList`.
+- `NSecretInput`: an `NInput` for a secret such as an API key. It shows dots with a button that reveals it (`v-model:revealed`) and a button that copies it. `revealable` and `copyable` (both default `true`) turn the buttons off, `revealLabel`, `hideLabel`, `copyLabel` and `copiedLabel` name them, and `size`, `invalid` and every native attribute (`readonly`, `placeholder`) work as on `NInput`.
+- `NSticky`: sticks its content to the top (`top`, default `0`) or the bottom (`bottom`) of the viewport. The default slot gets `stuck`, `v-model:stuck` reports it, `shadow` adds a shadow while it is stuck, and `zIndex` and `as` set the layer and the element. It follows the page scroll, not an inner scroll container.
+- `NOverflowList`: shows the `items` (the `item` slot) that fit in one row and a "+N" button that lists the rest in a popover. `max` caps the visible items, the `overflow` slot (`items` and `count`) replaces the button, `moreLabel` names it, and `refresh()` measures again after the content of an item changed.
+- `track` prop on `NTabs` for the `pill` variant: `"filled"` (default, the gray track), `"outline"` (a border with a transparent background, like a bordered `NToggleGroup`; `--n-tabs-pill-outline-bg` sets a background such as white) or `"none"` (no track at all, only the pills).
+- `badge` and `badgeColor` on a `TabItem` of `NTabs`: a count or short text after the label, for tabs such as "All 128", "Banned 8". The badge of the selected `pill` tab follows the tab's colors.
+- `equal` prop on `NToggleGroup`: every item is as wide as the longest one, so a long label no longer makes its item wider than the others. Unlike `block` it does not fill the width of the container.
+
+### Fixed
+
+- `NToggleGroup`: with `variant="link"` the items that are off no longer lose their padding and height (the `link` button variant removes both); they keep the size of the checked item.
+
 ## [1.21.1] - 2026-12-21
 
 ### Fixed

@@ -58,8 +58,31 @@
       }
     }
 
+    &[data-equal]:not([data-block]) {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+
+      &[data-orientation="vertical"] {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+      }
+    }
+
     > .n-button {
       min-width: 0;
+    }
+
+    /* The `link` button variant drops its height and padding; items keep theirs so a `link` group matches its checked item */
+    > .n-button[data-variant="link"] {
+      height: var(--n-btn-h, 2.5rem);
+      width: var(--n-btn-block-w, var(--n-btn-fit-w, auto));
+      padding-inline: var(--n-btn-fit-px, var(--n-btn-px, 1rem));
+
+      &[data-icon-only] {
+        width: var(--n-btn-block-w, var(--n-btn-h, 2.5rem));
+        padding-inline: 0;
+      }
     }
   }
 }

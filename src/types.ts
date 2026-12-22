@@ -951,6 +951,76 @@ export interface DataListProps {
   copiedLabel?: string;
 }
 
+export const KEY_VALUE_SIZES = ["sm", "md", "lg"] as const;
+
+export type KeyValueSize = (typeof KEY_VALUE_SIZES)[number];
+
+export interface KeyValueProps {
+  /** Name of the pair, muted */
+  label?: string;
+  /** Value of the pair, emphasized */
+  value?: string | number;
+  /** Default: `"md"` */
+  size?: KeyValueSize;
+  /** Puts the label and the value on one line, the value at the end, instead of stacking them. Default: `false` */
+  inline?: boolean;
+  /** Cuts a long value with an ellipsis, showing the full text as its `title`. Default: `false` */
+  truncate?: boolean;
+  /** Shows a copy button next to the value that copies it. Needs a value. Default: `false` */
+  copyable?: boolean;
+  /** Color of the copy button. Default: `"primary"` */
+  copyColor?: ButtonColor;
+  /** Accessible name of the copy button. Default: `"Copy"` */
+  copyLabel?: string;
+  /** Accessible name of that button right after copying. Default: `"Copied"` */
+  copiedLabel?: string;
+}
+
+export interface SecretInputProps {
+  /** The secret (`v-model`) */
+  modelValue?: string | number | null;
+  /** Default: `"md"` */
+  size?: InputSize;
+  /** Mark invalid without an `NFormField` around it. Default: `false` */
+  invalid?: boolean;
+  /** Shows a button that reveals and hides the secret. Default: `true` */
+  revealable?: boolean;
+  /** Shows a button that copies the secret. Default: `true` */
+  copyable?: boolean;
+  /** Accessible name of the reveal button. Default: `"Show"` */
+  revealLabel?: string;
+  /** Accessible name of the reveal button while the secret is shown. Default: `"Hide"` */
+  hideLabel?: string;
+  /** Accessible name of the copy button. Default: `"Copy"` */
+  copyLabel?: string;
+  /** Accessible name of the copy button right after copying. Default: `"Copied"` */
+  copiedLabel?: string;
+}
+
+export interface StickyProps {
+  /** Element or component to render. Default: `"div"` */
+  as?: string | Component;
+  /** Distance in px from the top of the viewport where it sticks. Default: `0`, or none when `bottom` is set */
+  top?: number;
+  /** Distance in px from the bottom of the viewport where it sticks, instead of the top */
+  bottom?: number;
+  /** `z-index` while it sticks. Default: `10` */
+  zIndex?: number;
+  /** Adds a shadow while it is stuck. Default: `false` */
+  shadow?: boolean;
+}
+
+export interface OverflowListProps {
+  /** Element or component to render. Default: `"div"` */
+  as?: string | Component;
+  /** The items, rendered by the `item` slot */
+  items: readonly unknown[];
+  /** Most items to show, however much room there is */
+  max?: number;
+  /** Accessible name of the "+N" button, after the count. Default: `"more"` */
+  moreLabel?: string;
+}
+
 export const TABLE_SIZES = ["sm", "md", "lg"] as const;
 export const TABLE_BORDERS = ["none", "sm", "md", "lg"] as const;
 export const TABLE_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
@@ -2047,6 +2117,9 @@ export type TabsOrientation = (typeof TABS_ORIENTATIONS)[number];
 export const TABS_VARIANTS = ["line", "pill"] as const;
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
 
+export const TABS_TRACKS = ["filled", "outline", "none"] as const;
+export type TabsTrack = (typeof TABS_TRACKS)[number];
+
 export const TABS_ACTIVATIONS = ["automatic", "manual"] as const;
 export type TabsActivation = (typeof TABS_ACTIVATIONS)[number];
 
@@ -2056,6 +2129,10 @@ export interface TabItem {
   /** Identifies the tab: the `v-model`, and the name of its panel slot */
   value: string | number;
   icon?: ButtonIcon;
+  /** A count or short text shown after the label */
+  badge?: string | number;
+  /** Color of the badge. Default: `"neutral"` */
+  badgeColor?: ButtonColor;
   disabled?: boolean;
 }
 
@@ -2067,6 +2144,8 @@ export interface TabsProps {
   orientation?: TabsOrientation;
   /** Default: `"line"` */
   variant?: TabsVariant;
+  /** Background behind the `pill` tabs: `"filled"` is the gray track, `"outline"` a border with a transparent background, `"none"` neither. Default: `"filled"` */
+  track?: TabsTrack;
   /** `"automatic"` selects a tab as arrow keys focus it, `"manual"` waits for Enter or Space. Default: `"automatic"` */
   activation?: TabsActivation;
   /** Keeps the panels of visited tabs mounted (hidden) instead of unmounting them. Default: `false` */

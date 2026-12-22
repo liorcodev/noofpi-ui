@@ -96,6 +96,16 @@ describe("NToggleGroup", () => {
     expect(wrapper.attributes("aria-disabled")).toBe("true");
   });
 
+  it("marks the group so its items share the width of the longest", () => {
+    const wrapper = mount(NToggleGroup, {
+      props: { items, equal: true },
+    });
+    expect(wrapper.attributes("data-equal")).toBe("");
+    expect(
+      mount(NToggleGroup, { props: { items } }).attributes("data-equal"),
+    ).toBeUndefined();
+  });
+
   it("renders the item slot", () => {
     const wrapper = mount(NToggleGroup, {
       props: { items, modelValue: "day" },

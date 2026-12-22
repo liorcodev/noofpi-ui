@@ -1,0 +1,30 @@
+@layer components {
+  .n-overflow-list {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .n-overflow-list-item,
+  .n-overflow-list-more {
+    flex-shrink: 0;
+  }
+
+  /* While measuring, the "+N" button is laid out but kept out of the row and out of sight */
+  .n-overflow-list[data-measuring] > .n-overflow-list-more {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .n-overflow-list-popover {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+}

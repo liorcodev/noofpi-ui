@@ -171,6 +171,30 @@ describe("NTabs", () => {
     wrapper.unmount();
   });
 
+  it("shows a badge after the label of a tab that has one", () => {
+    const wrapper = mountTabs({
+      items: [
+        { label: "All", value: "all", badge: 12 },
+        { label: "Banned", value: "banned", badge: 2, badgeColor: "error" },
+        { label: "Empty", value: "empty" },
+      ],
+    });
+    const [all, banned, empty] = wrapper.findAll('[role="tab"]');
+    expect(all!.get(".n-tabs-badge").text()).toBe("12");
+    expect(banned!.get(".n-tabs-badge").attributes("data-color")).toBe("error");
+    expect(empty!.find(".n-tabs-badge").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("marks the track of the pill tabs, filled by default", () => {
+    expect(mountTabs({ variant: "pill" }).attributes("data-track")).toBe(
+      "filled",
+    );
+    expect(
+      mountTabs({ variant: "pill", track: "outline" }).attributes("data-track"),
+    ).toBe("outline");
+  });
+
   it("selects a tab on click and ignores disabled ones", async () => {
     const wrapper = mountTabs({ modelValue: "overview" });
     const [, billing, team] = wrapper.findAll('[role="tab"]');

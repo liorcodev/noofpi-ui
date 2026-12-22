@@ -1,0 +1,21 @@
+/* Shadow while stuck: override in your CSS, e.g. `:root { --n-sticky-shadow: 0 2px 8px rgb(0 0 0 / 0.2); }` */
+@layer base {
+  :root {
+    --n-sticky-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.18);
+    --n-sticky-shadow-bottom: 0 -4px 12px -4px rgb(0 0 0 / 0.18);
+  }
+}
+
+@layer components {
+  .n-sticky {
+    position: sticky;
+    transition: box-shadow 0.15s;
+
+    &[data-shadow][data-stuck] {
+      box-shadow: var(--n-sticky-shadow);
+    }
+    &[data-shadow][data-stuck][data-edge="bottom"] {
+      box-shadow: var(--n-sticky-shadow-bottom);
+    }
+  }
+}

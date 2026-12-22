@@ -38,6 +38,8 @@ const props = defineProps({
   bordered: { type: Boolean, default: true },
   /** Fill the width, the items sharing it equally */
   block: { type: Boolean, default: false },
+  /** Make every item as wide as the longest one, without filling the width like `block` */
+  equal: { type: Boolean, default: false },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
@@ -127,6 +129,7 @@ function onKeydown(event: KeyboardEvent) {
     :data-shape="shape"
     :data-bordered="bordered ? '' : undefined"
     :data-block="block ? '' : undefined"
+    :data-equal="equal ? '' : undefined"
     :data-invalid="invalid || field?.invalid.value ? '' : undefined"
     @keydown="onKeydown"
   >
