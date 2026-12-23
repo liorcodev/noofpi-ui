@@ -4,6 +4,17 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-23
+
+### Added
+
+- `variant` on toasts and on `NToaster`: `accent` (default, the look they had), `outline` (a colored border and text on a plain background), `soft` (a tinted background), `subtle` (soft with a border) and `solid` (a full color background). `NToaster` sets it for every toast and `toast.add({ variant })` overrides it.
+- `NChart`: a chart drawn in SVG, with no new dependency. `type` is `line`, `area`, `bar`, `donut`, `pie` or `sparkline`; `data`, `x` and `series` set the rows, the key of their label and the values to draw (`pie` and `donut` use the first series, one theme color per slice). `stacked` piles up bars or areas and `curve` smooths lines. It has a tooltip, a legend that hides series or slices, `formatX`, `formatY`, `height`, `size`, `grid`, `loading`, `emptyText`, a `center` slot for the hole of a donut and a table for screen readers (`label` names it). Negative values work and a missing value leaves a gap.
+
+### Fixed
+
+- `NToaster` no longer blinks with more than one toast. A leaving toast jumped to the start of the list, on top of the next one, before it faded out; it now fades where it is. The other toasts also slide to their new place instead of jumping there (`.n-toaster-move` now transitions `transform`).
+
 ## [1.22.0] - 2026-12-22
 
 ### Added

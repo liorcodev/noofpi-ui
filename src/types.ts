@@ -2171,9 +2171,20 @@ export type ToastAction = ButtonProps & {
   onClick?: (event: MouseEvent) => void;
 };
 
+export const TOAST_VARIANTS = [
+  "accent",
+  "outline",
+  "soft",
+  "subtle",
+  "solid",
+] as const;
+export type ToastVariant = (typeof TOAST_VARIANTS)[number];
+
 export interface ToastProps {
   /** Default: `"md"` */
   size?: ComponentSize;
+  /** Look of the toast. Default: the `variant` of `NToaster`, `"accent"` */
+  variant?: ToastVariant;
   title?: string;
   description?: string;
   /** Leading icon */
@@ -3114,6 +3125,59 @@ export interface QRCodeProps {
   downloadFormat?: QRCodeFormat;
   /** Name of the downloaded file, without the extension. Default: `"qr-code"` */
   filename?: string;
+}
+
+export const CHART_TYPES = [
+  "line",
+  "area",
+  "bar",
+  "donut",
+  "pie",
+  "sparkline",
+] as const;
+export type ChartType = (typeof CHART_TYPES)[number];
+
+/** One set of values of `NChart`, read from `key` of every row */
+export interface ChartSeries {
+  key: string;
+  /** Name in the legend and the tooltip. Default: `key` */
+  label?: string;
+  /** A `ButtonColor` name or any CSS color. Default: the theme colors in turn */
+  color?: ButtonColor | (string & {});
+}
+
+export interface ChartProps {
+  /** Default: `"line"` */
+  type?: ChartType;
+  /** One object for every point, bar or slice */
+  data?: readonly object[];
+  /** Key of the label of a row. Default: its position, from 1 */
+  x?: string;
+  /** The values to draw. `pie` and `donut` use the first one */
+  series?: ChartSeries[];
+  /** Puts the series of a `bar` or `area` chart on top of each other */
+  stacked?: boolean;
+  /** Smooth lines, for `line`, `area` and `sparkline` */
+  curve?: boolean;
+  /** Height in pixels, without the legend. Default: `200`, `260` or `320` by `size`, `40` for a `sparkline` */
+  height?: number;
+  size?: ComponentSize;
+  /** Default: shown for `pie`, `donut` and more than one series. A `sparkline` has none */
+  legend?: boolean;
+  /** Default: `true` */
+  tooltip?: boolean;
+  /** Horizontal lines at the value ticks. Default: `true` */
+  grid?: boolean;
+  /** Text of a label. Default: the value as text */
+  formatX?: (value: unknown, row: object) => string;
+  /** Text of a value. Default: English number formatting */
+  formatY?: (value: number) => string;
+  /** Shows a skeleton instead of the chart */
+  loading?: boolean;
+  /** Default: `"No data"` */
+  emptyText?: string;
+  /** Accessible name. Default: `"Chart"` */
+  label?: string;
 }
 
 export const FILTER_BAR_FILTER_TYPES = [

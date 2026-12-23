@@ -127,6 +127,51 @@ describe("NToaster", () => {
     wrapper.unmount();
   });
 
+  it.each([
+    ["bottom-right", "bottom", "0px"],
+    ["top-right", "top", "60px"],
+  ] as const)(
+    "keeps a leaving toast where it was at %s",
+    async (position, side, offset) => {
+      const wrapper = mount(NToaster, { props: { position } });
+      const { add, remove } = useToast();
+      add({ title: "1" });
+      const last = add({ title: "2" });
+      await wrapper.vm.$nextTick();
+
+      // happy-dom has no layout: two 50px toasts with a 10px gap
+      const layout = (el: Element, offsetTop: number, offsetHeight: number) =>
+        Object.defineProperties(el, {
+          offsetTop: { value: offsetTop, configurable: true },
+          offsetHeight: { value: offsetHeight, configurable: true },
+        });
+      const [first, second] = wrapper.findAll(".n-toast").map((t) => t.element);
+      layout(wrapper.get(".n-toaster-list").element, 0, 110);
+      layout(first!, 0, 50);
+      layout(second!, 60, 50);
+
+      remove(last.id);
+      await wrapper.vm.$nextTick();
+      expect((second as HTMLElement).style[side]).toBe(offset);
+      wrapper.unmount();
+    },
+  );
+
+  it("takes the toaster's `variant`, unless the toast has its own", async () => {
+    const wrapper = mount(NToaster, { props: { variant: "outline" } });
+    const { add } = useToast();
+    add({ title: "1" });
+    add({ title: "2", variant: "solid" });
+    add({ title: "3", variant: undefined });
+    await wrapper.vm.$nextTick();
+
+    const variants = wrapper
+      .findAll(".n-toast")
+      .map((item) => item.attributes("data-variant"));
+    expect(variants).toEqual(["outline", "solid", "outline"]);
+    wrapper.unmount();
+  });
+
   it("shows at most `max` toasts", async () => {
     const wrapper = mount(NToaster, { props: { max: 2 } });
     const { add } = useToast();

@@ -12,6 +12,7 @@ export { default as NButton } from "./components/NButton.vue";
 export { default as NCalendar } from "./components/NCalendar.vue";
 export { default as NCard } from "./components/NCard.vue";
 export { default as NCarousel } from "./components/NCarousel.vue";
+export { default as NChart } from "./components/NChart.vue";
 export { default as NChat } from "./components/NChat.vue";
 export { default as NCheckButton } from "./components/NCheckButton.vue";
 export { default as NCheckbox } from "./components/NCheckbox.vue";
@@ -130,6 +131,7 @@ export {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   CARD_VARIANTS,
+  CHART_TYPES,
   BREADCRUMB_SIZES,
   CHAT_MESSAGE_STATUSES,
   CHIP_POSITIONS,
@@ -215,6 +217,7 @@ export {
   TITLE_TILE_SIZES,
   TITLE_VARIANTS,
   TOAST_POSITIONS,
+  TOAST_VARIANTS,
   TOOLTIP_PLACEMENTS,
   TOOLTIP_VARIANTS,
 } from "./types";
@@ -269,6 +272,9 @@ export type {
   CarouselItem,
   CarouselProps,
   CardVariant,
+  ChartProps,
+  ChartSeries,
+  ChartType,
   ChatAttachment,
   ChatMessage,
   ChatMessageStatus,
@@ -483,6 +489,7 @@ export type {
   ToastOptions,
   ToastPosition,
   ToastProps,
+  ToastVariant,
   ToggleGroupItem,
   ToggleGroupProps,
   TooltipPlacement,

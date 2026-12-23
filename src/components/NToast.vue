@@ -12,6 +12,7 @@ import type {
   ButtonIcon,
   ComponentSize,
   ToastProps,
+  ToastVariant,
 } from "../types";
 import { defaultSize } from "../internal/config";
 import NButton from "./NButton.vue";
@@ -20,6 +21,7 @@ defineOptions({ name: "NToast" });
 
 const props = defineProps({
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  variant: { type: String as PropType<ToastVariant>, default: "accent" },
   title: { type: String, default: undefined },
   description: { type: String, default: undefined },
   icon: {
@@ -101,6 +103,7 @@ onBeforeUnmount(stop);
     class="n-toast"
     :data-size="size"
     :data-color="color"
+    :data-variant="variant"
     :role="color === 'error' || color === 'warning' ? 'alert' : 'status'"
     @mouseenter="pause"
     @mouseleave="start"

@@ -27,6 +27,7 @@ export const COMPONENTS = [
   "NCalendar",
   "NCard",
   "NCarousel",
+  "NChart",
   "NChat",
   "NCheckButton",
   "NCheckbox",

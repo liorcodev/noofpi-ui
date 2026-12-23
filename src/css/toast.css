@@ -73,18 +73,18 @@
     pointer-events: auto;
   }
 
+  /* `transform` is what `TransitionGroup` moves with; without it here it skips the move animation */
   .n-toaster-enter-active,
-  .n-toaster-leave-active {
+  .n-toaster-leave-active,
+  .n-toaster-move {
     transition:
       opacity 0.2s,
-      translate 0.2s;
+      translate 0.2s,
+      transform 0.2s;
   }
   .n-toaster-leave-active {
     position: absolute;
     width: 100%;
-  }
-  .n-toaster-move {
-    transition: translate 0.2s;
   }
   .n-toaster-enter-from,
   .n-toaster-leave-to {
@@ -94,9 +94,16 @@
 
   .n-toast {
     --n-accent: var(--ui-primary-500);
+    /* Text of the colored variants, and the background and text of `solid` */
+    --n-accent-tone: var(--ui-primary-700);
+    --n-accent-solid: var(--ui-primary-600);
+    --n-accent-on: #fff;
 
     @variant dark {
       --n-accent: var(--ui-primary-400);
+      --n-accent-tone: var(--ui-primary-300);
+      --n-accent-solid: var(--ui-primary-400);
+      --n-accent-on: var(--ui-primary-950);
     }
 
     display: flex;
@@ -132,39 +139,95 @@
 
     &[data-color="neutral"] {
       --n-accent: var(--ui-neutral-500);
+      --n-accent-tone: var(--ui-neutral-700);
+      --n-accent-solid: var(--ui-neutral-900);
       @variant dark {
         --n-accent: var(--ui-neutral-400);
+        --n-accent-tone: var(--ui-neutral-200);
+        --n-accent-solid: var(--ui-neutral-50);
+        --n-accent-on: var(--ui-neutral-900);
       }
     }
     &[data-color="success"] {
       --n-accent: var(--ui-success-500);
+      --n-accent-tone: var(--ui-success-700);
+      --n-accent-solid: var(--ui-success-600);
       @variant dark {
         --n-accent: var(--ui-success-400);
+        --n-accent-tone: var(--ui-success-300);
+        --n-accent-solid: var(--ui-success-400);
+        --n-accent-on: var(--ui-success-950);
       }
     }
     &[data-color="secondary"] {
       --n-accent: var(--ui-secondary-500);
+      --n-accent-tone: var(--ui-secondary-700);
+      --n-accent-solid: var(--ui-secondary-600);
       @variant dark {
         --n-accent: var(--ui-secondary-400);
+        --n-accent-tone: var(--ui-secondary-300);
+        --n-accent-solid: var(--ui-secondary-400);
+        --n-accent-on: var(--ui-secondary-950);
       }
     }
     &[data-color="info"] {
       --n-accent: var(--ui-info-500);
+      --n-accent-tone: var(--ui-info-700);
+      --n-accent-solid: var(--ui-info-600);
       @variant dark {
         --n-accent: var(--ui-info-400);
+        --n-accent-tone: var(--ui-info-300);
+        --n-accent-solid: var(--ui-info-400);
+        --n-accent-on: var(--ui-info-950);
       }
     }
     &[data-color="warning"] {
       --n-accent: var(--ui-warning-500);
+      --n-accent-tone: var(--ui-warning-700);
+      --n-accent-solid: var(--ui-warning-600);
       @variant dark {
         --n-accent: var(--ui-warning-400);
+        --n-accent-tone: var(--ui-warning-300);
+        --n-accent-solid: var(--ui-warning-400);
+        --n-accent-on: var(--ui-warning-950);
       }
     }
     &[data-color="error"] {
       --n-accent: var(--ui-error-500);
+      --n-accent-tone: var(--ui-error-700);
+      --n-accent-solid: var(--ui-error-600);
       @variant dark {
         --n-accent: var(--ui-error-400);
+        --n-accent-tone: var(--ui-error-300);
+        --n-accent-solid: var(--ui-error-400);
+        --n-accent-on: var(--ui-error-950);
       }
+    }
+
+    /* `accent` is the look above. The tint of `soft` and `subtle` comes from it too */
+    &:is(
+      [data-variant="outline"],
+      [data-variant="soft"],
+      [data-variant="subtle"],
+      [data-variant="solid"]
+    ) {
+      color: var(--n-accent-tone);
+      box-shadow: var(--n-toast-shadow);
+    }
+    &[data-variant="outline"] {
+      background-color: var(--n-toast-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--n-accent),
+        var(--n-toast-shadow);
+    }
+    &[data-variant="subtle"] {
+      box-shadow:
+        inset 0 0 0 1px color-mix(in oklab, var(--n-accent) 40%, transparent),
+        var(--n-toast-shadow);
+    }
+    &[data-variant="solid"] {
+      background-color: var(--n-accent-solid);
+      color: var(--n-accent-on);
     }
   }
 
@@ -205,6 +268,48 @@
   .n-toast-close {
     flex-shrink: 0;
     margin: -0.25rem -0.25rem -0.25rem 0;
+  }
+
+  /* In the colored variants everything follows the text color */
+  .n-toast:is(
+    [data-variant="outline"],
+    [data-variant="soft"],
+    [data-variant="subtle"],
+    [data-variant="solid"]
+  ) {
+    .n-toast-icon {
+      color: inherit;
+    }
+    .n-toast-description {
+      color: inherit;
+      opacity: 0.85;
+    }
+    .n-toast-close {
+      --n-fg: currentColor;
+      --n-bg-hover: color-mix(in oklab, currentColor 12%, transparent);
+      --n-bg-active: color-mix(in oklab, currentColor 20%, transparent);
+    }
+  }
+
+  /* A colored button would vanish into the background of `solid` */
+  .n-toast[data-variant="solid"] {
+    .n-toast-actions
+      .n-button:is(
+        [data-variant="outline"],
+        [data-variant="ghost"],
+        [data-variant="link"]
+      ) {
+      --n-fg: currentColor;
+      --n-fg-hover: currentColor;
+      --n-bg-hover: color-mix(in oklab, currentColor 12%, transparent);
+      --n-bg-active: color-mix(in oklab, currentColor 20%, transparent);
+    }
+    .n-toast-actions .n-button[data-variant="outline"] {
+      --n-ring: color-mix(in oklab, currentColor 50%, transparent);
+    }
+    .n-button:focus-visible {
+      outline-color: currentColor;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
