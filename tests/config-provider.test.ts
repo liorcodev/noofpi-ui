@@ -171,6 +171,64 @@ describe("NConfigProvider", () => {
     expect(mount(NInput).attributes("data-size")).toBe("md");
   });
 
+  it("sets the default props of the buttons, unless they set their own", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: {
+        button: {
+          glass: true,
+          variant: "soft",
+          color: "info",
+          shape: "pill",
+          size: "xl",
+        },
+      },
+      slots: {
+        default: () => [
+          h(NButton, { label: "A" }),
+          h(NButton, {
+            label: "B",
+            glass: false,
+            variant: "outline",
+            color: "error",
+            shape: "square",
+            size: "xs",
+          }),
+        ],
+      },
+    });
+    const [a, b] = wrapper.findAll("button");
+    expect(a!.attributes("data-glass")).toBe("");
+    expect(a!.attributes("data-variant")).toBe("soft");
+    expect(a!.attributes("data-color")).toBe("info");
+    expect(a!.classes()).toEqual(
+      expect.arrayContaining(["n-shape-pill", "n-size-xl"]),
+    );
+    expect(b!.attributes("data-glass")).toBeUndefined();
+    expect(b!.attributes("data-variant")).toBe("outline");
+    expect(b!.attributes("data-color")).toBe("error");
+    expect(b!.classes()).toEqual(
+      expect.arrayContaining(["n-shape-square", "n-size-xs"]),
+    );
+  });
+
+  it("merges the button defaults with an outer provider, the nearer one winning", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: { button: { glass: true, size: "xl" } },
+      slots: {
+        default: () =>
+          h(
+            NConfigProvider,
+            { size: "sm", button: { color: "info" } },
+            { default: () => h(NButton, { label: "A" }) },
+          ),
+      },
+    });
+    const button = wrapper.find("button");
+    expect(button.attributes("data-glass")).toBe("");
+    expect(button.attributes("data-color")).toBe("info");
+    expect(button.classes()).toContain("n-size-sm");
+  });
+
   it("falls back to md without a size, and inherits from an outer provider", () => {
     expect(
       inProvider(undefined, h(NBadge, { label: "A" }))

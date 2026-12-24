@@ -18,6 +18,30 @@ describe("NGlow", () => {
     );
   });
 
+  it("can switch between content-sized and block layout", async () => {
+    const wrapper = mountGlow();
+    expect(wrapper.attributes("data-block")).toBeUndefined();
+    await wrapper.setProps({ block: true });
+    expect(wrapper.attributes("data-block")).toBe("");
+    await wrapper.setProps({ block: false });
+    expect(wrapper.attributes("data-block")).toBeUndefined();
+  });
+
+  it("keeps the sparkles of a block glow within its width, outside its height", () => {
+    const sparks = mountGlow({
+      block: true,
+      effects: ["sparkles"],
+      sparkleCount: 40,
+    }).findAll(".n-glow-spark");
+    expect(sparks).toHaveLength(40);
+    for (const spark of sparks) {
+      const { left, top } = (spark.element as HTMLElement).style;
+      expect(parseFloat(left)).toBeGreaterThanOrEqual(5);
+      expect(parseFloat(left)).toBeLessThanOrEqual(95);
+      expect(Math.abs(parseFloat(top) - 50)).toBeGreaterThanOrEqual(54);
+    }
+  });
+
   it("renders only the requested effects", () => {
     const wrapper = mountGlow({
       effects: ["blur", "ring", "sparkles", "shine"],

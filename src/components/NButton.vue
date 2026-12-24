@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultSize } from "../internal/config";
+import { buttonDefault, defaultSize } from "../internal/config";
 import {
   computed,
   onMounted,
@@ -35,15 +35,25 @@ const props = defineProps({
   },
   type: { type: String as PropType<ButtonProps["type"]>, default: "button" },
   label: { type: String, default: undefined },
-  variant: { type: String as PropType<ButtonVariant>, default: "solid" },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  variant: {
+    type: String as PropType<ButtonVariant>,
+    default: () => buttonDefault("variant") ?? "solid",
+  },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => buttonDefault("color") ?? "primary",
+  },
   size: {
     type: [String, Object] as PropType<Responsive<ButtonSize>>,
-    default: defaultSize,
+    default: () => buttonDefault("size") ?? defaultSize(),
   },
   shape: {
     type: [String, Object] as PropType<Responsive<ButtonShape>>,
-    default: "rounded",
+    default: () => buttonDefault("shape") ?? "rounded",
+  },
+  glass: {
+    type: Boolean,
+    default: () => buttonDefault("glass") ?? false,
   },
   block: {
     type: [Boolean, Object] as PropType<Responsive<boolean>>,
@@ -134,6 +144,7 @@ const classes = computed(() => [
       :aria-busy="loading ? 'true' : undefined"
       :data-variant="variant"
       :data-color="color"
+      :data-glass="glass ? '' : undefined"
       :data-icon-only="iconOnly() ? '' : undefined"
       :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
       :data-loading="loading ? '' : undefined"

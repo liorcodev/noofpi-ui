@@ -16,6 +16,7 @@ const props = defineProps({
     type: [String, Object, Function] as PropType<GlowProps["as"]>,
     default: "div",
   },
+  block: { type: Boolean, default: false },
   effects: {
     type: Array as PropType<GlowEffect[]>,
     default: () => ["glow"],
@@ -76,9 +77,14 @@ const sparkles = computed(() => {
     () => {
       const angle = rand() * Math.PI * 2;
       const distance = 54 + rand() * (reach - 54);
+      // Behind a full-width content sparkles only show above and below it
+      const x = props.block ? Math.cos(angle) * 45 : Math.cos(angle) * distance;
+      const y = props.block
+        ? Math.sign(Math.sin(angle)) * distance
+        : Math.sin(angle) * distance;
       return {
-        left: `${round(50 + Math.cos(angle) * distance)}%`,
-        top: `${round(50 + Math.sin(angle) * distance)}%`,
+        left: `${round(50 + x)}%`,
+        top: `${round(50 + y)}%`,
         "--n-spark-size": `${Math.round(6 + rand() * 8)}px`,
         "--n-spark-duration": `${round(1.2 + rand() * 2.2)}s`,
         "--n-spark-delay": `${round(-rand() * 3)}s`,
@@ -134,6 +140,7 @@ function onPointerMove(event: PointerEvent) {
   <component
     :is="as"
     class="n-glow"
+    :data-block="block ? '' : undefined"
     :data-shape="shape"
     :data-animate="animate || undefined"
     :style="style"

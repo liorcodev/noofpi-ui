@@ -28,6 +28,7 @@ defineProps({
   tileSize: { type: String as PropType<TitleTileSize>, default: "md" },
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   headingAs: { type: String, default: "h3" },
+  headingSize: { type: String, default: undefined },
 });
 
 const slots = useSlots();
@@ -41,6 +42,7 @@ const slots = useSlots();
     :data-color="color"
     :data-variant="variant"
     :data-tile="tileSize"
+    :style="{ '--n-title-heading-fs': headingSize }"
   >
     <slot name="icon">
       <span v-if="icon" class="n-title-icon" aria-hidden="true">

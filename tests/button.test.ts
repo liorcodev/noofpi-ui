@@ -49,6 +49,16 @@ describe("NButton", () => {
     expect(wrapper.text()).toBe("Save");
   });
 
+  it("turns the glass look on only with `glass`", () => {
+    const plain = mount(NButton, { props: { label: "x" } });
+    const glass = mount(NButton, {
+      attrs: { glass: "" },
+      props: { label: "x" },
+    });
+    expect(plain.attributes("data-glass")).toBeUndefined();
+    expect(glass.attributes("data-glass")).toBe("");
+  });
+
   it("maps responsive props to breakpoint classes", () => {
     const wrapper = mount(NButton, {
       props: {

@@ -92,6 +92,20 @@ describe("NSidebar", () => {
 });
 
 describe("NDashboard", () => {
+  it("overrides only the main area's vertical padding when requested", async () => {
+    const wrapper = mountDashboard();
+    const main = wrapper.get("main");
+    expect(main.element.style.paddingBlock).toBe("");
+    await wrapper.setProps({ paddingY: "0" });
+    expect(main.element.style.paddingBlock).toBe("0");
+    expect(main.element.style.paddingInline).toBe("");
+    await wrapper.setProps({ paddingY: "1rem" });
+    expect(main.element.style.paddingBlock).toBe("1rem");
+    await wrapper.setProps({ paddingY: undefined });
+    expect(main.element.style.paddingBlock).toBe("");
+    wrapper.unmount();
+  });
+
   it("sets the scrollbar mode of the main area", () => {
     const wrapper = mountDashboard({ scrollbar: "stable" });
     expect(wrapper.find("main").attributes("data-scrollbar")).toBe("stable");

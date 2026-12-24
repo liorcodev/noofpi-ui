@@ -35,6 +35,18 @@ describe("NTitle", () => {
     expect(wrapper.find(".n-title-description").exists()).toBe(false);
   });
 
+  it("overrides only the heading font size", async () => {
+    const wrapper = mount(NTitle, {
+      props: { title: "Notes", description: "Details", icon: "i-lucide-user" },
+    });
+    const style = () => wrapper.attributes("style") ?? "";
+    expect(style()).not.toContain("--n-title-heading-fs");
+    await wrapper.setProps({ headingSize: "1.5rem" });
+    expect(style()).toContain("--n-title-heading-fs: 1.5rem");
+    await wrapper.setProps({ headingSize: undefined });
+    expect(style()).not.toContain("--n-title-heading-fs");
+  });
+
   it("puts the icon in a tile for every variant but plain", () => {
     const variant = (value?: "soft" | "solid" | "outline") =>
       mount(NTitle, {

@@ -1,11 +1,12 @@
 import { inject, type InjectionKey } from "vue";
-import type { ButtonSize } from "../types";
+import type { ButtonDefaults, ButtonSize } from "../types";
 
 /** Sizes every sized component supports, so any of them is a safe global default */
 export type GlobalSize = "sm" | "md" | "lg";
 
 export interface ConfigContext {
   size?: GlobalSize;
+  button?: ButtonDefaults;
 }
 
 export const CONFIG_KEY: InjectionKey<ConfigContext> = Symbol("n-config");
@@ -32,4 +33,11 @@ export function toGlobalSize(size: ButtonSize): GlobalSize {
 export function defaultSize<T extends string = GlobalSize>(): T {
   const size = inject(CONFIG_KEY, null)?.size ?? buildSize ?? "md";
   return size as string as T;
+}
+
+/** An `NButton` prop set by the `button` of an `NConfigProvider`, read once like `defaultSize` */
+export function buttonDefault<K extends keyof ButtonDefaults>(
+  key: K,
+): ButtonDefaults[K] {
+  return inject(CONFIG_KEY, null)?.button?.[key];
 }

@@ -18,6 +18,8 @@
     --n-title-tint: var(--n-c-100);
     --n-title-tint-fg: var(--n-c-700);
     --n-title-edge: var(--n-c-500);
+    /* Set inline by `headingSize`; reset so a nested title doesn't inherit it */
+    --n-title-heading-fs: initial;
 
     @variant dark {
       --n-title-fg: var(--n-c-400);
@@ -95,7 +97,9 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    height: calc(var(--n-title-fs, 1rem) * var(--n-title-lh));
+    height: calc(
+      var(--n-title-heading-fs, var(--n-title-fs, 1rem)) * var(--n-title-lh)
+    );
     color: var(--n-title-fg);
     font-size: var(--n-title-fs, 1rem);
 
@@ -113,7 +117,7 @@
 
   .n-title-heading {
     margin: 0;
-    font-size: var(--n-title-fs, 1rem);
+    font-size: var(--n-title-heading-fs, var(--n-title-fs, 1rem));
     font-weight: 600;
     line-height: var(--n-title-lh);
   }

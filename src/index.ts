@@ -261,6 +261,7 @@ export type {
   BreadcrumbProps,
   BreadcrumbSize,
   ButtonColor,
+  ButtonDefaults,
   ButtonIcon,
   ButtonProps,
   ButtonShape,

@@ -155,6 +155,8 @@ export interface TitleProps {
   size?: ComponentSize;
   /** Element of the title. Default: `"h3"` */
   headingAs?: string;
+  /** Font size of the heading only, a CSS length such as `"1.5rem"` or `"24px"` (`em` and `%` misalign the icon). Defaults to the size set by `size` */
+  headingSize?: string;
 }
 
 export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
@@ -377,6 +379,8 @@ export type GlowSparkleShape = (typeof GLOW_SPARKLE_SHAPES)[number];
 export interface GlowProps {
   /** Element or component to render, e.g. `"span"`. Default: `"div"` */
   as?: string | Component;
+  /** Fill the available width; use `block` on an `NButton` inside it too. The effects then don't widen the page: `size` sets how far `glow` and `gradient` reach by a fixed length instead of a multiple of the content, `aurora` and `blur` reach 1rem, and `sparkles` show above and below the content. Default: `false` */
+  block?: boolean;
   /** Effects around the content, combined as you like: `glow` (soft light), `gradient` (turning multicolor light), `aurora` (drifting colored clouds), `blur` (frosted halo), `ring`, `orbit` (a dot circling the content), `sparkles`, `particles` (dots rising), `shine` (a highlight sweeping over the content) and `spotlight` (light under the pointer). Default: `["glow"]` */
   effects?: GlowEffect[];
   /** A `ButtonColor` name (`"primary"`, `"secondary"`, ...) or any CSS color. Default: `"primary"` */
@@ -1238,6 +1242,8 @@ export interface ButtonProps {
   size?: Responsive<ButtonSize>;
   /** Default: `"rounded"`. Responsive: `{ base: "rounded", md: "pill" }` */
   shape?: Responsive<ButtonShape>;
+  /** A glass look on top of the variant's colors: a light rim, depth, a colored shadow and a sheen on hover. `ghost` and `link` stay flat. Default: `false` */
+  glass?: boolean;
   /** Full width. Responsive: `{ base: true, md: false }` */
   block?: Responsive<boolean>;
   /** Leading icon */
@@ -1254,6 +1260,12 @@ export interface ButtonProps {
 }
 
 export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
+
+/** The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it */
+export type ButtonDefaults = Pick<
+  ButtonProps,
+  "variant" | "color" | "size" | "shape" | "glass"
+>;
 
 export const HEADER_SHADOWS = [
   "none",
@@ -1357,6 +1369,8 @@ export interface DashboardProps {
   breakpoint?: DashboardBreakpoint;
   /** Scrollbar of the main area: `"stable"` always reserves its space so the content doesn't shift, `"thin"` makes it thin, `"hidden"` hides it. Default: `"auto"` */
   scrollbar?: DashboardScrollbar;
+  /** Vertical padding of the main area, any CSS length, e.g. `"0"` or `"1rem"`. Defaults to the padding set by `size` */
+  paddingY?: string;
   /** Background in light mode, any CSS color, e.g. `"white"`. Default: the `--n-dashboard-bg` token */
   background?: string;
   /** Background in dark mode, any CSS color. Default: the dark `--n-dashboard-bg` token */

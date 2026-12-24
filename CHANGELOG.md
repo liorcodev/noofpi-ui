@@ -2,7 +2,15 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.24.0] - 2026-12-25
+
+### Added
+
+- `headingSize` on `NTitle` sets the heading's font size without changing its description, e.g. `heading-size="1.5rem"`. A plain icon keeps its size and stays aligned with the heading.
+- `paddingY` on `NDashboard` overrides the vertical padding of its main area without changing the horizontal padding, e.g. `padding-y="0"`.
+- `block` on `NGlow` makes the glow and its content wrapper fill the available width. Use it with `block` on an `NButton` inside to make the button full width too. A block glow's effects don't cause horizontal scrolling: `size` sets how far `glow` and `gradient` reach by a fixed length, `aurora` and `blur` reach 1rem, `glow` pulses by opacity, the pulsing `ring` ripples as a shadow and `sparkles` show above and below the content.
+- `glass` on `NButton`: an opt-in glass look that keeps the button's color and adds a light rim, depth, a background blur, a colored shadow and a sheen on hover. It applies to the `solid`, `soft`, `subtle` and `outline` variants.
+- `button` on `NConfigProvider` sets the default `glass`, `variant`, `color`, `shape` and `size` of the `NButton`s inside, e.g. `:button="{ glass: true, shape: 'pill' }"`. A button's own prop wins, including the ones other components set on their internal buttons.
 
 ## [1.23.0] - 2026-12-23
 

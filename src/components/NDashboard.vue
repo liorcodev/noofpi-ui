@@ -27,6 +27,7 @@ const props = defineProps({
     type: String as PropType<DashboardScrollbar>,
     default: "auto",
   },
+  paddingY: { type: String, default: undefined },
   background: { type: String, default: undefined },
   darkBackground: { type: String, default: undefined },
 });
@@ -110,7 +111,11 @@ onBeforeUnmount(() => {
       </div>
       <div class="n-dashboard-backdrop" @click="open = false" />
 
-      <main class="n-dashboard-main" :data-scrollbar="scrollbar">
+      <main
+        class="n-dashboard-main"
+        :data-scrollbar="scrollbar"
+        :style="{ paddingBlock: paddingY }"
+      >
         <slot />
       </main>
     </div>

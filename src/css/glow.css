@@ -23,6 +23,63 @@
     isolation: isolate;
     display: inline-flex;
 
+    &[data-block] {
+      width: 100%;
+
+      > .n-glow-content {
+        width: 100%;
+      }
+
+      /* A full-width glow can't grow by a part of its width without scrolling the page. What it paints outside
+         the content here (border-image outset, box-shadow, blur) takes no scrollable space */
+      > .n-glow-layer {
+        > .n-glow-halo,
+        > .n-glow-gradient {
+          inset: 0;
+          filter: blur(calc(var(--n-glow-blur) / 2));
+          mask-image: none;
+          border-image-slice: 0 fill;
+          border-image-outset: calc((var(--n-glow-size) - 1) * 0.375rem);
+        }
+
+        > .n-glow-halo {
+          border-image-source: linear-gradient(var(--n-glow-color) 0 0);
+          animation-name: n-glow-fade;
+        }
+
+        > .n-glow-gradient {
+          border-image-source: conic-gradient(
+            from var(--n-glow-angle),
+            var(--n-glow-conic)
+          );
+        }
+
+        /* These can't paint outside their box, so they reach a fixed length, fading along every side */
+        > .n-glow-aurora,
+        > .n-glow-frost {
+          inset: -1rem;
+          mask-image:
+            linear-gradient(
+              to right,
+              transparent,
+              #000 1rem calc(100% - 1rem),
+              transparent
+            ),
+            linear-gradient(
+              transparent,
+              #000 1rem calc(100% - 1rem),
+              transparent
+            );
+          mask-composite: intersect;
+        }
+
+        > .n-glow-ring[data-ring="pulse"],
+        > .n-glow-ring[data-ring="pulse"]::after {
+          animation-name: n-glow-ripple-block;
+        }
+      }
+    }
+
     &[data-shape="rounded"] {
       --n-glow-radius: 0.75rem;
     }
@@ -333,6 +390,28 @@
     to {
       scale: 1.06;
       opacity: var(--n-glow-opacity);
+    }
+  }
+
+  @keyframes n-glow-fade {
+    from {
+      opacity: calc(var(--n-glow-opacity) * 0.7);
+    }
+
+    to {
+      opacity: var(--n-glow-opacity);
+    }
+  }
+
+  @keyframes n-glow-ripple-block {
+    from {
+      box-shadow: 0 0 0 0 var(--n-glow-color);
+      opacity: 0.7;
+    }
+
+    to {
+      box-shadow: 0 0 0 0.75rem transparent;
+      opacity: 0;
     }
   }
 
