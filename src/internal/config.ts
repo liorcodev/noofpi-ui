@@ -41,3 +41,21 @@ export function buttonDefault<K extends keyof ButtonDefaults>(
 ): ButtonDefaults[K] {
   return inject(CONFIG_KEY, null)?.button?.[key];
 }
+
+/** The `glass` and `glassShadow` props of every component with the glass look, the buttons' defaults apply to all */
+export const glassProps = {
+  glass: {
+    type: Boolean,
+    default: () => buttonDefault("glass") ?? false,
+  },
+  glassShadow: {
+    type: Boolean,
+    default: () => buttonDefault("glassShadow") ?? true,
+  },
+};
+
+/** The `data-glass` of an element: none without `glass`, `"flat"` without its shadow */
+export function glassAttr(glass: boolean, glassShadow: boolean) {
+  if (!glass) return undefined;
+  return glassShadow ? "" : "flat";
+}

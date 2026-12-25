@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { inject, provide, useId, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import { defaultSize, toGlobalSize } from "../internal/config";
+import {
+  defaultSize,
+  glassAttr,
+  glassProps,
+  toGlobalSize,
+} from "../internal/config";
 import type {
   ButtonColor,
   ButtonSize,
@@ -14,6 +19,7 @@ import NButton from "./NButton.vue";
 defineOptions({ name: "NRadioGroup" });
 
 const props = defineProps({
+  ...glassProps,
   items: { type: Array as PropType<readonly ChoiceItem[]>, required: true },
   orientation: {
     type: String as PropType<ChoiceOrientation>,
@@ -66,6 +72,8 @@ const globalSize = defaultSize();
         :color="color"
         :size="size"
         :variant="model === item.value ? checkedVariant : variant"
+        :glass="glass"
+        :glass-shadow="glassShadow"
         @click="model = item.value"
       />
       <div v-else class="n-choice">
@@ -77,6 +85,7 @@ const globalSize = defaultSize();
             v-model="model"
             class="n-checkbox-input"
             type="radio"
+            :data-glass="glassAttr(glass, glassShadow)"
             :name="name ?? groupName"
             :value="item.value"
             :disabled="item.disabled"

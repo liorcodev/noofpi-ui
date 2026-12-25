@@ -157,6 +157,8 @@ export interface TitleProps {
   headingAs?: string;
   /** Font size of the heading only, a CSS length such as `"1.5rem"` or `"24px"` (`em` and `%` misalign the icon). Defaults to the size set by `size` */
   headingSize?: string;
+  /** Font size of the description only, a CSS length such as `"1rem"` or `"16px"`. Defaults to the size set by `size` */
+  descriptionSize?: string;
 }
 
 export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
@@ -266,7 +268,7 @@ export interface CarouselItem {
   description?: string;
 }
 
-export interface CarouselProps {
+export interface CarouselProps extends GlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** Index of the first visible slide, starting at `0` (`v-model`) */
@@ -1244,6 +1246,8 @@ export interface ButtonProps {
   shape?: Responsive<ButtonShape>;
   /** A glass look on top of the variant's colors: a light rim, depth, a colored shadow and a sheen on hover. `ghost` and `link` stay flat. Default: `false` */
   glass?: boolean;
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `true` */
+  glassShadow?: boolean;
   /** Full width. Responsive: `{ base: true, md: false }` */
   block?: Responsive<boolean>;
   /** Leading icon */
@@ -1261,11 +1265,22 @@ export interface ButtonProps {
 
 export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
 
-/** The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it */
+/**
+ * The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it.
+ * `glass` and `glassShadow` apply to the other controls with the glass look too
+ */
 export type ButtonDefaults = Pick<
   ButtonProps,
-  "variant" | "color" | "size" | "shape" | "glass"
+  "variant" | "color" | "size" | "shape" | "glass" | "glassShadow"
 >;
+
+/** The glass look of controls other than buttons */
+export interface GlassProps {
+  /** A light rim, depth, a background blur and a sheen on hover. Default: `button.glass` of the `NConfigProvider`, or `false` */
+  glass?: boolean;
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `button.glassShadow` of the `NConfigProvider`, or `true` */
+  glassShadow?: boolean;
+}
 
 export const HEADER_SHADOWS = [
   "none",
@@ -1450,6 +1465,10 @@ export interface InboxProps {
   showRailIcon?: ButtonIcon;
 }
 
+export const MAIN_HEIGHT_SUBTRACTS = ["none", "header"] as const;
+/** What `NMain` takes off the screen height: nothing, or the `NHeader` before it */
+export type MainHeightSubtract = (typeof MAIN_HEIGHT_SUBTRACTS)[number];
+
 export const FOOTER_BRAND_ALIGNS = ["left", "right"] as const;
 export const FOOTER_COPYRIGHT_ALIGNS = ["left", "center", "right"] as const;
 
@@ -1487,6 +1506,10 @@ export interface FooterProps {
   copyrightAlign?: FooterCopyrightAlign;
   /** Top border. Default: `true` */
   border?: boolean;
+  /** Stays at the bottom of the screen while scrolling, keeping its place in the page. Default: `false` */
+  sticky?: boolean;
+  /** Stays at the bottom of the screen, taking no space, so it covers what is behind it. Wins over `sticky`. Default: `false` */
+  fixed?: boolean;
   /** Keeps the content within `--n-footer-max-w` (`80rem`) and centers it. Default: `true` */
   container?: boolean;
   /** Element or component of the links, e.g. `NuxtLink`. Default: `"a"` */
@@ -1559,6 +1582,14 @@ export interface AuthProvider {
   icon?: ButtonIcon;
   onClick?: () => void;
   disabled?: boolean;
+}
+
+/** Extra classes for the elements inside `NAuthForm` */
+export interface AuthFormUi {
+  title?: string;
+  /** The `error` message above the submit button */
+  alert?: string;
+  submit?: string;
 }
 
 export const CHOICE_ORIENTATIONS = ["vertical", "horizontal"] as const;
@@ -1709,7 +1740,7 @@ export interface DateRange {
   end: string | null;
 }
 
-export interface CalendarProps {
+export interface CalendarProps extends GlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** A `YYYY-MM-DD` string, or a `DateRange` with `range` (`v-model`) */
@@ -1737,7 +1768,7 @@ export interface CalendarProps {
 
 export interface DatePickerProps extends Omit<
   CalendarProps,
-  "label" | "disabled"
+  "label" | "disabled" | "glass" | "glassShadow"
 > {
   /** Default: `"md"` */
   size?: InputSize;
@@ -2150,7 +2181,7 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-export interface TabsProps {
+export interface TabsProps extends GlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   items: readonly TabItem[];
@@ -2449,7 +2480,7 @@ export interface DrawerProps extends Omit<DialogProps, "placement"> {
 export const PAGINATION_SIZES = ["sm", "md", "lg"] as const;
 export type PaginationSize = (typeof PAGINATION_SIZES)[number];
 
-export interface PaginationProps {
+export interface PaginationProps extends GlassProps {
   /** Current page, starting at `1` (`v-model`) */
   modelValue?: number;
   /** Total number of items. With `pageSize` it gives the number of pages */
@@ -2565,7 +2596,7 @@ export interface TimelineProps {
 export const SWITCH_SIZES = ["sm", "md", "lg"] as const;
 export type SwitchSize = (typeof SWITCH_SIZES)[number];
 
-export interface SwitchProps {
+export interface SwitchProps extends GlassProps {
   /** On or off (`v-model`) */
   modelValue?: boolean;
   /** Text beside the switch. The default slot works too */
@@ -2648,7 +2679,7 @@ export type AccessibilityLabel =
   | "contrastInvert";
 export type AccessibilityLabels = Record<AccessibilityLabel, string>;
 
-export interface AccessibilityProps {
+export interface AccessibilityProps extends GlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** Open state of the menu (`v-model:open`) */
@@ -3361,6 +3392,8 @@ export interface FilterBarProps {
   yesLabel?: string;
   /** Default: `"No"` */
   noLabel?: string;
+  /** `NButton` props of the Filters, Sort and Views buttons, e.g. `{ glassShadow: false }` */
+  toolbarButton?: ButtonProps;
   disabled?: boolean;
 }
 

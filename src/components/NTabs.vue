@@ -9,13 +9,14 @@ import type {
   TabsTrack,
   TabsVariant,
 } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTabs" });
 
 const props = defineProps({
+  ...glassProps,
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<readonly TabItem[]>, required: true },
   orientation: {
@@ -129,7 +130,12 @@ function onKeydown(event: KeyboardEvent) {
         v-for="(item, index) in items"
         :id="tabId(index)"
         :key="String(item.value)"
-        class="n-tabs-tab"
+        class="n-tabs-tab n-glass"
+        :data-glass="
+          variant === 'pill' && item === current
+            ? glassAttr(glass, glassShadow)
+            : undefined
+        "
         type="button"
         role="tab"
         :aria-selected="item === current ? 'true' : 'false'"

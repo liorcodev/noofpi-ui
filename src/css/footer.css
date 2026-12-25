@@ -44,6 +44,19 @@
       border-top: 1px solid var(--n-footer-border);
     }
 
+    /* Below the header (40), so its mobile menu opens over the footer */
+    &[data-sticky] {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+    }
+    &[data-fixed] {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 30;
+    }
+
     .n-footer-main,
     .n-footer-bottom-inner {
       box-sizing: border-box;

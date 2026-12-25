@@ -151,9 +151,23 @@
       border-radius: var(--ui-radius, 0.5rem);
 
       &[data-selected] {
-        background-color: var(--n-tabs-pill-active-bg, var(--n-c-500));
         color: var(--n-tabs-pill-active-fg, #fff);
+      }
+
+      &[data-selected]:not([data-glass]) {
+        background-color: var(--n-tabs-pill-active-bg, var(--n-c-500));
         box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+      }
+
+      &[data-glass] {
+        --n-glass-color: var(--n-c-500);
+        --n-glass-fill: color-mix(
+          in oklab,
+          var(--n-tabs-pill-active-bg, var(--n-c-500)) 90%,
+          transparent
+        );
+        --n-glass-fill-hover: var(--n-tabs-pill-active-bg, var(--n-c-500));
+        --n-glass-ring: transparent;
       }
     }
   }

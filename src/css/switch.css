@@ -120,6 +120,46 @@
       outline-offset: 1px;
     }
 
+    &[data-glass] {
+      --n-glass-shadow: initial;
+      background-color: color-mix(
+        in oklab,
+        var(--n-switch-off) 75%,
+        transparent
+      );
+      background-image: var(--n-glass-gradient);
+      backdrop-filter: var(--n-glass-blur);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.35),
+        inset 0 -2px 4px rgb(0 0 0 / 0.12),
+        var(--n-glass-shadow, 0 1px 2px rgb(0 0 0 / 0.16));
+
+      &::before {
+        background-image: linear-gradient(180deg, #fff, #e5e5e5);
+      }
+
+      &:checked {
+        background-color: color-mix(
+          in oklab,
+          var(--n-switch-on) 90%,
+          transparent
+        );
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.45),
+          inset 0 -2px 4px rgb(0 0 0 / 0.12),
+          var(
+            --n-glass-shadow,
+            0 1px 2px rgb(0 0 0 / 0.16),
+            0 4px 10px -3px
+              color-mix(in oklab, var(--n-switch-on) 75%, transparent)
+          );
+      }
+    }
+
+    &[data-glass="flat"] {
+      --n-glass-shadow: 0 0 #0000;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       transition: none;
 

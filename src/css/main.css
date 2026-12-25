@@ -26,5 +26,28 @@
       margin-inline: auto;
       padding-inline: var(--n-main-px);
     }
+
+    &[data-full-height] {
+      /* Reset so a nested main doesn't inherit them */
+      --n-main-header-h: 0px;
+      --n-main-header-border: 0px;
+      min-height: calc(
+        100dvh - var(--n-main-header-h) - var(--n-main-header-border)
+      );
+    }
+  }
+
+  /* NHeader sets its size on itself, so a main after it reads the size from the header's attributes */
+  .n-header ~ .n-main[data-full-height="header"] {
+    --n-main-header-h: var(--n-header-h);
+  }
+  .n-header[data-size="sm"] ~ .n-main[data-full-height="header"] {
+    --n-main-header-h: var(--n-header-h-sm);
+  }
+  .n-header[data-size="lg"] ~ .n-main[data-full-height="header"] {
+    --n-main-header-h: var(--n-header-h-lg);
+  }
+  .n-header[data-border] ~ .n-main[data-full-height="header"] {
+    --n-main-header-border: 1px;
   }
 }

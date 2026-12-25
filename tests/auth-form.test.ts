@@ -128,6 +128,20 @@ describe("NAuthForm", () => {
     );
   });
 
+  it("adds the `ui` classes to the title, alert and submit button", () => {
+    const wrapper = mount(NAuthForm, {
+      props: {
+        fields: [fields[0]],
+        title: "Sign in",
+        error: "Wrong email or password",
+        ui: { title: "text-2xl", alert: "text-center", submit: "mt-5" },
+      },
+    });
+    expect(wrapper.get(".n-auth-title").classes()).toContain("text-2xl");
+    expect(wrapper.get(".n-auth-alert").classes()).toContain("text-center");
+    expect(wrapper.get("button[type=submit]").classes()).toContain("mt-5");
+  });
+
   it("renders providers, calls their handler, and shows the separator", async () => {
     const onClick = vi.fn();
     const wrapper = mount(NAuthForm, {

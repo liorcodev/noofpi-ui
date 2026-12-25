@@ -91,6 +91,8 @@
 @import "./tree.css";
 @import "./user.css";
 @import "./user-menu.css";
+/* Last, so the glass look wins over the base styles of the controls it goes on */
+@import "./glass.css";
 
 /* Iconify icons by name: `i-lucide-plus` (Lucide is bundled). Install `@iconify-json/<set>` and `i-<set>-<icon>` works too. */
 @plugin "./icons.js";

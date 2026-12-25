@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, type PropType } from "vue";
 import type { ButtonIcon } from "../types";
+import { glassProps } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NScrollToTop", inheritAttrs: false });
 
 const props = defineProps({
+  ...glassProps,
   /** Pixels scrolled before the button shows up */
   threshold: { type: Number, default: 400 },
   /** Accessible name of the button */
@@ -71,6 +73,8 @@ onBeforeUnmount(() => {
       v-if="visible"
       v-bind="$attrs"
       class="n-scroll-to-top"
+      :glass="glass"
+      :glass-shadow="glassShadow"
       :icon="icon"
       :aria-label="label"
       :title="label"

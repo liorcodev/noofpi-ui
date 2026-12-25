@@ -220,6 +220,21 @@
     & > .n-icon {
       font-size: 1.25rem;
     }
+
+    &[data-glass] {
+      border-color: transparent;
+    }
+
+    &[data-glass][aria-pressed="true"] {
+      --n-glass-color: var(--n-accessibility-active-bg);
+      --n-glass-fill: color-mix(
+        in oklab,
+        var(--n-accessibility-active-bg) 90%,
+        transparent
+      );
+      --n-glass-fill-hover: var(--n-accessibility-active-bg);
+      --n-glass-ring: transparent;
+    }
   }
 
   /* The state isn't told by color alone */

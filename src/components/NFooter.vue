@@ -33,6 +33,8 @@ const props = defineProps({
     default: "left",
   },
   border: { type: Boolean, default: true },
+  sticky: { type: Boolean, default: false },
+  fixed: { type: Boolean, default: false },
   container: { type: Boolean, default: true },
   linkAs: {
     type: [String, Object, Function] as PropType<string | object>,
@@ -87,6 +89,8 @@ function buttonAttrs({ to, ...button }: FooterButton) {
     :data-copyright-align="copyrightAlign"
     :data-border="border ? '' : undefined"
     :data-container="container ? '' : undefined"
+    :data-sticky="sticky && !fixed ? '' : undefined"
+    :data-fixed="fixed ? '' : undefined"
   >
     <div v-if="hasMain()" class="n-footer-main">
       <div v-if="hasBrand()" class="n-footer-brand-block">

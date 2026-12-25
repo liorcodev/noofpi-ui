@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type { ButtonColor, PaginationSize } from "../types";
 import NIcon from "./NIcon.vue";
@@ -7,6 +7,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NPagination" });
 
 const props = defineProps({
+  ...glassProps,
   total: { type: Number, default: 0 },
   pageSize: { type: Number, default: 10 },
   /** Pages shown on each side of the current one */
@@ -109,7 +110,8 @@ const atEnd = computed(() => props.disabled || page.value >= count.value);
     <ul class="n-pagination-list">
       <li v-if="showEdges">
         <button
-          class="n-pagination-item"
+          class="n-pagination-item n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           type="button"
           :aria-label="firstLabel"
           :disabled="atStart"
@@ -120,7 +122,8 @@ const atEnd = computed(() => props.disabled || page.value >= count.value);
       </li>
       <li>
         <button
-          class="n-pagination-item"
+          class="n-pagination-item n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           type="button"
           :aria-label="prevLabel"
           :disabled="atStart"
@@ -142,7 +145,8 @@ const atEnd = computed(() => props.disabled || page.value >= count.value);
         </span>
         <button
           v-else
-          class="n-pagination-item"
+          class="n-pagination-item n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           type="button"
           :aria-label="pageLabel(entry.page)"
           :aria-current="entry.page === page ? 'page' : undefined"
@@ -155,7 +159,8 @@ const atEnd = computed(() => props.disabled || page.value >= count.value);
       </li>
       <li>
         <button
-          class="n-pagination-item"
+          class="n-pagination-item n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           type="button"
           :aria-label="nextLabel"
           :disabled="atEnd"
@@ -166,7 +171,8 @@ const atEnd = computed(() => props.disabled || page.value >= count.value);
       </li>
       <li v-if="showEdges">
         <button
-          class="n-pagination-item"
+          class="n-pagination-item n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           type="button"
           :aria-label="lastLabel"
           :disabled="atEnd"

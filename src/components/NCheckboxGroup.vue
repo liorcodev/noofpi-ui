@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, provide, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import { toGlobalSize } from "../internal/config";
+import { glassProps, toGlobalSize } from "../internal/config";
 import type {
   ButtonColor,
   ButtonSize,
@@ -15,6 +15,7 @@ import NCheckbox from "./NCheckbox.vue";
 defineOptions({ name: "NCheckboxGroup" });
 
 defineProps({
+  ...glassProps,
   items: { type: Array as PropType<readonly ChoiceItem[]>, required: true },
   orientation: {
     type: String as PropType<ChoiceOrientation>,
@@ -63,10 +64,14 @@ provide(FIELD_KEY, null);
         :size="size"
         :variant="variant"
         :checked-variant="checkedVariant"
+        :glass="glass"
+        :glass-shadow="glassShadow"
       />
       <div v-else class="n-choice">
         <NCheckbox
           v-model="model"
+          :glass="glass"
+          :glass-shadow="glassShadow"
           :value="item.value"
           :name="name"
           :color="color"

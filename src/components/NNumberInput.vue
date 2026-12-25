@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, inject, ref, useAttrs, watch, type PropType } from "vue";
 import type { InputSize } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import { FIELD_KEY } from "../internal/form-context";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NNumberInput", inheritAttrs: false });
 
 const props = defineProps({
+  ...glassProps,
   size: { type: String as PropType<InputSize>, default: defaultSize },
   min: { type: Number, default: undefined },
   max: { type: Number, default: undefined },
@@ -120,7 +121,8 @@ const isInvalid = computed(() => props.invalid || field?.invalid.value);
   >
     <button
       type="button"
-      class="n-number-button"
+      class="n-number-button n-glass"
+      :data-glass="glassAttr(glass, glassShadow)"
       tabindex="-1"
       :aria-label="decrementLabel"
       :disabled="disabled || atMin"
@@ -149,7 +151,8 @@ const isInvalid = computed(() => props.invalid || field?.invalid.value);
     />
     <button
       type="button"
-      class="n-number-button"
+      class="n-number-button n-glass"
+      :data-glass="glassAttr(glass, glassShadow)"
       tabindex="-1"
       :aria-label="incrementLabel"
       :disabled="disabled || atMax"

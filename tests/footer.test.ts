@@ -33,6 +33,15 @@ describe("NFooter", () => {
     expect(wrapper.find(".n-footer-bottom a").exists()).toBe(false);
   });
 
+  it("marks itself sticky or fixed, and `fixed` wins", async () => {
+    const wrapper = mount(NFooter, { props: { sticky: true } });
+    expect(wrapper.attributes("data-sticky")).toBeDefined();
+    expect(wrapper.attributes("data-fixed")).toBeUndefined();
+    await wrapper.setProps({ fixed: true });
+    expect(wrapper.attributes("data-fixed")).toBeDefined();
+    expect(wrapper.attributes("data-sticky")).toBeUndefined();
+  });
+
   it("renders only the sections that have content and maps the options", () => {
     const wrapper = mount(NFooter, {
       props: {

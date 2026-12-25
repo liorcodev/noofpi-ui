@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { buttonDefault, defaultSize } from "../internal/config";
+import {
+  buttonDefault,
+  defaultSize,
+  glassAttr,
+  glassProps,
+} from "../internal/config";
 import {
   computed,
   onMounted,
@@ -51,10 +56,8 @@ const props = defineProps({
     type: [String, Object] as PropType<Responsive<ButtonShape>>,
     default: () => buttonDefault("shape") ?? "rounded",
   },
-  glass: {
-    type: Boolean,
-    default: () => buttonDefault("glass") ?? false,
-  },
+  glass: glassProps.glass,
+  glassShadow: glassProps.glassShadow,
   block: {
     type: [Boolean, Object] as PropType<Responsive<boolean>>,
     default: false,
@@ -144,7 +147,7 @@ const classes = computed(() => [
       :aria-busy="loading ? 'true' : undefined"
       :data-variant="variant"
       :data-color="color"
-      :data-glass="glass ? '' : undefined"
+      :data-glass="glassAttr(glass, glassShadow)"
       :data-icon-only="iconOnly() ? '' : undefined"
       :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
       :data-loading="loading ? '' : undefined"

@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import { h } from "vue";
 import {
+  NAccessibility,
   NAccordion,
   NAlert,
   NBadge,
@@ -10,6 +11,10 @@ import {
   NCheckbox,
   NCheckboxGroup,
   NConfigProvider,
+  NNumberInput,
+  NPagination,
+  NScrollToTop,
+  NSwitch,
   NFileUpload,
   NFooter,
   NFormField,
@@ -227,6 +232,61 @@ describe("NConfigProvider", () => {
     expect(button.attributes("data-glass")).toBe("");
     expect(button.attributes("data-color")).toBe("info");
     expect(button.classes()).toContain("n-size-sm");
+  });
+
+  it("gives the other controls the buttons' `glass` and `glassShadow`, unless they set their own", () => {
+    const items = [
+      { label: "A", value: "a" },
+      { label: "B", value: "b" },
+    ];
+    const wrapper = mount(NConfigProvider, {
+      props: { button: { glass: true, glassShadow: false } },
+      slots: {
+        default: () => [
+          h(NButton, { label: "A" }),
+          h(NSwitch),
+          h(NCheckboxGroup, { items }),
+          h(NRadioGroup, { items }),
+          h(NPagination, { total: 30 }),
+          h(NCalendar),
+          h(NNumberInput),
+          h(NCarousel, { items: [{}, {}] }),
+          h(NAccessibility, { open: true, storageKey: false }),
+          h(NScrollToTop, { threshold: -1 }),
+          h(NTabs, { items, variant: "pill" }),
+          h(NTabs, { items }),
+          h(NSwitch, { class: "own", glassShadow: true }),
+          h(NSwitch, { class: "off", glass: false }),
+        ],
+      },
+    });
+    const glassOf = (selector: string) =>
+      wrapper.findAll(selector).map((el) => el.attributes("data-glass"));
+
+    for (const selector of [
+      ".n-button:not(.n-accessibility *)",
+      ".n-switch:not(.own, .off) input",
+      ".n-checkbox-input",
+      ".n-pagination-item",
+      ".n-calendar-nav",
+      ".n-number-button",
+      ".n-carousel-arrow",
+      ".n-accessibility-trigger",
+      ".n-accessibility-option",
+    ]) {
+      const values = glassOf(selector);
+      expect(values.length, selector).toBeGreaterThan(0);
+      expect(new Set(values), selector).toEqual(new Set(["flat"]));
+    }
+    expect(glassOf(".own input")).toEqual([""]);
+    expect(glassOf(".off input")).toEqual([undefined]);
+    // Only the selected tab of a `pill` list
+    expect(glassOf(".n-tabs-tab")).toEqual([
+      "flat",
+      undefined,
+      undefined,
+      undefined,
+    ]);
   });
 
   it("falls back to md without a size, and inherits from an outer provider", () => {

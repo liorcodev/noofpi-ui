@@ -2,11 +2,12 @@
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, ComponentSize } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 
 defineOptions({ name: "NCheckbox", inheritAttrs: false });
 
 defineProps({
+  ...glassProps,
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   label: { type: String, default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
@@ -37,6 +38,7 @@ const inputAttrs = computed(() => {
       v-model="model"
       class="n-checkbox-input"
       type="checkbox"
+      :data-glass="glassAttr(glass, glassShadow)"
       :id="(attrs.id as string | undefined) ?? field?.id"
       :aria-invalid="invalid || field?.invalid.value ? 'true' : undefined"
       :aria-describedby="field?.describedBy.value"

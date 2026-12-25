@@ -33,7 +33,6 @@ const sortOptions = [
 ];
 
 type Bar = VueWrapper<InstanceType<typeof NFilterBar>>;
-
 // Applies what the bar emits, like `v-model` does
 function mountBar(props: Record<string, unknown> = {}): Bar {
   const wrapper: Bar = mount(NFilterBar, {
@@ -69,6 +68,26 @@ afterEach(() => {
 });
 
 describe("NFilterBar", () => {
+  it("passes `toolbarButton` to the Filters, Sort and Views buttons, not to the popover ones", async () => {
+    const wrapper = mountBar({
+      sortOptions,
+      views: [{ id: 1, label: "Mine", value: {} }],
+      toolbarButton: { glass: true, glassShadow: false },
+    });
+    const toolbar = wrapper.findAll(".n-filter-bar-row .n-button");
+    expect(toolbar.map((b) => b.attributes("data-glass"))).toEqual([
+      "flat",
+      "flat",
+      "flat",
+    ]);
+
+    await wrapper.get(".n-filter-bar-filters").trigger("click");
+    const footer = panel().querySelectorAll(".n-filter-bar-footer .n-button");
+    expect(footer).toHaveLength(2);
+    for (const button of footer)
+      expect(button.hasAttribute("data-glass")).toBe(false);
+    wrapper.unmount();
+  });
   it("debounces the search, and applies it at once on Enter and when cleared", async () => {
     vi.useFakeTimers();
     const wrapper = mountBar({ debounce: 300 });

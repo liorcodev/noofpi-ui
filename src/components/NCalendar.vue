@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type PropType } from "vue";
 import type { ButtonColor, ComponentSize, DateRange } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import {
   addDays,
   addMonths,
@@ -16,6 +16,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NCalendar" });
 
 const props = defineProps({
+  ...glassProps,
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   /** Accent of the selected dates, today and the focus ring */
   color: { type: String as PropType<ButtonColor>, default: "primary" },
@@ -219,7 +220,8 @@ function onKeydown(event: KeyboardEvent) {
   >
     <div class="n-calendar-header">
       <button
-        class="n-calendar-nav"
+        class="n-calendar-nav n-glass"
+        :data-glass="glassAttr(glass, glassShadow)"
         type="button"
         :aria-label="prevLabel"
         :disabled="disabled || !canGoPrev"
@@ -229,7 +231,8 @@ function onKeydown(event: KeyboardEvent) {
       </button>
       <div class="n-calendar-title" aria-live="polite">{{ title }}</div>
       <button
-        class="n-calendar-nav"
+        class="n-calendar-nav n-glass"
+        :data-glass="glassAttr(glass, glassShadow)"
         type="button"
         :aria-label="nextLabel"
         :disabled="disabled || !canGoNext"

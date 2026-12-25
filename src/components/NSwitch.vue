@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, SwitchSize } from "../types";
@@ -7,6 +7,7 @@ import type { ButtonColor, SwitchSize } from "../types";
 defineOptions({ name: "NSwitch", inheritAttrs: false });
 
 defineProps({
+  ...glassProps,
   label: { type: String, default: undefined },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   size: { type: String as PropType<SwitchSize>, default: defaultSize },
@@ -38,6 +39,7 @@ const inputAttrs = computed(() => {
       class="n-switch-input"
       type="checkbox"
       role="switch"
+      :data-glass="glassAttr(glass, glassShadow)"
       :id="(attrs.id as string | undefined) ?? field?.id"
       :aria-invalid="invalid || field?.invalid.value ? 'true' : undefined"
       :aria-describedby="field?.describedBy.value"

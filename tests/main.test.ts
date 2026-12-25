@@ -14,6 +14,15 @@ describe("NMain", () => {
     expect(wrapper.find("p").text()).toBe("Hello");
   });
 
+  it("marks what `fullHeightSubtract` takes off the screen height", async () => {
+    const wrapper = mount(NMain);
+    expect(wrapper.attributes("data-full-height")).toBeUndefined();
+    await wrapper.setProps({ fullHeightSubtract: "none" });
+    expect(wrapper.attributes("data-full-height")).toBe("none");
+    await wrapper.setProps({ fullHeightSubtract: "header" });
+    expect(wrapper.attributes("data-full-height")).toBe("header");
+  });
+
   it("drops the container with container=false", () => {
     const wrapper = mount(NMain, { props: { container: false } });
     expect(wrapper.attributes("data-container")).toBeUndefined();

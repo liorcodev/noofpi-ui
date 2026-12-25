@@ -47,6 +47,16 @@ describe("NTitle", () => {
     expect(style()).not.toContain("--n-title-heading-fs");
   });
 
+  it("overrides only the description font size", async () => {
+    const wrapper = mount(NTitle, {
+      props: { title: "Notes", description: "Details" },
+    });
+    const style = () => wrapper.attributes("style") ?? "";
+    await wrapper.setProps({ descriptionSize: "1rem" });
+    expect(style()).toContain("--n-title-description-fs: 1rem");
+    expect(style()).not.toContain("--n-title-heading-fs");
+  });
+
   it("puts the icon in a tile for every variant but plain", () => {
     const variant = (value?: "soft" | "solid" | "outline") =>
       mount(NTitle, {

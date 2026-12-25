@@ -170,6 +170,21 @@
     &:dir(rtl) .n-icon {
       transform: scaleX(-1);
     }
+
+    /* Arrows sit on the slides, so the glass keeps their own light or dark backdrop */
+    &[data-glass] {
+      --n-glass-fill: color-mix(
+        in oklab,
+        var(--n-carousel-arrow-bg) 60%,
+        transparent
+      );
+      --n-glass-fill-hover: color-mix(
+        in oklab,
+        var(--n-carousel-arrow-bg) 80%,
+        transparent
+      );
+      --n-glass-ring: rgb(255 255 255 / 0.25);
+    }
   }
 
   .n-carousel-footer {

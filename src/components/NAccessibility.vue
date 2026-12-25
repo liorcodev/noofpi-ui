@@ -19,7 +19,7 @@ import {
   type AccessibilityToggle,
   type ComponentSize,
 } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import {
   ACCESSIBILITY_LABELS,
   applyAccessibilitySettings,
@@ -34,6 +34,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NAccessibility", inheritAttrs: false });
 
 const props = defineProps({
+  ...glassProps,
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   features: {
     type: Array as PropType<AccessibilityFeature[]>,
@@ -237,6 +238,8 @@ onBeforeUnmount(() => {
       <NButton
         v-bind="$attrs"
         class="n-accessibility-trigger"
+        :glass="glass"
+        :glass-shadow="glassShadow"
         shape="circle"
         size="lg"
         icon="i-lucide-accessibility"
@@ -322,7 +325,8 @@ onBeforeUnmount(() => {
                   v-for="option in CONTRASTS"
                   :key="option.value"
                   type="button"
-                  class="n-accessibility-option"
+                  class="n-accessibility-option n-glass"
+                  :data-glass="glassAttr(glass, glassShadow)"
                   :aria-pressed="
                     settings.contrast === option.value ? 'true' : 'false'
                   "
@@ -346,7 +350,8 @@ onBeforeUnmount(() => {
                 v-for="toggle in toggles"
                 :key="toggle"
                 type="button"
-                class="n-accessibility-option"
+                class="n-accessibility-option n-glass"
+                :data-glass="glassAttr(glass, glassShadow)"
                 :aria-pressed="settings[toggle] ? 'true' : 'false'"
                 @click="update({ [toggle]: !settings[toggle] })"
               >

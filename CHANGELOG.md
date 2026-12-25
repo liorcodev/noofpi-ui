@@ -2,6 +2,25 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.25.0] - 2026-12-25
+
+### Added
+
+- `fullHeightSubtract` on `NMain` makes it at least as tall as the screen: `"none"` the full height, `"header"` less the `NHeader` before it, following the header's size and border, e.g. `full-height-subtract="header"`.
+- `sticky` and `fixed` on `NFooter` keep it at the bottom of the screen. A sticky footer keeps its place in the page; a fixed one takes no space and covers what is behind it.
+- `descriptionSize` on `NTitle` sets the description's font size without changing its heading, e.g. `description-size="1rem"`.
+- `ui` on `NAuthForm` adds classes to its `title`, `alert` and `submit` button, e.g. `:ui="{ title: 'text-2xl', alert: 'text-center', submit: 'mt-5' }"`.
+- `glassShadow` next to `glass`, also in the `button` of `NConfigProvider`. `false` removes the drop shadow and the glow of the glass look and keeps the rim, blur and gradient.
+- The glass look, with `glass` and `glassShadow` props, on `NSwitch`, `NRadioGroup`, `NCheckbox`, `NCheckboxGroup`, `NPagination`, `NAccessibility` (trigger and option buttons), the arrows of `NCarousel`, the month arrows of `NCalendar`, the buttons of `NNumberInput` and the selected tab of `pill` `NTabs`.
+- `glass` and `glassShadow` props on `NScrollToTop`.
+- `toolbarButton` on `NFilterBar` sets `NButton` props of the Filters, Sort and Views buttons, e.g. `:toolbar-button="{ glassShadow: false }"`. The buttons inside the popovers are not affected.
+
+### Changed
+
+- The `button.glass` and `button.glassShadow` of an `NConfigProvider` apply to every component with the glass look, not only to buttons. With `button.glass` on, switches, radios, checkboxes and the other controls listed above turn glass too.
+
 ## [1.24.0] - 2026-12-25
 
 ### Added

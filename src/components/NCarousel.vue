@@ -8,12 +8,13 @@ import {
   type PropType,
 } from "vue";
 import type { ButtonColor, CarouselItem, ComponentSize } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, glassAttr, glassProps } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCarousel" });
 
 const props = defineProps({
+  ...glassProps,
   size: { type: String as PropType<ComponentSize>, default: defaultSize },
   items: { type: Array as PropType<CarouselItem[]>, default: () => [] },
   perView: { type: Number, default: 1 },
@@ -270,7 +271,8 @@ const style = computed(() => ({
       </div>
       <template v-if="arrows && scrollable">
         <button
-          class="n-carousel-arrow"
+          class="n-carousel-arrow n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           data-direction="prev"
           type="button"
           :aria-label="prevLabel"
@@ -280,7 +282,8 @@ const style = computed(() => ({
           <NIcon name="i-lucide-chevron-left" />
         </button>
         <button
-          class="n-carousel-arrow"
+          class="n-carousel-arrow n-glass"
+          :data-glass="glassAttr(glass, glassShadow)"
           data-direction="next"
           type="button"
           :aria-label="nextLabel"

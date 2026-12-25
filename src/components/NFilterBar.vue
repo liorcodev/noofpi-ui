@@ -10,6 +10,7 @@ import {
 import FilterBarEditor from "../internal/FilterBarEditor.vue";
 import type {
   ButtonColor,
+  ButtonProps,
   ComponentSize,
   DateRange,
   FilterBarFilter,
@@ -76,6 +77,11 @@ const props = defineProps({
   saveViewLabel: { type: String, default: "Save current view" },
   yesLabel: { type: String, default: "Yes" },
   noLabel: { type: String, default: "No" },
+  /** `NButton` props of the Filters, Sort and Views buttons, e.g. `{ glassShadow: false }` */
+  toolbarButton: {
+    type: Object as PropType<ButtonProps>,
+    default: undefined,
+  },
   disabled: { type: Boolean, default: false },
 });
 
@@ -416,6 +422,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
           icon="i-lucide-list-filter"
           :label="filtersLabel"
           :disabled="disabled"
+          v-bind="toolbarButton"
         >
           <template #trailing>
             <span v-if="active.length" class="n-filter-bar-count">
@@ -497,6 +504,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
           "
           :label="sortedBy ? `${sortLabel}: ${sortedBy.label}` : sortLabel"
           :disabled="disabled"
+          v-bind="toolbarButton"
         />
       </NMenu>
 
@@ -514,6 +522,7 @@ const hasViews = computed(() => props.views.length > 0 || props.saveable);
           icon="i-lucide-bookmark"
           :label="currentView?.label ?? viewsLabel"
           :disabled="disabled"
+          v-bind="toolbarButton"
         />
       </NMenu>
 

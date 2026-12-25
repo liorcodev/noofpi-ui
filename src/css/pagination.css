@@ -106,6 +106,17 @@
     &[data-active]:disabled {
       cursor: default;
     }
+
+    &[data-active][data-glass] {
+      --n-glass-color: var(--n-c-500);
+      --n-glass-fill: color-mix(
+        in oklab,
+        var(--n-pagination-active-bg) 90%,
+        transparent
+      );
+      --n-glass-fill-hover: var(--n-pagination-active-bg);
+      --n-glass-ring: transparent;
+    }
   }
 
   [dir="rtl"] .n-pagination .n-icon {

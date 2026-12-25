@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch, type PropType } from "vue";
 import type {
   AuthField,
+  AuthFormUi,
   AuthProvider,
   ButtonIcon,
   ComponentSize,
@@ -34,6 +35,8 @@ const props = defineProps({
   /** Text between the providers and the fields */
   separator: { type: String, default: "or" },
   submitLabel: { type: String, default: "Continue" },
+  /** Extra classes for the inner elements: `{ title: "text-2xl", alert: "text-center", submit: "mt-5" }` */
+  ui: { type: Object as PropType<AuthFormUi>, default: undefined },
   /** Accessible name of the button that shows a `revealable` password */
   showPasswordLabel: { type: String, default: "Show password" },
   /** Accessible name of the button that hides a `revealable` password */
@@ -112,7 +115,9 @@ watch(
       >
         <slot name="header">
           <NIcon v-if="icon" :name="icon" class="n-auth-icon" />
-          <h2 v-if="title" class="n-auth-title">{{ title }}</h2>
+          <h2 v-if="title" class="n-auth-title" :class="ui?.title">
+            {{ title }}
+          </h2>
           <p v-if="description" class="n-auth-description">{{ description }}</p>
         </slot>
       </div>
@@ -190,12 +195,18 @@ watch(
         </template>
       </NFormField>
 
-      <p v-if="error || failure" class="n-auth-alert" role="alert">
+      <p
+        v-if="error || failure"
+        class="n-auth-alert"
+        :class="ui?.alert"
+        role="alert"
+      >
         {{ error || failure }}
       </p>
 
       <NButton
         type="submit"
+        :class="ui?.submit"
         :size="size"
         block
         :label="submitLabel"
