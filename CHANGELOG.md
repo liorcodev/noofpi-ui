@@ -7,7 +7,6 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 ### Added
 
 - `NNotice`, a window in the center of the screen with an icon, a title, a message and buttons (`actions` or the `#actions` slot). `Escape` and a click outside don't close it. `closing="auto"` closes it after `delay` seconds and emits `timeout`; `close` adds a close button, which emits `close`. `iconSize` sets the size of its icon.
-- A `/notice` page in the playground to try `NNotice`.
 - `iconSize` on `NEmptyState` sets the size of its icon, in pixels or as a CSS size, and the box around it follows, e.g. `icon-size="3rem"`.
 - `description` in the `ui` of `NAuthForm` adds classes to its description, e.g. `:ui="{ description: 'text-base' }"`.
 - `fill` on `NFlex` makes it take the `min-height` of its parent, so it can center its content in it, e.g. in an `NMain` with `full-height-subtract="header"`.
