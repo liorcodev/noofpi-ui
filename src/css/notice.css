@@ -31,6 +31,26 @@
     }
   }
 
+  /* The header holds only the close button: out of the flow, it takes no height */
+  .n-dialog-panel:has(.n-notice) {
+    position: relative;
+
+    & > .n-dialog-header {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+      padding: 0.75rem;
+    }
+  }
+
+  /* Without an icon, the text starts beside the close button */
+  .n-dialog-header
+    + .n-dialog-body
+    > .n-notice
+    > :first-child:not(.n-notice-media) {
+    padding-inline: 1.5rem;
+  }
+
   .n-notice-media {
     display: grid;
     /* The box keeps its proportion to the icon: 4rem around 1.75rem */
