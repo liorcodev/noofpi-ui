@@ -45,6 +45,7 @@ const props = defineProps({
     default: undefined,
   },
   inline: { type: Boolean, default: false },
+  fill: { type: Boolean, default: false },
 });
 
 // Each value is an `n-flex-*` or `n-layout-*` class from noofpi-ui's CSS, which lists them
@@ -78,6 +79,7 @@ const style = computed(() => layoutStyle(props));
     :class="classes"
     :style="style"
     :data-inline="inline || undefined"
+    :data-fill="fill || undefined"
   >
     <slot />
   </component>

@@ -35,6 +35,11 @@ const props = defineProps({
   /** Text between the providers and the fields */
   separator: { type: String, default: "or" },
   submitLabel: { type: String, default: "Continue" },
+  /** Icon before the label of the submit button, e.g. `"i-lucide-log-in"` */
+  submitIcon: {
+    type: [String, Object, Function] as PropType<ButtonIcon>,
+    default: undefined,
+  },
   /** Extra classes for the inner elements: `{ title: "text-2xl", alert: "text-center", submit: "mt-5" }` */
   ui: { type: Object as PropType<AuthFormUi>, default: undefined },
   /** Accessible name of the button that shows a `revealable` password */
@@ -118,7 +123,13 @@ watch(
           <h2 v-if="title" class="n-auth-title" :class="ui?.title">
             {{ title }}
           </h2>
-          <p v-if="description" class="n-auth-description">{{ description }}</p>
+          <p
+            v-if="description"
+            class="n-auth-description"
+            :class="ui?.description"
+          >
+            {{ description }}
+          </p>
         </slot>
       </div>
 
@@ -209,6 +220,7 @@ watch(
         :class="ui?.submit"
         :size="size"
         block
+        :icon="submitIcon"
         :label="submitLabel"
         :loading="loading || submitting"
       />

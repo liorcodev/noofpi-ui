@@ -2,7 +2,24 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.26.0] - 2026-12-26
+
+### Added
+
+- `NNotice`, a window in the center of the screen with an icon, a title, a message and buttons (`actions` or the `#actions` slot). `Escape` and a click outside don't close it. `closing="auto"` closes it after `delay` seconds and emits `timeout`; `close` adds a close button, which emits `close`. `iconSize` sets the size of its icon.
+- A `/notice` page in the playground to try `NNotice`.
+- `iconSize` on `NEmptyState` sets the size of its icon, in pixels or as a CSS size, and the box around it follows, e.g. `icon-size="3rem"`.
+- `description` in the `ui` of `NAuthForm` adds classes to its description, e.g. `:ui="{ description: 'text-base' }"`.
+- `fill` on `NFlex` makes it take the `min-height` of its parent, so it can center its content in it, e.g. in an `NMain` with `full-height-subtract="header"`.
+- `submitIcon` on `NAuthForm` adds an icon before the label of its submit button, e.g. `submit-icon="i-lucide-log-in"`.
+
+### Changed
+
+- TypeScript stays on `~6.0.3`, as `vue-tsc` can't run on TypeScript 7.1.
+
+### Fixed
+
+- The icon of `NEmptyState` followed the text size instead of its `1.75rem`, leaving it small in its box.
 
 ## [1.25.0] - 2026-12-25
 

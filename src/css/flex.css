@@ -32,5 +32,9 @@
     &[data-inline] {
       display: inline-flex;
     }
+
+    &[data-fill] {
+      min-height: inherit;
+    }
   }
 }

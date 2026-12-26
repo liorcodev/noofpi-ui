@@ -95,6 +95,15 @@ describe("NAuthForm", () => {
     expect(wrapper.find(".n-auth-footer").text()).toBe("Forgot?");
   });
 
+  it("shows `submitIcon` in the submit button", () => {
+    const wrapper = mount(NAuthForm, {
+      props: { fields: [fields[0]], submitIcon: "i-lucide-log-in" },
+    });
+    expect(wrapper.find("button[type=submit] .i-lucide-log-in").exists()).toBe(
+      true,
+    );
+  });
+
   it("validates with the schema and emits the parsed values", async () => {
     const wrapper = mount(NAuthForm, {
       props: { fields: [...fields], schema: loginSchema },
@@ -128,16 +137,23 @@ describe("NAuthForm", () => {
     );
   });
 
-  it("adds the `ui` classes to the title, alert and submit button", () => {
+  it("adds the `ui` classes to the title, description, alert and submit button", () => {
     const wrapper = mount(NAuthForm, {
       props: {
         fields: [fields[0]],
         title: "Sign in",
+        description: "Sign in to your account",
         error: "Wrong email or password",
-        ui: { title: "text-2xl", alert: "text-center", submit: "mt-5" },
+        ui: {
+          title: "text-2xl",
+          description: "text-lg",
+          alert: "text-center",
+          submit: "mt-5",
+        },
       },
     });
     expect(wrapper.get(".n-auth-title").classes()).toContain("text-2xl");
+    expect(wrapper.get(".n-auth-description").classes()).toContain("text-lg");
     expect(wrapper.get(".n-auth-alert").classes()).toContain("text-center");
     expect(wrapper.get("button[type=submit]").classes()).toContain("mt-5");
   });

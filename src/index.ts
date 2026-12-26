@@ -59,6 +59,7 @@ export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue
 export { default as NMain } from "./components/NMain.vue";
 export { default as NMarquee } from "./components/NMarquee.vue";
 export { default as NMenu } from "./components/NMenu.vue";
+export { default as NNotice } from "./components/NNotice.vue";
 export { default as NNumberInput } from "./components/NNumberInput.vue";
 export { default as NOverflowList } from "./components/NOverflowList.vue";
 export { default as NPageHeader } from "./components/NPageHeader.vue";
@@ -177,6 +178,7 @@ export {
   MARQUEE_ORIENTATIONS,
   MARQUEE_SIZES,
   MENU_PLACEMENTS,
+  NOTICE_CLOSINGS,
   PAGE_HEADER_SIZES,
   PAGINATION_SIZES,
   POPOVER_PLACEMENTS,
@@ -400,6 +402,8 @@ export type {
   MenuPlacement,
   MenuProps,
   NoofpiFormLike,
+  NoticeClosing,
+  NoticeProps,
   OverflowListProps,
   PageHeaderProps,
   PageHeaderSize,

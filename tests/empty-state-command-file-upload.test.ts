@@ -27,6 +27,17 @@ describe("NEmptyState", () => {
     await action.trigger("click");
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  it("takes iconSize in pixels or as a CSS size", async () => {
+    const wrapper = mount(NEmptyState, { props: { iconSize: 48 } });
+    const size = () =>
+      (wrapper.element as HTMLElement).style.getPropertyValue(
+        "--n-empty-icon-size",
+      );
+    expect(size()).toBe("48px");
+    await wrapper.setProps({ iconSize: "3rem" });
+    expect(size()).toBe("3rem");
+  });
 });
 
 describe("NCommandPalette", () => {

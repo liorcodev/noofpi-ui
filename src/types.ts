@@ -716,6 +716,8 @@ export interface EmptyStateProps {
   description?: string;
   /** Leading illustration icon */
   icon?: ButtonIcon;
+  /** Size of the icon, in pixels or as a CSS size (`"3rem"`); the box around it follows. Default: `"1.75rem"` */
+  iconSize?: number | string;
   /** Accent color. Default: `"primary"` */
   color?: ButtonColor;
   /** Default: `"md"` */
@@ -1587,6 +1589,7 @@ export interface AuthProvider {
 /** Extra classes for the elements inside `NAuthForm` */
 export interface AuthFormUi {
   title?: string;
+  description?: string;
   /** The `error` message above the submit button */
   alert?: string;
   submit?: string;
@@ -2013,6 +2016,8 @@ export interface FlexProps {
   wrap?: Responsive<boolean | "reverse">;
   /** Behaves like text in a line (`inline-flex`). Default: `false` */
   inline?: boolean;
+  /** Takes the `min-height` of its parent, e.g. of an `NMain` with `fullHeightSubtract`, so it can center its content in it. Default: `false` */
+  fill?: boolean;
 }
 
 export interface GridProps {
@@ -2468,6 +2473,30 @@ export interface ConfirmProps {
   closeOnConfirm?: boolean;
   /** Where the dialog is rendered (a selector or an element), or `false` to render in place. Default: `"body"` */
   to?: string | HTMLElement | false;
+  /** Open state (`v-model:open`) */
+  open?: boolean;
+}
+
+export const NOTICE_CLOSINGS = ["manual", "auto"] as const;
+export type NoticeClosing = (typeof NOTICE_CLOSINGS)[number];
+
+export interface NoticeProps {
+  title?: string;
+  description?: string;
+  /** Default: `"i-lucide-circle-check"` */
+  icon?: ButtonIcon;
+  /** Size of the icon, in pixels or as a CSS size (`"3rem"`); the box around it follows. Default: `"1.75rem"` */
+  iconSize?: number | string;
+  /** Accent color of the icon and the buttons. Default: `"success"` */
+  color?: ButtonColor;
+  /** `"auto"` closes the window after `delay` and emits `timeout`. `Escape` and a click outside never close it. Default: `"manual"` */
+  closing?: NoticeClosing;
+  /** Seconds before `closing="auto"` closes the window. Default: `5` */
+  delay?: number;
+  /** Shows a close button, which emits `close`. Default: `false` */
+  close?: boolean;
+  /** Buttons of the window. Each one runs its `onClick` and closes it */
+  actions?: EmptyStateAction[];
   /** Open state (`v-model:open`) */
   open?: boolean;
 }

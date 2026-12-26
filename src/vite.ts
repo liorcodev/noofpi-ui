@@ -74,6 +74,7 @@ export const COMPONENTS = [
   "NMain",
   "NMarquee",
   "NMenu",
+  "NNotice",
   "NNumberInput",
   "NOverflowList",
   "NPageHeader",

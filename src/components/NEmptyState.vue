@@ -24,6 +24,7 @@ const props = defineProps({
     default: undefined,
   },
   color: { type: String as PropType<ButtonColor>, default: "primary" },
+  iconSize: { type: [Number, String], default: undefined },
   size: {
     type: String as PropType<EmptyStateProps["size"]>,
     default: defaultSize,
@@ -45,6 +46,10 @@ const hasActions = () =>
     class="n-empty-state"
     :data-color="color"
     :data-size="size"
+    :style="{
+      '--n-empty-icon-size':
+        typeof iconSize === 'number' ? `${iconSize}px` : iconSize,
+    }"
   >
     <div v-if="icon || $slots.media" class="n-empty-state-media">
       <slot name="media">

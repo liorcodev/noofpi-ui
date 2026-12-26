@@ -21,6 +21,7 @@
 @layer components {
   .n-empty-state {
     --n-empty-accent: var(--ui-primary-500);
+    --n-empty-icon-size: 1.75rem;
 
     box-sizing: border-box;
     display: flex;
@@ -63,13 +64,14 @@
 
   .n-empty-state-media {
     display: grid;
-    width: 4rem;
-    height: 4rem;
+    /* The box keeps its proportion to the icon: 4rem around 1.75rem */
+    width: calc(var(--n-empty-icon-size) * 16 / 7);
+    height: calc(var(--n-empty-icon-size) * 16 / 7);
     margin-bottom: 1.25rem;
     place-items: center;
     border: 1px solid
       color-mix(in oklab, var(--n-empty-accent) 18%, transparent);
-    border-radius: 1.25rem;
+    border-radius: calc(var(--n-empty-icon-size) * 5 / 7);
     background: color-mix(
       in oklab,
       var(--n-empty-accent) 10%,
@@ -80,9 +82,10 @@
       color-mix(in oklab, var(--n-empty-accent) 45%, transparent);
   }
 
-  .n-empty-state-icon {
-    width: 1.75rem;
-    height: 1.75rem;
+  /* Two classes, to win over the `1em` of `.n-icon` */
+  .n-icon.n-empty-state-icon {
+    width: var(--n-empty-icon-size);
+    height: var(--n-empty-icon-size);
   }
 
   .n-empty-state-heading {
