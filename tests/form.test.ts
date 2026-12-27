@@ -52,6 +52,12 @@ describe("NForm with schema and state", () => {
     expect(wrapper.emitted("error")).toHaveLength(1);
   });
 
+  it("submits natively with POST, keeping values out of the URL", () => {
+    const fields = [{ name: "password", type: "password" as const }];
+    const auth = mount(NAuthForm, { props: { fields } });
+    expect(auth.find("form").element.method).toBe("post");
+  });
+
   it("throws without a schema or a form", async () => {
     const wrapper = mount(NForm);
     await expect(

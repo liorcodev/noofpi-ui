@@ -4,6 +4,12 @@ All notable changes to noofpi-ui are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [1.27.1] - 2026-12-27
+
+### Security
+
+- `NForm` and `NAuthForm` render `method="post"`. A form submitted before the page's script ran, or after it failed to load, used the browser's default `GET`, which put values such as the `NAuthForm` password in the URL.
+
 ## [1.27.0] - 2026-12-27
 
 ### Added

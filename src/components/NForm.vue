@@ -93,6 +93,7 @@ defineExpose({ submit, validate, reset, errors });
 <template>
   <form
     class="n-form"
+    method="post"
     novalidate
     :data-size="size"
     :aria-busy="submitting ? 'true' : undefined"
@@ -100,6 +101,7 @@ defineExpose({ submit, validate, reset, errors });
     @submit.prevent="submit"
     @reset.prevent="reset"
   >
+    <!-- `method="post"`: a native submit (no script yet, or it failed) must not put the values in the URL -->
     <slot
       :errors="errors"
       :failure="failure"
