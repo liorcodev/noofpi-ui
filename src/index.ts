@@ -7,6 +7,7 @@ export { default as NAvatarUpload } from "./components/NAvatarUpload.vue";
 export { default as NBadge } from "./components/NBadge.vue";
 export { default as NBanner } from "./components/NBanner.vue";
 export { default as NBlobs } from "./components/NBlobs.vue";
+export { default as NBrand } from "./components/NBrand.vue";
 export { default as NBreadcrumb } from "./components/NBreadcrumb.vue";
 export { default as NButton } from "./components/NButton.vue";
 export { default as NCalendar } from "./components/NCalendar.vue";
@@ -248,6 +249,7 @@ export type {
   AvatarShape,
   AvatarSize,
   AvatarUploadProps,
+  BadgeDefaults,
   BadgeProps,
   BadgeSize,
   BadgeVariant,

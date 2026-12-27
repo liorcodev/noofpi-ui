@@ -289,6 +289,77 @@ describe("NConfigProvider", () => {
     ]);
   });
 
+  it("gives badges the glass look of `badge`, not of `button`, unless they set their own", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: {
+        button: { glass: true },
+        badge: { glass: true, glassShadow: false },
+      },
+      slots: {
+        default: () => [
+          h(NBadge, { class: "a", label: "A" }),
+          h(NBadge, { class: "own", label: "B", glassShadow: true }),
+          h(NBadge, { class: "off", label: "C", glass: false }),
+          h(
+            NConfigProvider,
+            { badge: { glassShadow: true } },
+            { default: () => h(NBadge, { class: "nested", label: "D" }) },
+          ),
+          h(
+            NConfigProvider,
+            { badge: { glass: false } },
+            { default: () => h(NButton, { label: "E" }) },
+          ),
+        ],
+      },
+    });
+    const glassOf = (selector: string) =>
+      wrapper.get(selector).attributes("data-glass");
+    expect(glassOf(".a")).toBe("flat");
+    expect(glassOf(".own")).toBe("");
+    expect(glassOf(".off")).toBeUndefined();
+    expect(glassOf(".nested")).toBe("");
+    expect(glassOf("button")).toBe("");
+
+    const buttonOnly = mount(NConfigProvider, {
+      props: { button: { glass: true } },
+      slots: { default: () => h(NBadge, { label: "A" }) },
+    });
+    expect(buttonOnly.get(".n-badge").attributes("data-glass")).toBeUndefined();
+  });
+
+  it("removes the sheen of the glass controls inside with `glassSheen: false`, also through nested providers", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: { glassSheen: false },
+      slots: {
+        default: () =>
+          h(NConfigProvider, null, {
+            default: () => [
+              h(NButton, { class: "a", label: "A", glass: true }),
+              h(NBadge, { label: "B", glass: true, glassShadow: false }),
+              h(NButton, { class: "c", label: "C" }),
+              h(NPagination, { total: 30, glass: true }),
+              h(
+                NConfigProvider,
+                { glassSheen: true },
+                {
+                  default: () =>
+                    h(NButton, { class: "d", label: "D", glass: true }),
+                },
+              ),
+            ],
+          }),
+      },
+    });
+    const glassOf = (selector: string) =>
+      wrapper.get(selector).attributes("data-glass");
+    expect(glassOf(".a")).toBe("no-sheen");
+    expect(glassOf(".n-badge")).toBe("flat no-sheen");
+    expect(glassOf(".c")).toBeUndefined();
+    expect(glassOf(".n-pagination-item")).toBe("no-sheen");
+    expect(glassOf(".d")).toBe("");
+  });
+
   it("falls back to md without a size, and inherits from an outer provider", () => {
     expect(
       inProvider(undefined, h(NBadge, { label: "A" }))

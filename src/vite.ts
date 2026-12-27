@@ -22,6 +22,7 @@ export const COMPONENTS = [
   "NBadge",
   "NBanner",
   "NBlobs",
+  "NBrand",
   "NBreadcrumb",
   "NButton",
   "NCalendar",
@@ -161,14 +162,18 @@ const hasCountries = (root: string) =>
  * - bundles noofpi-ui for SSR (it ships `.vue` source)
  * - writes their types to `.noofpi/ui-components.d.ts`
  *
- * - `defaultSize` sets the default `size` of every sized component (`noofpiUi({ defaultSize: "sm" })`);
- *   an `NConfigProvider` or the `size` prop of a component overrides it
+ * - `defaultSize` is deprecated and will be removed in 2.0.0: set `<NConfigProvider size>` at the root of the
+ *   app instead. Until then it sets the default `size` of every sized component
+ *   (`noofpiUi({ defaultSize: "sm" })`); an `NConfigProvider` or the `size` prop of a component overrides it
  *
  * It does its own transform on purpose: noofpi's components plugin marks every SFC it processed as done,
  * so a second instance of it would never see them.
  */
 export function noofpiUi(
-  options: { defaultSize?: "sm" | "md" | "lg" } = {},
+  options: {
+    /** @deprecated Set `<NConfigProvider size>` at the root of the app instead. Will be removed in 2.0.0 */
+    defaultSize?: "sm" | "md" | "lg";
+  } = {},
 ): Plugin {
   let countries = false;
   return {

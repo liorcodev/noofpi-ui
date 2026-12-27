@@ -61,6 +61,14 @@ describe("NBadge", () => {
     expect(wrapper.element.tagName).toBe("A");
     expect(wrapper.attributes("href")).toBe("/x");
   });
+
+  it("has the glass look only with `glass`, flat with `glassShadow: false`", () => {
+    const glassOf = (props: { glass?: boolean; glassShadow?: boolean }) =>
+      mount(NBadge, { props }).attributes("data-glass");
+    expect(glassOf({})).toBeUndefined();
+    expect(glassOf({ glass: true })).toBe("");
+    expect(glassOf({ glass: true, glassShadow: false })).toBe("flat");
+  });
 });
 
 describe("NChip", () => {

@@ -19,7 +19,7 @@ import {
   type AccessibilityToggle,
   type ComponentSize,
 } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import {
   ACCESSIBILITY_LABELS,
   applyAccessibilitySettings,
@@ -32,6 +32,8 @@ import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NAccessibility", inheritAttrs: false });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

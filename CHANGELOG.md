@@ -2,6 +2,25 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.27.0] - 2026-12-27
+
+### Added
+
+- `NBrand`, a logo image beside the brand name. The logo stays vertically centered and `align` (`start`, `center` or `end`) moves the text. `chars` colors or styles parts of the name, by position (`{ from: 3, to: 5 }`) or by text (`{ match: "BR" }`), one range or several. `logoSize` sets the height of the logo, and a wide logo shrinks to fit a narrow screen. Also `logoDark`, `reverse`, `size`, `as` and `to`.
+- `glass` and `glassShadow` on `NBadge`. A link or button badge also gets the sheen on hover.
+- `badge` on `NConfigProvider` sets `glass` and `glassShadow` for every badge inside it, including the badges of other components: `<NConfigProvider :badge="{ glass: true }">`. The `glass` of `button` doesn't apply to badges.
+- `glassSheen` on `NConfigProvider` turns off the hover sheen of every `glass` control inside it: `<NConfigProvider :glass-sheen="false">`.
+
+### Deprecated
+
+- The `defaultSize` option of `noofpiUi()`, which will be removed in 2.0.0. Set `<NConfigProvider size="sm">` at the root of the app instead.
+
+### Fixed
+
+- A long label in an `inline` `NKeyValue` didn't wrap, pushing a button or other value out of its container on narrow screens.
+
 ## [1.26.1] - 2026-12-27
 
 ### Fixed

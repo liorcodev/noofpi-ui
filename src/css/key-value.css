@@ -32,8 +32,9 @@
     min-width: 0;
     color: var(--n-data-list-label);
 
+    /* Wraps between words, never narrower than its longest one */
     .n-key-value[data-inline] > & {
-      flex-shrink: 0;
+      min-width: auto;
     }
   }
 
@@ -50,6 +51,11 @@
     .n-key-value[data-inline] > & {
       justify-content: flex-end;
       text-align: end;
+    }
+
+    /* Keeps a button or other fixed-width content from being squeezed; truncated text must still shrink */
+    .n-key-value[data-inline]:not([data-truncate]) > & {
+      min-width: auto;
     }
   }
 

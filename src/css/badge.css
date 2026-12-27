@@ -223,6 +223,62 @@
       --n-c-900: var(--ui-error-900);
       --n-c-950: var(--ui-error-950);
     }
+
+    /* `glass`: the layers are in `glass.css`, these are the colors of each variant, the same as `NButton`'s */
+    &[data-glass] {
+      --n-glass-color: var(--n-c-500);
+      --n-glass-fill: color-mix(in oklab, var(--n-bg) 90%, transparent);
+      --n-glass-fill-hover: var(--n-bg);
+      --n-glass-ring: transparent;
+
+      &:is([data-variant="soft"], [data-variant="subtle"]) {
+        --n-glass-fill: color-mix(
+          in oklab,
+          var(--n-glass-color) 18%,
+          transparent
+        );
+        --n-glass-fill-hover: color-mix(
+          in oklab,
+          var(--n-glass-color) 28%,
+          transparent
+        );
+        --n-glass-ring: color-mix(
+          in oklab,
+          var(--n-glass-color) 22%,
+          transparent
+        );
+      }
+
+      &[data-variant="subtle"] {
+        --n-glass-ring: color-mix(
+          in oklab,
+          var(--n-glass-color) 55%,
+          transparent
+        );
+      }
+
+      &[data-variant="outline"] {
+        --n-glass-fill: color-mix(
+          in oklab,
+          var(--n-glass-color) 6%,
+          transparent
+        );
+        --n-glass-fill-hover: color-mix(
+          in oklab,
+          var(--n-glass-color) 16%,
+          transparent
+        );
+        --n-glass-ring: var(--n-ring);
+      }
+
+      &[data-variant="solid"] {
+        text-shadow: 0 1px 1px rgb(0 0 0 / 0.22);
+
+        @variant dark {
+          text-shadow: none;
+        }
+      }
+    }
   }
 
   .n-badge-label {

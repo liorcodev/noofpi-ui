@@ -2,8 +2,8 @@
 import {
   buttonDefault,
   defaultSize,
-  glassAttr,
   glassProps,
+  useGlassAttr,
 } from "../internal/config";
 import {
   computed,
@@ -83,6 +83,7 @@ const props = defineProps({
 });
 
 const slots = useSlots();
+const glassAttr = useGlassAttr();
 
 const isNativeButton = computed(() => props.as === "button");
 const isDisabled = computed(() => props.disabled || props.loading);

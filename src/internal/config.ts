@@ -1,5 +1,5 @@
 import { inject, type InjectionKey } from "vue";
-import type { ButtonDefaults, ButtonSize } from "../types";
+import type { BadgeDefaults, ButtonDefaults, ButtonSize } from "../types";
 
 /** Sizes every sized component supports, so any of them is a safe global default */
 export type GlobalSize = "sm" | "md" | "lg";
@@ -7,6 +7,8 @@ export type GlobalSize = "sm" | "md" | "lg";
 export interface ConfigContext {
   size?: GlobalSize;
   button?: ButtonDefaults;
+  badge?: BadgeDefaults;
+  glassSheen?: boolean;
 }
 
 export const CONFIG_KEY: InjectionKey<ConfigContext> = Symbol("n-config");
@@ -42,7 +44,7 @@ export function buttonDefault<K extends keyof ButtonDefaults>(
   return inject(CONFIG_KEY, null)?.button?.[key];
 }
 
-/** The `glass` and `glassShadow` props of every component with the glass look, the buttons' defaults apply to all */
+/** The `glass` and `glassShadow` props of every control with the glass look, the buttons' defaults apply to all */
 export const glassProps = {
   glass: {
     type: Boolean,
@@ -54,8 +56,33 @@ export const glassProps = {
   },
 };
 
+/** The `glass` and `glassShadow` props of `NBadge`, whose defaults come from `badge` instead of `button` */
+export const badgeGlassProps = {
+  glass: {
+    type: Boolean,
+    default: () => inject(CONFIG_KEY, null)?.badge?.glass ?? false,
+  },
+  glassShadow: {
+    type: Boolean,
+    default: () => inject(CONFIG_KEY, null)?.badge?.glassShadow ?? true,
+  },
+};
+
 /** The `data-glass` of an element: none without `glass`, `"flat"` without its shadow */
 export function glassAttr(glass: boolean, glassShadow: boolean) {
   if (!glass) return undefined;
   return glassShadow ? "" : "flat";
+}
+
+/**
+ * `glassAttr` for the elements with a hover sheen, which the `glassSheen` of an `NConfigProvider` turns off.
+ * Call it during setup: like `defaultSize`, the config is read once
+ */
+export function useGlassAttr() {
+  const sheen = inject(CONFIG_KEY, null)?.glassSheen ?? true;
+  return (glass: boolean, glassShadow: boolean) => {
+    const attr = glassAttr(glass, glassShadow);
+    if (attr === undefined || sheen) return attr;
+    return `${attr} no-sheen`.trim();
+  };
 }

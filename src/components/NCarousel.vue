@@ -8,10 +8,12 @@ import {
   type PropType,
 } from "vue";
 import type { ButtonColor, CarouselItem, ComponentSize } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCarousel" });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

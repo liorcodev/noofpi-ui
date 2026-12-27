@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import { computed, type PropType } from "vue";
 import type { ButtonColor, PaginationSize } from "../types";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NPagination" });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

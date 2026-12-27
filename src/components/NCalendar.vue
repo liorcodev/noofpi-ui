@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type PropType } from "vue";
 import type { ButtonColor, ComponentSize, DateRange } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import {
   addDays,
   addMonths,
@@ -14,6 +14,8 @@ import {
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCalendar" });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

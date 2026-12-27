@@ -161,6 +161,57 @@ export interface TitleProps {
   descriptionSize?: string;
 }
 
+export const BRAND_ALIGNS = ["start", "center", "end"] as const;
+
+export type BrandAlign = (typeof BRAND_ALIGNS)[number];
+
+/** Characters of the brand text to color or style, picked by position or by the text itself */
+export type BrandChars = {
+  /** Default: `"primary"` (the Color Theme Studio theme) */
+  color?: ButtonColor;
+  /** Extra classes, e.g. for a color that isn't a theme color */
+  class?: string;
+} & (
+  | {
+      /** First character, counted like `slice`: from 0, negative counts from the end */
+      from: number;
+      /** Character to stop before. Without it, the rest of the text */
+      to?: number;
+      match?: never;
+    }
+  | {
+      /** Every occurrence of this text, case-sensitive */
+      match: string;
+      from?: never;
+      to?: never;
+    }
+);
+
+export interface BrandProps {
+  /** URL of the logo image */
+  logo?: string;
+  /** URL of the logo in dark mode. Without it `logo` is used in both modes */
+  logoDark?: string;
+  /** Height of the logo images, a CSS length such as `"4rem"`. The width follows. Defaults to the size set by `size` */
+  logoSize?: string;
+  /** Alt text of the logo. Empty by default, so set it when there is no `text` */
+  alt?: string;
+  /** Name of the brand, next to the logo */
+  text?: string;
+  /** Vertical position of the text beside the logo, which is always centered. Default: `"center"` */
+  align?: BrandAlign;
+  /** Where ranges overlap, the first one wins */
+  chars?: BrandChars | BrandChars[];
+  /** Logo after the text */
+  reverse?: boolean;
+  /** Default: `"md"` */
+  size?: ComponentSize;
+  /** Element or component to render, e.g. `NoofpiLink`. Default: `"a"` with `to`, else `"div"` */
+  as?: string | Component;
+  /** Link target: the `href` of an `<a>`, the `to` of a link component */
+  to?: string;
+}
+
 export const HERO_PAGE_LAYOUTS = ["vertical", "horizontal"] as const;
 
 export type HeroPageLayout = (typeof HERO_PAGE_LAYOUTS)[number];
@@ -682,11 +733,18 @@ export interface BadgeProps {
   size?: BadgeSize;
   /** Fully rounded ends. Default: `false` */
   pill?: boolean;
+  /** A glass look on top of the variant's colors: a light rim, depth, a background blur and a colored shadow. A link or button badge also gets a sheen on hover. Default: `badge.glass` of the `NConfigProvider`, or `false` */
+  glass?: boolean;
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `badge.glassShadow` of the `NConfigProvider`, or `true` */
+  glassShadow?: boolean;
   /** Leading icon */
   icon?: ButtonIcon;
   /** Trailing icon */
   trailingIcon?: ButtonIcon;
 }
+
+/** The `NBadge` props that `NConfigProvider`'s `badge` can set for every badge inside it, including the badges of other components */
+export type BadgeDefaults = Pick<BadgeProps, "glass" | "glassShadow">;
 
 export const CARD_VARIANTS = ["outline", "solid", "soft", "subtle"] as const;
 
@@ -1269,7 +1327,7 @@ export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
 
 /**
  * The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it.
- * `glass` and `glassShadow` apply to the other controls with the glass look too
+ * `glass` and `glassShadow` apply to the other controls with the glass look too, except badges, which have their own `badge`
  */
 export type ButtonDefaults = Pick<
   ButtonProps,

@@ -9,11 +9,13 @@ import type {
   TabsTrack,
   TabsVariant,
 } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTabs" });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

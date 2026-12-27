@@ -1,0 +1,92 @@
+/* Size tokens: override in your CSS, e.g. `:root { --n-brand-logo-md: 2.25rem; }` */
+@layer base {
+  :root {
+    --n-brand-fs-sm: 1.25rem;
+    --n-brand-fs-md: 1.5rem;
+    --n-brand-fs-lg: 1.875rem;
+    --n-brand-logo-sm: 1.5rem;
+    --n-brand-logo-md: 2rem;
+    --n-brand-logo-lg: 2.5rem;
+  }
+}
+
+@layer components {
+  .n-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* Hugs its content, so a stretching parent doesn't move the text away from the logo */
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    height: fit-content;
+    color: inherit;
+    font-size: var(--n-brand-fs);
+    font-weight: 700;
+    text-decoration: none;
+
+    &[data-size="sm"] {
+      --n-brand-fs: var(--n-brand-fs-sm);
+      --n-brand-logo: var(--n-brand-logo-sm);
+      gap: 0.375rem;
+    }
+    &[data-size="md"] {
+      --n-brand-fs: var(--n-brand-fs-md);
+      --n-brand-logo: var(--n-brand-logo-md);
+    }
+    &[data-size="lg"] {
+      --n-brand-fs: var(--n-brand-fs-lg);
+      --n-brand-logo: var(--n-brand-logo-lg);
+      gap: 0.625rem;
+    }
+
+    &[data-reverse] {
+      flex-direction: row-reverse;
+    }
+
+    &[data-align="start"] > .n-brand-text {
+      align-self: flex-start;
+    }
+    &[data-align="end"] > .n-brand-text {
+      align-self: flex-end;
+    }
+  }
+
+  /* A wide logo gives way on a narrow screen, not the text */
+  .n-brand-logo {
+    display: flex;
+    min-width: 0;
+  }
+
+  .n-brand-image {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--n-brand-logo);
+    object-fit: contain;
+
+    &[data-mode="dark"] {
+      display: none;
+    }
+
+    @variant dark {
+      &[data-mode="light"] {
+        display: none;
+      }
+      &[data-mode="dark"] {
+        display: block;
+      }
+    }
+  }
+
+  .n-brand-text {
+    flex-shrink: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .n-brand-chars {
+    color: var(--n-c-500);
+  }
+}

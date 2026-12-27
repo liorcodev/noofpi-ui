@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, ref, useAttrs, watch, type PropType } from "vue";
 import type { InputSize } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
 import { FIELD_KEY } from "../internal/form-context";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NNumberInput", inheritAttrs: false });
+
+const glassAttr = useGlassAttr();
 
 const props = defineProps({
   ...glassProps,

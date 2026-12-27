@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, provide, type PropType } from "vue";
 import { CONFIG_KEY, type GlobalSize } from "../internal/config";
-import type { ButtonDefaults } from "../types";
+import type { BadgeDefaults, ButtonDefaults } from "../types";
 
 defineOptions({ name: "NConfigProvider", inheritAttrs: false });
 
@@ -10,6 +10,10 @@ const props = defineProps({
   size: { type: String as PropType<GlobalSize>, default: undefined },
   /** Default props of the `NButton`s inside, unless they set their own. Read when each one is created */
   button: { type: Object as PropType<ButtonDefaults>, default: undefined },
+  /** Default props of the `NBadge`s inside, unless they set their own. Read when each one is created */
+  badge: { type: Object as PropType<BadgeDefaults>, default: undefined },
+  /** `false` removes the hover sheen of every `glass` control inside. Read when each one is created */
+  glassSheen: { type: Boolean, default: undefined },
 });
 
 const parent = inject(CONFIG_KEY, null);
@@ -25,6 +29,12 @@ provide(CONFIG_KEY, {
       ...(props.size && { size: undefined }),
       ...props.button,
     };
+  },
+  get badge() {
+    return { ...parent?.badge, ...props.badge };
+  },
+  get glassSheen() {
+    return props.glassSheen ?? parent?.glassSheen;
   },
 });
 </script>

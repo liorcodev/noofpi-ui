@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultSize } from "../internal/config";
+import { badgeGlassProps, defaultSize, useGlassAttr } from "../internal/config";
 import { useSlots, type PropType } from "vue";
 import type {
   BadgeProps,
@@ -21,6 +21,8 @@ const props = defineProps({
   color: { type: String as PropType<ButtonColor>, default: "primary" },
   size: { type: String as PropType<BadgeSize>, default: defaultSize },
   pill: { type: Boolean, default: false },
+  glass: badgeGlassProps.glass,
+  glassShadow: badgeGlassProps.glassShadow,
   icon: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
     default: undefined,
@@ -32,6 +34,7 @@ const props = defineProps({
 });
 
 const slots = useSlots();
+const glassAttr = useGlassAttr();
 
 const hasLabel = () =>
   (props.label !== undefined && props.label !== "") || Boolean(slots.default);
@@ -56,7 +59,8 @@ function isLowercaseLabel() {
 <template>
   <component
     :is="as"
-    class="n-badge"
+    class="n-badge n-glass"
+    :data-glass="glassAttr(glass, glassShadow)"
     :data-variant="variant"
     :data-color="color"
     :data-size="size"
