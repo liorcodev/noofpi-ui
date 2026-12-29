@@ -134,6 +134,61 @@
     }
   }
 
+  .n-field[data-errors="float"] {
+    position: relative;
+    /* Keeps the floating error off the next label */
+    margin-bottom: 0.625rem;
+
+    > .n-field-error:not([data-over-help]) {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      /* The same space under the control as in the other modes */
+      margin: 0.375rem 0 0;
+      line-height: 1rem;
+    }
+  }
+
+  /* The gap of a small form is 0.75rem */
+  :is(
+      .n-field[data-size="sm"],
+      .n-form[data-size="sm"] .n-field
+    )[data-errors="float"]
+    > .n-field-error:not([data-over-help]) {
+    line-height: 0.75rem;
+  }
+
+  /* The rows of a field array are closer together */
+  .n-field-array .n-field[data-errors="float"] {
+    margin-bottom: 0.875rem;
+  }
+
+  /* The gap of an auth form is wider, so it needs less */
+  .n-auth .n-field[data-errors="float"] {
+    margin-bottom: 0.375rem;
+  }
+
+  .n-field-error[data-over-help] {
+    position: relative;
+
+    > .n-field-hidden {
+      display: block;
+      visibility: hidden;
+    }
+    > .n-field-over {
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+    }
+  }
+
+  .n-field[data-errors="reserve"] {
+    > :is(.n-field-error, .n-field-help, .n-field-space) {
+      min-height: 1rem;
+      line-height: 1rem;
+    }
+  }
+
   /* Positions the optional leading/trailing icons over the input */
   .n-input-wrap {
     position: relative;
@@ -851,6 +906,23 @@
         var(--ui-error-500) 12%,
         transparent
       );
+    }
+  }
+
+  .n-auth[data-alert="reserve"] > :is(.n-auth-alert, .n-auth-alert-space) {
+    box-sizing: border-box;
+    min-height: 2.5rem;
+    /* Narrows the gap to the button, which the reserved space already separates */
+    margin-bottom: -0.75rem;
+  }
+
+  /* `order` rather than a second alert in the template */
+  .n-auth[data-alert="below"] {
+    > .n-auth-alert {
+      order: 1;
+    }
+    > .n-auth-footer {
+      order: 2;
     }
   }
 

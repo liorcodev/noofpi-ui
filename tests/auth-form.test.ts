@@ -64,7 +64,58 @@ describe("NFormField", () => {
   });
 });
 
+describe("fieldErrors", () => {
+  const field = (attrs: Record<string, unknown>) =>
+    mount(NForm, {
+      props: { fieldErrors: "float" },
+      slots: { default: () => h(NFormField, attrs, () => h(NInput)) },
+    }).get(".n-field");
+
+  it("follows the form unless the field sets its own", () => {
+    expect(field({}).attributes("data-errors")).toBe("float");
+    expect(field({ fieldErrors: "push" }).attributes("data-errors")).toBe(
+      undefined,
+    );
+  });
+
+  it("puts the error in the place of the help", () => {
+    const wrapper = field({ help: "Hint", error: "Required" });
+    const error = wrapper.get(".n-field-error");
+
+    expect(wrapper.find(".n-field-help").exists()).toBe(false);
+    expect(error.get(".n-field-hidden").text()).toBe("Hint");
+    expect(error.get(".n-field-over").text()).toBe("Required");
+    expect(wrapper.get("input").attributes("aria-describedby")).toBe(
+      error.attributes("id"),
+    );
+  });
+
+  it("keeps a line with `reserve` until there is a message", async () => {
+    const wrapper = mount(NFormField, { props: { fieldErrors: "reserve" } });
+    expect(wrapper.find(".n-field-space").exists()).toBe(true);
+
+    await wrapper.setProps({ error: "Required" });
+    expect(wrapper.find(".n-field-space").exists()).toBe(false);
+  });
+});
+
 describe("NAuthForm", () => {
+  it("passes `fieldErrors` to its fields and keeps the alert's space", async () => {
+    const wrapper = mount(NAuthForm, {
+      props: {
+        fields: [{ name: "email" }],
+        fieldErrors: "float",
+        alertPlacement: "reserve",
+      },
+    });
+    expect(wrapper.get(".n-field").attributes("data-errors")).toBe("float");
+    expect(wrapper.attributes("data-alert")).toBe("reserve");
+    expect(wrapper.find(".n-auth-alert-space").exists()).toBe(true);
+
+    await wrapper.setProps({ error: "Wrong password" });
+    expect(wrapper.find(".n-auth-alert-space").exists()).toBe(false);
+  });
+
   const fields = [
     { name: "email", type: "email", label: "Email" },
     { name: "password", type: "password", label: "Password" },

@@ -2,7 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.28.0] - 2026-12-29
+
+### Added
+
+- `fieldErrors` on `NForm`, `NFormField` and `NAuthForm` keeps a validation error from moving the content below it: `float` puts it in the gap under the field, `reserve` always keeps a line for it. The default, `push`, is unchanged. With `help`, a floating error takes its place. `float` adds a little space under each field. A floating error can overlap what follows if it wraps or the gap is small.
+- `alertPlacement` on `NAuthForm` keeps its `error` from moving the submit button: `reserve` keeps its space above the button, `below` puts it under the button. The default, `push`, is unchanged.
 
 ## [1.27.1] - 2026-12-27
 

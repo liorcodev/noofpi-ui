@@ -3,6 +3,7 @@ import { computed, provide, ref, type PropType } from "vue";
 import { FORM_KEY } from "../internal/form-context";
 import type {
   ComponentSize,
+  FieldErrorLayout,
   FormErrors,
   FormIssue,
   FormSchema,
@@ -27,6 +28,11 @@ const props = defineProps({
   /** The reactive values to validate. Ignored with `form` */
   state: { type: Object as PropType<object>, default: undefined },
   disabled: { type: Boolean, default: false },
+  /** How the errors of its fields take room. A field's own `fieldErrors` wins. Default: `push` */
+  fieldErrors: {
+    type: String as PropType<FieldErrorLayout>,
+    default: undefined,
+  },
 });
 
 const emit = defineEmits<{
@@ -44,7 +50,10 @@ const errors = computed<FormErrors>(() =>
 const failure = computed(() => props.form?.failure.value ?? null);
 const submitting = computed(() => props.form?.submitting.value ?? false);
 
-provide(FORM_KEY, { errors });
+provide(FORM_KEY, {
+  errors,
+  fieldErrors: computed(() => props.fieldErrors),
+});
 
 // Same grouping as noofpi's `issuesToErrors`, so errors look the same with and without `form`
 function groupIssues(issues: readonly FormIssue[]): FormErrors {

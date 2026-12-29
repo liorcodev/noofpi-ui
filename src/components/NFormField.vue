@@ -5,7 +5,7 @@ import {
   FORM_KEY,
   type FieldContext,
 } from "../internal/form-context";
-import type { ComponentSize } from "../types";
+import type { ComponentSize, FieldErrorLayout } from "../types";
 import { defaultSize } from "../internal/config";
 
 defineOptions({ name: "NFormField" });
@@ -26,6 +26,11 @@ const props = defineProps({
     default: undefined,
   },
   required: { type: Boolean, default: false },
+  /** How the error takes room. Follows the `fieldErrors` of `NForm`, then `push` */
+  fieldErrors: {
+    type: String as PropType<FieldErrorLayout>,
+    default: undefined,
+  },
 });
 
 const form = inject(FORM_KEY, null);
@@ -37,6 +42,10 @@ const message = computed(() => {
   return props.name ? form?.errors.value[props.name]?.[0] : undefined;
 });
 const invalid = computed(() => props.error === true || Boolean(message.value));
+
+const layout = computed(
+  () => props.fieldErrors ?? form?.fieldErrors.value ?? "push",
+);
 
 const bottomId = `${id}-message`;
 const descriptionId = `${id}-description`;
@@ -57,6 +66,7 @@ provide(FIELD_KEY, context);
     class="n-field"
     :data-size="size"
     :data-invalid="invalid ? '' : undefined"
+    :data-errors="layout === 'push' ? undefined : layout"
   >
     <div
       v-if="label || hint || $slots.label || $slots.hint"
@@ -90,9 +100,28 @@ provide(FIELD_KEY, context);
       :id="bottomId"
       :class="message ? 'n-field-error' : 'n-field-help'"
       :role="message ? 'alert' : undefined"
+      :data-over-help="
+        layout === 'float' && message && (help || $slots.help) ? '' : undefined
+      "
     >
-      <slot v-if="message" name="error" :error="message">{{ message }}</slot>
+      <template v-if="layout === 'float' && message && (help || $slots.help)">
+        <!-- The hidden help keeps the line's space, so a longer error moves nothing -->
+        <span class="n-field-hidden">
+          <slot name="help">{{ help }}</slot>
+        </span>
+        <span class="n-field-over">
+          <slot name="error" :error="message">{{ message }}</slot>
+        </span>
+      </template>
+      <slot v-else-if="message" name="error" :error="message">{{
+        message
+      }}</slot>
       <slot v-else name="help">{{ help }}</slot>
     </p>
+    <div
+      v-else-if="layout === 'reserve'"
+      class="n-field-space"
+      aria-hidden="true"
+    />
   </div>
 </template>

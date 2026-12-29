@@ -1,9 +1,10 @@
 import type { ComputedRef, InjectionKey } from "vue";
-import type { FormErrors } from "../types";
+import type { FieldErrorLayout, FormErrors } from "../types";
 
 /** Provided by `NForm` to the `NFormField`s inside it */
 export interface FormContext {
   errors: ComputedRef<FormErrors>;
+  fieldErrors: ComputedRef<FieldErrorLayout | undefined>;
 }
 
 /** Provided by `NFormField` to the control inside it (`NInput`) */

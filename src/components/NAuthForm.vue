@@ -1,11 +1,13 @@
 <script setup lang="ts" generic="T = unknown">
 import { computed, reactive, ref, watch, type PropType } from "vue";
 import type {
+  AlertPlacement,
   AuthField,
   AuthFormUi,
   AuthProvider,
   ButtonIcon,
   ComponentSize,
+  FieldErrorLayout,
   FormErrors,
   FormSchema,
   NoofpiFormLike,
@@ -48,8 +50,18 @@ const props = defineProps({
   hidePasswordLabel: { type: String, default: "Hide password" },
   /** Spinner on the submit button and no resubmitting, for a submit handled outside `form` */
   loading: { type: Boolean, default: false },
-  /** A failure to show above the submit button, e.g. "Wrong email or password" */
+  /** A failure to show above the submit button (see `alertPlacement`), e.g. "Wrong email or password" */
   error: { type: String, default: undefined },
+  /** How the errors of the fields take room: `push`, `float` or `reserve`. Default: `push` */
+  fieldErrors: {
+    type: String as PropType<FieldErrorLayout>,
+    default: undefined,
+  },
+  /** Where `error` goes: `push` above the submit button, `reserve` the same with its space always kept, `below` under it */
+  alertPlacement: {
+    type: String as PropType<AlertPlacement>,
+    default: "push",
+  },
   /** Toggle it (`true` to `false` or back) to empty the inputs and clear the errors, e.g. after a failed sign in. With `form`, calls its `reset()` */
   clear: { type: Boolean, default: false },
   /** The result of `useDoofpiForm()`; its `values` are the inputs' state */
@@ -106,6 +118,8 @@ watch(
     ref="formRef"
     class="n-auth"
     :data-size="size"
+    :data-alert="alertPlacement === 'push' ? undefined : alertPlacement"
+    :field-errors="fieldErrors"
     :form="form"
     :schema="schema ?? passthrough"
     :state="values"
@@ -214,6 +228,11 @@ watch(
       >
         {{ error || failure }}
       </p>
+      <div
+        v-else-if="alertPlacement === 'reserve'"
+        class="n-auth-alert-space"
+        aria-hidden="true"
+      />
 
       <NButton
         type="submit"

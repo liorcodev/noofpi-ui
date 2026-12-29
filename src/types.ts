@@ -1648,10 +1648,24 @@ export interface AuthProvider {
 export interface AuthFormUi {
   title?: string;
   description?: string;
-  /** The `error` message above the submit button */
+  /** The `error` message of the form */
   alert?: string;
   submit?: string;
 }
+
+/**
+ * How the message under a field takes room: `push` adds a line when it appears, `float` sits in the gap
+ * under the field (with `help`, in its place), `reserve` always keeps a line for it
+ */
+export const FIELD_ERROR_LAYOUTS = ["push", "float", "reserve"] as const;
+export type FieldErrorLayout = (typeof FIELD_ERROR_LAYOUTS)[number];
+
+/**
+ * Where the `error` of `NAuthForm` goes: `push` above the submit button, `reserve` the same with its space
+ * always kept, `below` under the button
+ */
+export const ALERT_PLACEMENTS = ["push", "reserve", "below"] as const;
+export type AlertPlacement = (typeof ALERT_PLACEMENTS)[number];
 
 export const CHOICE_ORIENTATIONS = ["vertical", "horizontal"] as const;
 export type ChoiceOrientation = (typeof CHOICE_ORIENTATIONS)[number];
