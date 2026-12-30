@@ -188,7 +188,8 @@
         }
       }
 
-      &[data-active] {
+      &[data-active],
+      &[aria-current="page"] {
         color: var(--ui-primary-600);
 
         @variant dark {

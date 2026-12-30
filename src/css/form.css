@@ -3,15 +3,15 @@
 
 @layer base {
   :root {
-    --n-input-h: 2.5rem;
+    --n-input-h: 2.25rem;
     --n-input-px: 0.75rem;
     --n-input-fs: 0.875rem;
 
-    --n-input-h-sm: 2rem;
+    --n-input-h-sm: 1.75rem;
     --n-input-px-sm: 0.625rem;
     --n-input-fs-sm: 0.8125rem;
 
-    --n-input-h-lg: 3rem;
+    --n-input-h-lg: 2.75rem;
     --n-input-px-lg: 1rem;
     --n-input-fs-lg: 1rem;
 
@@ -584,7 +584,7 @@
   .n-tags-input {
     flex: 1;
     min-width: 6rem;
-    height: 1.75rem;
+    height: calc(var(--n-input-h) - 0.5rem);
     padding-inline: 0.25rem;
     border: 0;
     font: inherit;

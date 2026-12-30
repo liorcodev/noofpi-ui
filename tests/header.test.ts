@@ -28,6 +28,18 @@ describe("NHeader", () => {
     wrapper.unmount();
   });
 
+  it("gives its buttons and menu toggle its `size`, unless a button sets its own", () => {
+    const wrapper = mountHeader({
+      size: "sm",
+      buttons: [{ label: "Sign in" }, { label: "Sign up", size: "lg" }],
+    });
+    const [first, second] = wrapper.findAll(".n-header-right .n-button");
+    expect(first!.classes()).toContain("n-size-sm");
+    expect(second!.classes()).toContain("n-size-lg");
+    expect(wrapper.get(".n-header-toggle").classes()).toContain("n-size-sm");
+    wrapper.unmount();
+  });
+
   it("maps the shadow option", async () => {
     const wrapper = mountHeader();
     expect(wrapper.attributes("data-shadow")).toBe("none");

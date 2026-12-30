@@ -58,6 +58,10 @@ const props = defineProps({
   },
   glass: glassProps.glass,
   glassShadow: glassProps.glassShadow,
+  glassLift: {
+    type: Boolean,
+    default: () => buttonDefault("glassLift") ?? true,
+  },
   block: {
     type: [Boolean, Object] as PropType<Responsive<boolean>>,
     default: false,
@@ -149,6 +153,7 @@ const classes = computed(() => [
       :data-variant="variant"
       :data-color="color"
       :data-glass="glassAttr(glass, glassShadow)"
+      :data-no-lift="glass && !glassLift ? '' : undefined"
       :data-icon-only="iconOnly() ? '' : undefined"
       :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"
       :data-loading="loading ? '' : undefined"

@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
-import { NButton } from "../src";
+import { NButton, NConfigProvider } from "../src";
 import { responsiveClasses } from "../src/utils/responsive";
 
 const Icon = () => h("svg");
@@ -57,6 +57,22 @@ describe("NButton", () => {
     });
     expect(plain.attributes("data-glass")).toBeUndefined();
     expect(glass.attributes("data-glass")).toBe("");
+  });
+
+  it("turns the hover lift off with `glassLift: false`, also from a provider", () => {
+    const noLift = (props: object, button?: object) =>
+      mount(NConfigProvider, {
+        props: { button },
+        slots: { default: () => h(NButton, { label: "x", ...props }) },
+      })
+        .get("button")
+        .attributes("data-no-lift");
+    expect(noLift({ glass: true })).toBeUndefined();
+    expect(noLift({ glass: true, glassLift: false })).toBe("");
+    expect(noLift({ glass: true }, { glassLift: false })).toBe("");
+    expect(
+      noLift({ glass: true, glassLift: true }, { glassLift: false }),
+    ).toBeUndefined();
   });
 
   it("maps responsive props to breakpoint classes", () => {

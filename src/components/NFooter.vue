@@ -9,14 +9,17 @@ import type {
   FooterColumn,
   FooterCopyrightAlign,
 } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, footerDefault } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NFooter" });
 
 const props = defineProps({
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => footerDefault("size") ?? defaultSize(),
+  },
   title: { type: String, default: undefined },
   logo: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
@@ -27,18 +30,27 @@ const props = defineProps({
   columns: { type: Array as PropType<FooterColumn[]>, default: () => [] },
   buttons: { type: Array as PropType<FooterButton[]>, default: () => [] },
   copyright: { type: String, default: undefined },
-  brandAlign: { type: String as PropType<FooterBrandAlign>, default: "left" },
+  brandAlign: {
+    type: String as PropType<FooterBrandAlign>,
+    default: () => footerDefault("brandAlign") ?? "left",
+  },
   copyrightAlign: {
     type: String as PropType<FooterCopyrightAlign>,
-    default: "left",
+    default: () => footerDefault("copyrightAlign") ?? "left",
   },
-  border: { type: Boolean, default: true },
-  sticky: { type: Boolean, default: false },
-  fixed: { type: Boolean, default: false },
-  container: { type: Boolean, default: true },
+  border: { type: Boolean, default: () => footerDefault("border") ?? true },
+  sticky: {
+    type: Boolean,
+    default: () => footerDefault("sticky") ?? false,
+  },
+  fixed: { type: Boolean, default: () => footerDefault("fixed") ?? false },
+  container: {
+    type: Boolean,
+    default: () => footerDefault("container") ?? true,
+  },
   linkAs: {
     type: [String, Object, Function] as PropType<string | object>,
-    default: "a",
+    default: () => footerDefault("linkAs") ?? "a",
   },
 });
 
@@ -77,7 +89,8 @@ function linkAttrs(to?: string, target?: string) {
 
 function buttonAttrs({ to, ...button }: FooterButton) {
   if (!to) return button;
-  return { ...button, as: button.as ?? props.linkAs, ...linkAttrs(to) };
+  const as = button.as ?? props.linkAs;
+  return { ...button, as, ...(as === "a" ? { href: to } : { to }) };
 }
 </script>
 
@@ -136,10 +149,12 @@ function buttonAttrs({ to, ...button }: FooterButton) {
               v-for="item in column.items"
               :key="item.label"
               class="n-footer-link"
-              :aria-current="isActive(item) ? 'page' : undefined"
               :aria-disabled="item.disabled ? 'true' : undefined"
               :data-active="isActive(item) ? '' : undefined"
-              v-bind="linkAttrs(item.to, item.target)"
+              v-bind="{
+                ...linkAttrs(item.to, item.target),
+                ...(isActive(item) && { 'aria-current': 'page' }),
+              }"
             >
               <NIcon v-if="item.icon" :name="item.icon" />
               {{ item.label }}

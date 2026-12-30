@@ -1,5 +1,11 @@
 import { inject, type InjectionKey } from "vue";
-import type { BadgeDefaults, ButtonDefaults, ButtonSize } from "../types";
+import type {
+  BadgeDefaults,
+  ButtonDefaults,
+  ButtonSize,
+  FooterDefaults,
+  HeaderDefaults,
+} from "../types";
 
 /** Sizes every sized component supports, so any of them is a safe global default */
 export type GlobalSize = "sm" | "md" | "lg";
@@ -8,6 +14,8 @@ export interface ConfigContext {
   size?: GlobalSize;
   button?: ButtonDefaults;
   badge?: BadgeDefaults;
+  header?: HeaderDefaults;
+  footer?: FooterDefaults;
   glassSheen?: boolean;
 }
 
@@ -42,6 +50,20 @@ export function buttonDefault<K extends keyof ButtonDefaults>(
   key: K,
 ): ButtonDefaults[K] {
   return inject(CONFIG_KEY, null)?.button?.[key];
+}
+
+/** An `NHeader` prop set by the `header` of an `NConfigProvider`, read once like `defaultSize` */
+export function headerDefault<K extends keyof HeaderDefaults>(
+  key: K,
+): HeaderDefaults[K] {
+  return inject(CONFIG_KEY, null)?.header?.[key];
+}
+
+/** An `NFooter` prop set by the `footer` of an `NConfigProvider`, read once like `defaultSize` */
+export function footerDefault<K extends keyof FooterDefaults>(
+  key: K,
+): FooterDefaults[K] {
+  return inject(CONFIG_KEY, null)?.footer?.[key];
 }
 
 /** The `glass` and `glassShadow` props of every control with the glass look, the buttons' defaults apply to all */

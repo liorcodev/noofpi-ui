@@ -20,14 +20,17 @@ import type {
   HeaderNavAlign,
   HeaderShadow,
 } from "../types";
-import { defaultSize } from "../internal/config";
+import { defaultSize, headerDefault } from "../internal/config";
 import NButton from "./NButton.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NHeader" });
 
 const props = defineProps({
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => headerDefault("size") ?? defaultSize(),
+  },
   title: { type: String, default: undefined },
   logo: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
@@ -38,19 +41,34 @@ const props = defineProps({
   buttons: { type: Array as PropType<HeaderButton[]>, default: () => [] },
   shadow: {
     type: [Boolean, String] as PropType<boolean | HeaderShadow>,
-    default: false,
+    default: () => headerDefault("shadow") ?? false,
   },
-  sticky: { type: Boolean, default: false },
-  border: { type: Boolean, default: true },
-  container: { type: Boolean, default: true },
-  iconSize: { type: String, default: undefined },
-  background: { type: String, default: undefined },
-  darkBackground: { type: String, default: undefined },
-  breakpoint: { type: String as PropType<HeaderBreakpoint>, default: "md" },
-  navAlign: { type: String as PropType<HeaderNavAlign>, default: "left" },
+  sticky: {
+    type: Boolean,
+    default: () => headerDefault("sticky") ?? false,
+  },
+  border: { type: Boolean, default: () => headerDefault("border") ?? true },
+  container: {
+    type: Boolean,
+    default: () => headerDefault("container") ?? true,
+  },
+  iconSize: { type: String, default: () => headerDefault("iconSize") },
+  background: { type: String, default: () => headerDefault("background") },
+  darkBackground: {
+    type: String,
+    default: () => headerDefault("darkBackground"),
+  },
+  breakpoint: {
+    type: String as PropType<HeaderBreakpoint>,
+    default: () => headerDefault("breakpoint") ?? "md",
+  },
+  navAlign: {
+    type: String as PropType<HeaderNavAlign>,
+    default: () => headerDefault("navAlign") ?? "left",
+  },
   linkAs: {
     type: [String, Object, Function] as PropType<string | object>,
-    default: "a",
+    default: () => headerDefault("linkAs") ?? "a",
   },
   navLabel: { type: String, default: "Main" },
   menuLabel: { type: String, default: "Menu" },
@@ -111,9 +129,11 @@ function linkAttrs(to?: string, target?: string) {
   return { to, target };
 }
 
-function buttonAttrs({ to, ...button }: HeaderButton) {
+function buttonAttrs({ to, ...rest }: HeaderButton) {
+  const button = { ...rest, size: rest.size ?? props.size };
   if (!to) return button;
-  return { ...button, as: button.as ?? props.linkAs, ...linkAttrs(to) };
+  const as = button.as ?? props.linkAs;
+  return { ...button, as, ...(as === "a" ? { href: to } : { to }) };
 }
 
 function close(returnFocus = false) {
@@ -211,10 +231,12 @@ onBeforeUnmount(() => {
             v-for="item in items"
             :key="item.label"
             class="n-header-link"
-            :aria-current="isActive(item) ? 'page' : undefined"
             :aria-disabled="item.disabled ? 'true' : undefined"
             :data-active="isActive(item) ? '' : undefined"
-            v-bind="linkAttrs(item.to, item.target)"
+            v-bind="{
+              ...linkAttrs(item.to, item.target),
+              ...(isActive(item) && { 'aria-current': 'page' }),
+            }"
           >
             <NIcon v-if="item.icon" :name="item.icon" />
             {{ item.label }}
@@ -236,6 +258,7 @@ onBeforeUnmount(() => {
         v-if="hasMenu()"
         ref="toggle"
         class="n-header-toggle"
+        :size="size"
         variant="ghost"
         color="neutral"
         :icon="open ? 'i-lucide-x' : 'i-lucide-menu'"
@@ -248,6 +271,7 @@ onBeforeUnmount(() => {
       <NButton
         v-if="dashboard?.hasSidebar()"
         class="n-header-sidebar-toggle"
+        :size="size"
         variant="ghost"
         color="neutral"
         :icon="dashboard.open.value ? sidebarOpenIcon : sidebarIcon"
@@ -273,10 +297,12 @@ onBeforeUnmount(() => {
                 v-for="item in items"
                 :key="item.label"
                 class="n-header-link"
-                :aria-current="isActive(item) ? 'page' : undefined"
                 :aria-disabled="item.disabled ? 'true' : undefined"
                 :data-active="isActive(item) ? '' : undefined"
-                v-bind="linkAttrs(item.to, item.target)"
+                v-bind="{
+                  ...linkAttrs(item.to, item.target),
+                  ...(isActive(item) && { 'aria-current': 'page' }),
+                }"
               >
                 <NIcon v-if="item.icon" :name="item.icon" />
                 {{ item.label }}

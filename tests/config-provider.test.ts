@@ -378,4 +378,78 @@ describe("NConfigProvider", () => {
     });
     expect(nested.find("span").attributes("data-size")).toBe("lg");
   });
+
+  it("sets the default props of the headers and footers, unless they set their own", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: {
+        header: { sticky: true, border: false, linkAs: "span" },
+        footer: { copyrightAlign: "center", border: false, linkAs: "span" },
+      },
+      slots: {
+        default: () => [
+          h(NHeader, { title: "App" }),
+          h(NHeader, {
+            class: "own",
+            title: "App",
+            sticky: false,
+            border: true,
+            linkAs: "a",
+          }),
+          h(NFooter, { title: "App", copyright: "c" }),
+          h(NFooter, {
+            class: "own",
+            title: "App",
+            copyright: "c",
+            copyrightAlign: "right",
+            border: true,
+            linkAs: "a",
+          }),
+        ],
+      },
+    });
+    const header = wrapper.get("header:not(.own)");
+    expect(header.attributes("data-sticky")).toBe("");
+    expect(header.attributes("data-border")).toBeUndefined();
+    expect(header.get(".n-header-brand").element.tagName).toBe("SPAN");
+    const ownHeader = wrapper.get("header.own");
+    expect(ownHeader.attributes("data-sticky")).toBeUndefined();
+    expect(ownHeader.attributes("data-border")).toBe("");
+    expect(ownHeader.get(".n-header-brand").element.tagName).toBe("A");
+
+    const footer = wrapper.get("footer:not(.own)");
+    expect(footer.attributes("data-copyright-align")).toBe("center");
+    expect(footer.attributes("data-border")).toBeUndefined();
+    expect(footer.get(".n-footer-brand").element.tagName).toBe("SPAN");
+    const ownFooter = wrapper.get("footer.own");
+    expect(ownFooter.attributes("data-copyright-align")).toBe("right");
+    expect(ownFooter.attributes("data-border")).toBe("");
+    expect(ownFooter.get(".n-footer-brand").element.tagName).toBe("A");
+  });
+
+  it("merges nested header and footer defaults, where a nearer size wins", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: {
+        header: { size: "lg", sticky: true },
+        footer: { size: "lg", sticky: true },
+      },
+      slots: {
+        default: () =>
+          h(
+            NConfigProvider,
+            {
+              size: "sm",
+              header: { border: false },
+              footer: { border: false },
+            },
+            { default: () => [h(NHeader), h(NFooter)] },
+          ),
+      },
+    });
+    for (const selector of ["header", "footer"]) {
+      const element = wrapper.get(selector);
+      expect(element.attributes("data-size")).toBe("sm");
+      expect(element.attributes("data-sticky")).toBe("");
+      expect(element.attributes("data-border")).toBeUndefined();
+    }
+  });
 });

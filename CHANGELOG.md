@@ -2,6 +2,38 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.29.0] - 2026-12-30
+
+### Added
+
+- `glassLift` on `NButton`, also as `button.glassLift` on `NConfigProvider`: `false` stops a `glass` button lifting on hover.
+- `header` and `footer` on `NConfigProvider`: default props of the `NHeader`s and `NFooter`s inside. A component's own prop wins. Their types are `HeaderDefaults` and `FooterDefaults`.
+
+### Changed
+
+- `sm`, `md` and `lg` buttons and inputs are now 28, 36 and 44px high, like menu, tab and pagination rows. Buttons were 32, 40 and 46px, and inputs 32, 40 and 48px. The side padding of those buttons is 10, 12 and 14px (was 12, 16 and 20px). To keep the old sizes, add to your CSS:
+
+  ```css
+  :root {
+    --n-btn-h-sm: 2rem;
+    --n-btn-h-md: 2.5rem;
+    --n-btn-h-lg: 2.875rem;
+    --n-btn-px-sm: 0.75rem;
+    --n-btn-px-md: 1rem;
+    --n-btn-px-lg: 1.25rem;
+    --n-input-h: 2.5rem;
+    --n-input-h-sm: 2rem;
+    --n-input-h-lg: 3rem;
+  }
+  ```
+
+- `NHeader` buttons and menu toggles follow its `size`; a button's own `size` still wins.
+
+### Fixed
+
+- A `NHeader` or `NFooter` button with `as: NoofpiLink` threw an error on click.
+- With `linkAs`, the current page's link in `NHeader` and `NFooter` wasn't highlighted.
+
 ## [1.28.0] - 2026-12-29
 
 ### Added

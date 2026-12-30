@@ -308,7 +308,7 @@
     input {
       box-sizing: border-box;
       width: 100%;
-      min-height: 2.5rem;
+      min-height: 2.25rem;
       padding: 0.5rem 0.75rem;
       padding-inline-start: 2.25rem;
       border: 1px solid var(--n-file-explorer-border);

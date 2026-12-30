@@ -1308,6 +1308,8 @@ export interface ButtonProps {
   glass?: boolean;
   /** `false` removes the drop shadow and the glow of the `glass` look. Default: `true` */
   glassShadow?: boolean;
+  /** `false` stops a `glass` button lifting 1px on hover. Default: `button.glassLift` of the `NConfigProvider`, or `true` */
+  glassLift?: boolean;
   /** Full width. Responsive: `{ base: true, md: false }` */
   block?: Responsive<boolean>;
   /** Leading icon */
@@ -1331,7 +1333,7 @@ export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
  */
 export type ButtonDefaults = Pick<
   ButtonProps,
-  "variant" | "color" | "size" | "shape" | "glass" | "glassShadow"
+  "variant" | "color" | "size" | "shape" | "glass" | "glassShadow" | "glassLift"
 >;
 
 /** The glass look of controls other than buttons */
@@ -1378,7 +1380,7 @@ export interface HeaderButton extends ButtonProps {
 }
 
 export interface HeaderProps {
-  /** Default: `"md"` */
+  /** Default: `header.size` of the `NConfigProvider`, or its `size`, or `"md"` */
   size?: ComponentSize;
   /** Brand text next to the logo */
   title?: string;
@@ -1390,25 +1392,25 @@ export interface HeaderProps {
   items?: HeaderItem[];
   /** Buttons on the right. They stay in the bar on phones too; only the navigation goes in the mobile menu */
   buttons?: HeaderButton[];
-  /** Default: `false`. `true` is `"md"` */
+  /** `true` is `"md"`. Default: `header.shadow` of the `NConfigProvider`, or `false` */
   shadow?: boolean | HeaderShadow;
-  /** Stick to the top of the viewport. Default: `false` */
+  /** Stick to the top of the viewport. Default: `header.sticky` of the `NConfigProvider`, or `false` */
   sticky?: boolean;
-  /** Bottom border. Default: `true` */
+  /** Bottom border. Default: `header.border` of the `NConfigProvider`, or `true` */
   border?: boolean;
-  /** Keeps the content within `--n-header-max-w` (80rem) and centers it. Default: `true` */
+  /** Keeps the content within `--n-header-max-w` (80rem) and centers it. Default: `header.container` of the `NConfigProvider`, or `true` */
   container?: boolean;
-  /** Size of the navigation link icons, any CSS length, e.g. `"1.375em"`. Default: the font size of the links (the `--n-header-icon-size` token) */
+  /** Size of the navigation link icons, any CSS length, e.g. `"1.375em"`. Default: `header.iconSize` of the `NConfigProvider`, or the font size of the links (the `--n-header-icon-size` token) */
   iconSize?: string;
-  /** Background in light mode, any CSS color, e.g. `"transparent"`. Default: the `--n-header-bg` token */
+  /** Background in light mode, any CSS color, e.g. `"transparent"`. Default: `header.background` of the `NConfigProvider`, or the `--n-header-bg` token */
   background?: string;
-  /** Background in dark mode, any CSS color. Default: the dark `--n-header-bg` token */
+  /** Background in dark mode, any CSS color. Default: `header.darkBackground` of the `NConfigProvider`, or the dark `--n-header-bg` token */
   darkBackground?: string;
-  /** Width from which the navigation is shown instead of the menu button. Default: `"md"` */
+  /** Width from which the navigation is shown instead of the menu button. Default: `header.breakpoint` of the `NConfigProvider`, or `"md"` */
   breakpoint?: HeaderBreakpoint;
-  /** Where the navigation sits in the bar: next to the logo, centered between the logo and the buttons, or next to the buttons. Default: `"left"` */
+  /** Where the navigation sits in the bar: next to the logo, centered between the logo and the buttons, or next to the buttons. Default: `header.navAlign` of the `NConfigProvider`, or `"left"` */
   navAlign?: HeaderNavAlign;
-  /** Element or component of the links, e.g. `NuxtLink`. Default: `"a"` */
+  /** Element or component of the links, e.g. `NuxtLink`. Default: `header.linkAs` of the `NConfigProvider`, or `"a"` */
   linkAs?: string | Component;
   /** Accessible name of the navigation. Default: `"Main"` */
   navLabel?: string;
@@ -1423,6 +1425,22 @@ export interface HeaderProps {
   /** Mobile menu state (`v-model:open`) */
   open?: boolean;
 }
+
+/** The `NHeader` props that `NConfigProvider`'s `header` can set for every header inside it */
+export type HeaderDefaults = Pick<
+  HeaderProps,
+  | "size"
+  | "sticky"
+  | "border"
+  | "container"
+  | "linkAs"
+  | "navAlign"
+  | "breakpoint"
+  | "shadow"
+  | "iconSize"
+  | "background"
+  | "darkBackground"
+>;
 
 export const DASHBOARD_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
 
@@ -1544,7 +1562,7 @@ export interface FooterColumn {
 export type FooterButton = HeaderButton;
 
 export interface FooterProps {
-  /** Default: `"md"` */
+  /** Default: `footer.size` of the `NConfigProvider`, or its `size`, or `"md"` */
   size?: ComponentSize;
   /** Brand text next to the logo */
   title?: string;
@@ -1560,21 +1578,34 @@ export interface FooterProps {
   buttons?: FooterButton[];
   /** Text of the bottom bar */
   copyright?: string;
-  /** Which side of the columns the brand sits on, once the footer is at least `28rem` wide. Default: `"left"` */
+  /** Which side of the columns the brand sits on, once the footer is at least `28rem` wide. Default: `footer.brandAlign` of the `NConfigProvider`, or `"left"` */
   brandAlign?: FooterBrandAlign;
-  /** Where the copyright sits once the footer is at least `28rem` wide (it's centered below that). Default: `"left"` */
+  /** Where the copyright sits once the footer is at least `28rem` wide (it's centered below that). Default: `footer.copyrightAlign` of the `NConfigProvider`, or `"left"` */
   copyrightAlign?: FooterCopyrightAlign;
-  /** Top border. Default: `true` */
+  /** Top border. Default: `footer.border` of the `NConfigProvider`, or `true` */
   border?: boolean;
-  /** Stays at the bottom of the screen while scrolling, keeping its place in the page. Default: `false` */
+  /** Stays at the bottom of the screen while scrolling, keeping its place in the page. Default: `footer.sticky` of the `NConfigProvider`, or `false` */
   sticky?: boolean;
-  /** Stays at the bottom of the screen, taking no space, so it covers what is behind it. Wins over `sticky`. Default: `false` */
+  /** Stays at the bottom of the screen, taking no space, so it covers what is behind it. Wins over `sticky`. Default: `footer.fixed` of the `NConfigProvider`, or `false` */
   fixed?: boolean;
-  /** Keeps the content within `--n-footer-max-w` (`80rem`) and centers it. Default: `true` */
+  /** Keeps the content within `--n-footer-max-w` (`80rem`) and centers it. Default: `footer.container` of the `NConfigProvider`, or `true` */
   container?: boolean;
-  /** Element or component of the links, e.g. `NuxtLink`. Default: `"a"` */
+  /** Element or component of the links, e.g. `NuxtLink`. Default: `footer.linkAs` of the `NConfigProvider`, or `"a"` */
   linkAs?: string | Component;
 }
+
+/** The `NFooter` props that `NConfigProvider`'s `footer` can set for every footer inside it */
+export type FooterDefaults = Pick<
+  FooterProps,
+  | "size"
+  | "sticky"
+  | "border"
+  | "container"
+  | "linkAs"
+  | "brandAlign"
+  | "copyrightAlign"
+  | "fixed"
+>;
 
 /** The part of a Zod issue that `NForm` reads */
 export interface FormIssue {

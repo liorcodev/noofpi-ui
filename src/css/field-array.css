@@ -15,7 +15,7 @@
     --n-field-array-edge: var(--ui-neutral-200);
     --n-field-array-card-bg: transparent;
     /* Height of the first line of a row, which its buttons are centered on. Set it to match taller fields */
-    --n-field-array-line: var(--n-input-h, 2.5rem);
+    --n-field-array-line: var(--n-input-h, 2.25rem);
 
     @variant dark {
       --n-field-array-edge: var(--ui-neutral-800);
@@ -35,13 +35,13 @@
       --n-field-array-gap: 0.5rem;
       --n-field-array-row-gap: 0.25rem;
       --n-field-array-card-p: 0.5rem;
-      --n-field-array-line: calc(var(--n-input-h, 2.5rem) - 0.5rem);
+      --n-field-array-line: calc(var(--n-input-h, 2.25rem) - 0.5rem);
     }
     &[data-size="lg"] {
       --n-field-array-gap: 1rem;
       --n-field-array-row-gap: 0.75rem;
       --n-field-array-card-p: 1rem;
-      --n-field-array-line: calc(var(--n-input-h, 2.5rem) + 0.5rem);
+      --n-field-array-line: calc(var(--n-input-h, 2.25rem) + 0.5rem);
     }
 
     &[data-invalid] {
