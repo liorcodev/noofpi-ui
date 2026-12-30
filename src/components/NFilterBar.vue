@@ -15,7 +15,6 @@ import type {
   DateRange,
   FilterBarFilter,
   FilterBarProps,
-  FilterBarSort,
   FilterBarSortOption,
   FilterBarValue,
   FilterBarView,

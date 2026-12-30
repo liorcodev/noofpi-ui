@@ -2,6 +2,12 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-12-30
+
+### Fixed
+
+- Type-checking failed in projects with `noUnusedLocals`, because of unused declarations in `NCommandPalette` and `NFilterBar`.
+
 ## [2.0.0] - 2026-12-30
 
 ### Added

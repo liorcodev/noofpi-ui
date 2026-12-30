@@ -48,7 +48,6 @@ defineSlots<{
 
 const mounted = ref(false);
 const input = ref<HTMLInputElement>();
-const list = ref<HTMLElement>();
 const active = ref(-1);
 const rootId = useId();
 let locked = false;
@@ -238,7 +237,6 @@ onBeforeUnmount(() => {
 
           <div
             :id="`${rootId}-list`"
-            ref="list"
             class="n-command-palette-list"
             role="listbox"
             :aria-label="label"
