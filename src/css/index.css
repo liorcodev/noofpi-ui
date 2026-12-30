@@ -49,6 +49,7 @@
 @import "./key-value.css";
 @import "./label.css";
 @import "./layout.css";
+@import "./lightbox.css";
 @import "./loading-indicator.css";
 @import "./main.css";
 @import "./marquee.css";
@@ -58,6 +59,8 @@
 @import "./page-header.css";
 @import "./pagination.css";
 @import "./parallax.css";
+@import "./phone-input.css";
+@import "./picker.css";
 @import "./popover.css";
 @import "./progress.css";
 @import "./qr-code.css";

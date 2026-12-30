@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  sheenGlassProps,
+  useGlassAttr,
+} from "../internal/config";
 import { computed, type PropType } from "vue";
 import type { ButtonColor, PaginationSize } from "../types";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NPagination" });
 
-const glassAttr = useGlassAttr();
-
 const props = defineProps({
-  ...glassProps,
+  ...sheenGlassProps("pagination"),
   total: { type: Number, default: 0 },
   pageSize: { type: Number, default: 10 },
   /** Pages shown on each side of the current one */
@@ -17,8 +20,14 @@ const props = defineProps({
   /** Pages always shown at the start and the end */
   boundaries: { type: Number, default: 1 },
   showEdges: { type: Boolean, default: false },
-  size: { type: String as PropType<PaginationSize>, default: defaultSize },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  size: {
+    type: String as PropType<PaginationSize>,
+    default: () => configDefault("pagination", "size") ?? defaultSize(),
+  },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("pagination", "color") ?? "primary",
+  },
   label: { type: String, default: "Pagination" },
   prevLabel: { type: String, default: "Previous page" },
   nextLabel: { type: String, default: "Next page" },
@@ -31,6 +40,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
 });
 
+const glassAttr = useGlassAttr(props);
 const model = defineModel<number>({ default: 1 });
 
 const count = computed(() => {

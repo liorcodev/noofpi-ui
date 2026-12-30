@@ -59,7 +59,8 @@
     &[data-size="sm"] {
       --n-avatar-size: var(--n-avatar-size-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-avatar-size: var(--n-avatar-size-md);
     }
     &[data-size="lg"] {

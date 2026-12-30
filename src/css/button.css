@@ -25,6 +25,12 @@
     --n-btn-gap-md: 0.5rem;
     --n-btn-icon-md: 1.125rem;
 
+    --n-btn-h-md-lg: 2.5rem;
+    --n-btn-px-md-lg: 0.8125rem;
+    --n-btn-fs-md-lg: 0.875rem;
+    --n-btn-gap-md-lg: 0.5rem;
+    --n-btn-icon-md-lg: 1.125rem;
+
     --n-btn-h-lg: 2.75rem;
     --n-btn-px-lg: 0.875rem;
     --n-btn-fs-lg: 1rem;
@@ -46,7 +52,7 @@
 }
 
 /* Responsive props are classes like `md:n-size-lg`; Tailwind can't see them being assembled in NButton */
-@source inline("{,sm:,md:,lg:,xl:,2xl:}n-size-{xxs,xs,sm,md,lg,xl,xxl}");
+@source inline("{,sm:,md:,lg:,xl:,2xl:}n-size-{xxs,xs,sm,md,md-lg,lg,xl,xxl}");
 @source inline("{,sm:,md:,lg:,xl:,2xl:}n-shape-{rounded,square,pill,circle}");
 @source inline("{,sm:,md:,lg:,xl:,2xl:}n-{block,inline}");
 
@@ -77,6 +83,13 @@
   --n-btn-fs: var(--n-btn-fs-md);
   --n-btn-gap: var(--n-btn-gap-md);
   --n-btn-icon: var(--n-btn-icon-md);
+}
+@utility n-size-md-lg {
+  --n-btn-h: var(--n-btn-h-md-lg);
+  --n-btn-px: var(--n-btn-px-md-lg);
+  --n-btn-fs: var(--n-btn-fs-md-lg);
+  --n-btn-gap: var(--n-btn-gap-md-lg);
+  --n-btn-icon: var(--n-btn-icon-md-lg);
 }
 @utility n-size-lg {
   --n-btn-h: var(--n-btn-h-lg);

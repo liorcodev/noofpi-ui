@@ -10,7 +10,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NSidebar" });
 
 const props = defineProps({
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  size: { type: String as PropType<ComponentSize>, default: undefined },
   items: { type: Array as PropType<HeaderItem[]>, default: () => [] },
   groups: { type: Array as PropType<SidebarGroup[]>, default: () => [] },
   border: { type: Boolean, default: true },
@@ -37,6 +37,10 @@ defineSlots<{
 }>();
 
 const dashboard = inject(DASHBOARD_KEY, undefined);
+const fallbackSize = defaultSize();
+const currentSize = computed(
+  () => props.size ?? dashboard?.size() ?? fallbackSize,
+);
 
 // In a dashboard's drawer (below its breakpoint) the sidebar is always full width
 const canCollapse = computed(
@@ -76,7 +80,7 @@ function linkAttrs(item: HeaderItem) {
 <template>
   <nav
     class="n-sidebar"
-    :data-size="size"
+    :data-size="currentSize"
     :aria-label="label"
     :style="iconSize ? { '--n-sidebar-icon-size': iconSize } : undefined"
     :data-border="border ? '' : undefined"

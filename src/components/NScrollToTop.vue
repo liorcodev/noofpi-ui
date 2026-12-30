@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, type PropType } from "vue";
 import type { ButtonIcon } from "../types";
-import { glassProps } from "../internal/config";
+import { configDefault, passedGlassProps } from "../internal/config";
 import NButton from "./NButton.vue";
 
 defineOptions({ name: "NScrollToTop", inheritAttrs: false });
 
 const props = defineProps({
-  ...glassProps,
+  ...passedGlassProps("scrollToTop"),
   /** Pixels scrolled before the button shows up */
   threshold: { type: Number, default: 400 },
   /** Accessible name of the button */
@@ -20,6 +20,14 @@ const props = defineProps({
 });
 
 const visible = ref(false);
+// Attributes such as `variant` win over these; an unset one is left to `NButton`
+const appearance = {
+  variant: configDefault("scrollToTop", "variant"),
+  color: configDefault("scrollToTop", "color"),
+  size: configDefault("scrollToTop", "size"),
+  shape: configDefault("scrollToTop", "shape"),
+  glassLift: configDefault("scrollToTop", "glassLift"),
+};
 // The element that scrolls the page, or null when the window itself does (as in `NDashboard`)
 let scroller: Element | null = null;
 
@@ -71,10 +79,11 @@ onBeforeUnmount(() => {
   <Transition name="n-scroll-to-top">
     <NButton
       v-if="visible"
-      v-bind="$attrs"
+      v-bind="{ ...appearance, ...$attrs }"
       class="n-scroll-to-top"
       :glass="glass"
       :glass-shadow="glassShadow"
+      :glass-sheen="glassSheen"
       :icon="icon"
       :aria-label="label"
       :title="label"

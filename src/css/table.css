@@ -88,7 +88,8 @@
     }
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-table-px: var(--n-table-px-md);
       --n-table-py: var(--n-table-py-md);
       --n-table-fs: var(--n-table-fs-md);

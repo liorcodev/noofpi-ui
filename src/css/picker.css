@@ -1,0 +1,116 @@
+/* The menus of `NThemePicker` and `NColorModePicker`. Override the tokens in your CSS, e.g. `:root { --n-picker-dot-size: 1.75rem; }` */
+@source inline("i-lucide-{palette,sun,moon,monitor,check}");
+@layer base {
+  :root {
+    /* Color circle of `menu-style="list"` */
+    --n-picker-dot-size: 1.25rem;
+    /* Color block and smallest width of a preview card */
+    --n-picker-swatch-h: 1.75rem;
+    --n-picker-card-w: 7rem;
+  }
+}
+
+@layer components {
+  .n-popover:has(> .n-picker-menu) {
+    --n-popover-min-w: 10rem;
+
+    padding: 0.25rem;
+  }
+
+  .n-picker-menu {
+    display: grid;
+    gap: 0.125rem;
+    max-height: min(20rem, calc(100vh - 2rem));
+    overflow-y: auto;
+
+    &[data-cards] {
+      grid-template-columns: repeat(2, minmax(var(--n-picker-card-w), 1fr));
+      gap: 0.375rem;
+      padding: 0.25rem;
+
+      &:has(> :only-child) {
+        grid-template-columns: minmax(var(--n-picker-card-w), 1fr);
+      }
+    }
+  }
+
+  .n-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--n-item-h);
+    padding: var(--n-item-py) 0.625rem;
+    border: 0;
+    border-radius: calc(var(--ui-radius, 0.5rem) - 0.125rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--n-item-fs);
+    line-height: 1.25;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ui-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-primary-500);
+      outline-offset: -2px;
+    }
+
+    &[aria-checked="true"] {
+      font-weight: 500;
+    }
+
+    .n-picker-menu[data-cards] & {
+      flex-wrap: wrap;
+      padding: 0.5rem;
+      box-shadow: inset 0 0 0 1px var(--ui-neutral-200);
+
+      @variant dark {
+        box-shadow: inset 0 0 0 1px var(--ui-neutral-700);
+      }
+    }
+
+    .n-picker-menu[data-cards] &[aria-checked="true"] {
+      box-shadow: inset 0 0 0 2px var(--ui-primary-500);
+    }
+  }
+
+  .n-picker-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .n-picker-check {
+    flex-shrink: 0;
+    color: var(--ui-primary-500);
+  }
+
+  .n-picker-swatches {
+    display: flex;
+    width: 100%;
+    height: var(--n-picker-swatch-h);
+    overflow: hidden;
+    border-radius: calc(var(--ui-radius, 0.5rem) - 0.25rem);
+  }
+
+  .n-picker-swatch {
+    flex: 1;
+  }
+
+  .n-picker-dot {
+    flex-shrink: 0;
+    width: var(--n-picker-dot-size);
+    height: var(--n-picker-dot-size);
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+
+    @variant dark {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    }
+  }
+}

@@ -19,7 +19,13 @@ import {
   type AccessibilityToggle,
   type ComponentSize,
 } from "../types";
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  glassAttr,
+  globalGlass,
+  passedGlassProps,
+} from "../internal/config";
 import {
   ACCESSIBILITY_LABELS,
   applyAccessibilitySettings,
@@ -33,11 +39,14 @@ import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NAccessibility", inheritAttrs: false });
 
-const glassAttr = useGlassAttr();
+const providerGlass = globalGlass();
 
 const props = defineProps({
-  ...glassProps,
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  ...passedGlassProps("accessibility"),
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => configDefault("accessibility", "size") ?? defaultSize(),
+  },
   features: {
     type: Array as PropType<AccessibilityFeature[]>,
     default: () => ["fontSize", "contrast", ...ACCESSIBILITY_TOGGLES],
@@ -76,6 +85,14 @@ const panel = ref<HTMLElement>();
 const text = computed(() => ({ ...ACCESSIBILITY_LABELS, ...props.labels }));
 const offers = (feature: AccessibilityFeature) =>
   props.features.includes(feature);
+
+const optionGlass = computed(() =>
+  glassAttr(
+    props.glass ?? providerGlass?.enable ?? false,
+    props.glassShadow ?? providerGlass?.shadow ?? true,
+    props.glassSheen ?? providerGlass?.sheen ?? true,
+  ),
+);
 
 const TOGGLE_ICONS: Record<AccessibilityToggle, string> = {
   grayscale: "i-lucide-droplets",
@@ -242,6 +259,7 @@ onBeforeUnmount(() => {
         class="n-accessibility-trigger"
         :glass="glass"
         :glass-shadow="glassShadow"
+        :glass-sheen="glassSheen"
         shape="circle"
         size="lg"
         icon="i-lucide-accessibility"
@@ -328,7 +346,7 @@ onBeforeUnmount(() => {
                   :key="option.value"
                   type="button"
                   class="n-accessibility-option n-glass"
-                  :data-glass="glassAttr(glass, glassShadow)"
+                  :data-glass="optionGlass"
                   :aria-pressed="
                     settings.contrast === option.value ? 'true' : 'false'
                   "
@@ -353,7 +371,7 @@ onBeforeUnmount(() => {
                 :key="toggle"
                 type="button"
                 class="n-accessibility-option n-glass"
-                :data-glass="glassAttr(glass, glassShadow)"
+                :data-glass="optionGlass"
                 :aria-pressed="settings[toggle] ? 'true' : 'false'"
                 @click="update({ [toggle]: !settings[toggle] })"
               >

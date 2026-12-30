@@ -44,7 +44,8 @@
     &[data-size="sm"] {
       --n-dialog-w: 24rem;
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-dialog-w: 32rem;
     }
     &[data-size="lg"] {

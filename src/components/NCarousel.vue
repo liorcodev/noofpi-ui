@@ -8,16 +8,22 @@ import {
   type PropType,
 } from "vue";
 import type { ButtonColor, CarouselItem, ComponentSize } from "../types";
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  sheenGlassProps,
+  useGlassAttr,
+} from "../internal/config";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCarousel" });
 
-const glassAttr = useGlassAttr();
-
 const props = defineProps({
-  ...glassProps,
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  ...sheenGlassProps("carousel"),
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => configDefault("carousel", "size") ?? defaultSize(),
+  },
   items: { type: Array as PropType<CarouselItem[]>, default: () => [] },
   perView: { type: Number, default: 1 },
   gap: { type: String, default: "1rem" },
@@ -28,7 +34,10 @@ const props = defineProps({
   pauseOnHover: { type: Boolean, default: true },
   arrows: { type: Boolean, default: true },
   indicators: { type: Boolean, default: true },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("carousel", "color") ?? "primary",
+  },
   label: { type: String, default: undefined },
   prevLabel: { type: String, default: "Previous slide" },
   nextLabel: { type: String, default: "Next slide" },
@@ -59,6 +68,7 @@ const scrollable = computed(() => maxIndex.value > 0);
 const atStart = computed(() => !props.loop && current.value <= 0);
 const atEnd = computed(() => !props.loop && current.value >= maxIndex.value);
 
+const glassAttr = useGlassAttr(props);
 const viewport = ref<HTMLElement>();
 const reducedMotion = ref(false);
 const playing = ref(true);

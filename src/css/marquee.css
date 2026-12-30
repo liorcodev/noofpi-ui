@@ -1,11 +1,15 @@
 /* Responsive `size` props are classes like `md:n-marquee-size-lg`; Tailwind can't see them being assembled in NMarquee */
-@source inline("{sm:,md:,lg:,xl:,2xl:}n-marquee-size-{sm,md,lg}");
+@source inline("{sm:,md:,lg:,xl:,2xl:}n-marquee-size-{sm,md,md-lg,lg}");
 
 @utility n-marquee-size-sm {
   --n-marquee-gap: 0.5rem;
   --n-marquee-logo-h: 1.5rem;
 }
 @utility n-marquee-size-md {
+  --n-marquee-gap: 0.75rem;
+  --n-marquee-logo-h: 2rem;
+}
+@utility n-marquee-size-md-lg {
   --n-marquee-gap: 0.75rem;
   --n-marquee-logo-h: 2rem;
 }

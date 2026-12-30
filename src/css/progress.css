@@ -32,7 +32,8 @@
     min-width: 0;
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-progress-h: var(--n-progress-h-md);
     }
     &[data-size="xs"] {

@@ -35,7 +35,8 @@
       --n-kbd-h: var(--n-kbd-h-sm);
       --n-kbd-fs: var(--n-kbd-fs-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-kbd-h: var(--n-kbd-h-md);
       --n-kbd-fs: var(--n-kbd-fs-md);
     }

@@ -77,6 +77,53 @@ const countries = useCountries(); // or useCountries({ locale: "he", iconClass: 
 </template>
 ```
 
+`NCountry` shows a country by its code, and `NPhoneInput` is a phone number field with a country dropdown. They need the same optional peers, and are auto-imported when those are installed.
+
+```vue
+<NPhoneInput v-model="phone" v-model:country="country" />
+<!-- phone: "+972501234567", country: "IL" -->
+```
+
+## Defaults
+
+`NConfigProvider` sets the defaults of the components inside. `glass` applies to every component with the glass look, and each component's own config wins over it. `button` applies to buttons only.
+
+```vue
+<NConfigProvider
+  size="sm"
+  :glass="{ enable: true, shadow: false, sheen: false }"
+  :button="{ glassSheen: true, glassLift: false, size: 'lg' }"
+  :switch="{ glass: false }"
+  :badge="{ glass: false, variant: 'soft' }"
+>
+  <!-- Components -->
+</NConfigProvider>
+```
+
+## Light/dark mode and themes
+
+Point the plugin at the `theme.js` and `theme.d.ts` exported by Color Theme Studio, and keep importing its `theme.css` as above:
+
+```ts
+noofpiUi({
+  colorMode: {
+    themeJs: "app/assets/theme.js",
+    themeTypes: "app/assets/theme.d.ts", // optional, types the theme names
+  },
+});
+```
+
+The saved or system light/dark mode and the saved theme are applied before first paint. `useTheme` reads and changes them, and `<NThemePicker />` and `<NColorModePicker />` are ready-made controls for them. `<NThemePicker menu-style="list" />` lists the themes in one column, each with a color circle, instead of preview cards. `circle-size`, `card-width` and `swatch-height` set their sizes, e.g. `circle-size="2rem"`.
+
+```ts
+import { useTheme } from "noofpi-ui";
+
+const { mode, isDark, theme, themes, setTheme } = useTheme();
+
+mode.value = "dark"; // "light", "dark" or "system"
+setTheme("ocean-blue");
+```
+
 ## Theming
 
 Components are styled by `--ui-*` CSS variables. Override them with plain CSS after the import:

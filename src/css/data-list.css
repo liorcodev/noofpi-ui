@@ -40,7 +40,8 @@
     min-width: 0;
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-data-list-py: var(--n-data-list-py-md);
       --n-data-list-fs: var(--n-data-list-fs-md);
     }

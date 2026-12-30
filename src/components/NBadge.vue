@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { badgeGlassProps, defaultSize, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  glassAttr,
+  sheenGlassProps,
+} from "../internal/config";
 import { useSlots, type PropType } from "vue";
 import type {
   BadgeProps,
@@ -17,12 +22,23 @@ const props = defineProps({
     default: "span",
   },
   label: { type: [String, Number], default: undefined },
-  variant: { type: String as PropType<BadgeVariant>, default: "solid" },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<BadgeSize>, default: defaultSize },
-  pill: { type: Boolean, default: false },
-  glass: badgeGlassProps.glass,
-  glassShadow: badgeGlassProps.glassShadow,
+  variant: {
+    type: String as PropType<BadgeVariant>,
+    default: () => configDefault("badge", "variant") ?? "solid",
+  },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("badge", "color") ?? "primary",
+  },
+  size: {
+    type: String as PropType<BadgeSize>,
+    default: () => configDefault("badge", "size") ?? defaultSize(),
+  },
+  pill: {
+    type: Boolean,
+    default: () => configDefault("badge", "pill") ?? false,
+  },
+  ...sheenGlassProps("badge"),
   icon: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
     default: undefined,
@@ -34,7 +50,6 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const glassAttr = useGlassAttr();
 
 const hasLabel = () =>
   (props.label !== undefined && props.label !== "") || Boolean(slots.default);
@@ -60,7 +75,7 @@ function isLowercaseLabel() {
   <component
     :is="as"
     class="n-badge n-glass"
-    :data-glass="glassAttr(glass, glassShadow)"
+    :data-glass="glassAttr(glass, glassShadow, glassSheen)"
     :data-variant="variant"
     :data-color="color"
     :data-size="size"

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { inject, provide, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
-import { glassProps, toGlobalSize } from "../internal/config";
+import {
+  configDefault,
+  passedGlassProps,
+  toGlobalSize,
+} from "../internal/config";
 import type {
   ButtonColor,
   ButtonSize,
@@ -15,7 +19,7 @@ import NCheckbox from "./NCheckbox.vue";
 defineOptions({ name: "NCheckboxGroup" });
 
 defineProps({
-  ...glassProps,
+  ...passedGlassProps("checkboxGroup"),
   items: { type: Array as PropType<readonly ChoiceItem[]>, required: true },
   orientation: {
     type: String as PropType<ChoiceOrientation>,
@@ -29,12 +33,21 @@ defineProps({
   invalid: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   /** Accent of the checkboxes; in button mode the color of the buttons, see `NCheckButton` */
-  color: { type: String as PropType<ButtonColor>, default: undefined },
-  size: { type: String as PropType<ButtonSize>, default: undefined },
-  variant: { type: String as PropType<ButtonVariant>, default: undefined },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("checkboxGroup", "color"),
+  },
+  size: {
+    type: String as PropType<ButtonSize>,
+    default: () => configDefault("checkboxGroup", "size"),
+  },
+  variant: {
+    type: String as PropType<ButtonVariant>,
+    default: () => configDefault("checkboxGroup", "variant"),
+  },
   checkedVariant: {
     type: String as PropType<ButtonVariant>,
-    default: undefined,
+    default: () => configDefault("checkboxGroup", "checkedVariant"),
   },
 });
 
@@ -66,6 +79,7 @@ provide(FIELD_KEY, null);
         :checked-variant="checkedVariant"
         :glass="glass"
         :glass-shadow="glassShadow"
+        :glass-sheen="glassSheen"
       />
       <div v-else class="n-choice">
         <NCheckbox

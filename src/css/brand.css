@@ -30,7 +30,8 @@
       --n-brand-logo: var(--n-brand-logo-sm);
       gap: 0.375rem;
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-brand-fs: var(--n-brand-fs-md);
       --n-brand-logo: var(--n-brand-logo-md);
     }

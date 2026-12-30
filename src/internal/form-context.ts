@@ -10,6 +10,8 @@ export interface FormContext {
 /** Provided by `NFormField` to the control inside it (`NInput`) */
 export interface FieldContext {
   id: string;
+  /** Whether the field renders a label */
+  labelled: ComputedRef<boolean>;
   invalid: ComputedRef<boolean>;
   describedBy: ComputedRef<string | undefined>;
 }

@@ -3,6 +3,7 @@ import { countries, flagIcon } from "./internal/countries";
 import type { SelectItem } from "./types";
 
 export { default as NCountry } from "./components/NCountry.vue";
+export { default as NPhoneInput } from "./components/NPhoneInput.vue";
 
 /**
  * Countries as `NSelect` / `NCombobox` items: the ISO 3166-1 alpha-2 code as `value`, the name as `label`

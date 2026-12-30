@@ -38,7 +38,8 @@
     &[data-size="sm"] {
       --n-title-fs: var(--n-title-fs-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-title-fs: var(--n-title-fs-md);
     }
     &[data-size="lg"] {

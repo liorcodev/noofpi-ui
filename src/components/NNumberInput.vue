@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import { computed, inject, ref, useAttrs, watch, type PropType } from "vue";
 import type { InputSize } from "../types";
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  sheenGlassProps,
+  useGlassAttr,
+} from "../internal/config";
 import { FIELD_KEY } from "../internal/form-context";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NNumberInput", inheritAttrs: false });
 
-const glassAttr = useGlassAttr();
-
 const props = defineProps({
-  ...glassProps,
-  size: { type: String as PropType<InputSize>, default: defaultSize },
+  ...sheenGlassProps("numberInput"),
+  size: {
+    type: String as PropType<InputSize>,
+    default: () => configDefault("numberInput", "size") ?? defaultSize(),
+  },
   min: { type: Number, default: undefined },
   max: { type: Number, default: undefined },
   /** How much the buttons and the arrow keys change the value (PageUp/PageDown change it by 10 steps) */
@@ -23,6 +29,7 @@ const props = defineProps({
   incrementLabel: { type: String, default: "Increase" },
 });
 
+const glassAttr = useGlassAttr(props);
 // `undefined` while the input is empty
 const model = defineModel<number | undefined>();
 const field = inject(FIELD_KEY, null);

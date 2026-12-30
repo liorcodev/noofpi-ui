@@ -27,10 +27,7 @@ import NIcon from "./NIcon.vue";
 defineOptions({ name: "NHeader" });
 
 const props = defineProps({
-  size: {
-    type: String as PropType<ComponentSize>,
-    default: () => headerDefault("size") ?? defaultSize(),
-  },
+  size: { type: String as PropType<ComponentSize>, default: undefined },
   title: { type: String, default: undefined },
   logo: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
@@ -98,6 +95,10 @@ const slots = defineSlots<{
 
 const root = ref<HTMLElement>();
 const dashboard = inject(DASHBOARD_KEY, undefined);
+const fallbackSize = headerDefault("size") ?? defaultSize();
+const currentSize = computed(
+  () => props.size ?? dashboard?.size() ?? fallbackSize,
+);
 const hasSidebar = () => !!dashboard?.hasSidebar();
 // The buttons always stay in the bar, so the menu holds the navigation only. Without anything to show there's no menu button
 const hasMenu = () => props.items.length > 0 || !!slots.nav || !!slots.mobile;
@@ -130,7 +131,7 @@ function linkAttrs(to?: string, target?: string) {
 }
 
 function buttonAttrs({ to, ...rest }: HeaderButton) {
-  const button = { ...rest, size: rest.size ?? props.size };
+  const button = { ...rest, size: rest.size ?? currentSize.value };
   if (!to) return button;
   const as = button.as ?? props.linkAs;
   return { ...button, as, ...(as === "a" ? { href: to } : { to }) };
@@ -196,7 +197,7 @@ onBeforeUnmount(() => {
   <header
     ref="root"
     class="n-header"
-    :data-size="size"
+    :data-size="currentSize"
     :data-shadow="shadowSize"
     :data-sticky="sticky ? '' : undefined"
     :data-border="border ? '' : undefined"
@@ -258,7 +259,7 @@ onBeforeUnmount(() => {
         v-if="hasMenu()"
         ref="toggle"
         class="n-header-toggle"
-        :size="size"
+        :size="currentSize"
         variant="ghost"
         color="neutral"
         :icon="open ? 'i-lucide-x' : 'i-lucide-menu'"
@@ -271,7 +272,7 @@ onBeforeUnmount(() => {
       <NButton
         v-if="dashboard?.hasSidebar()"
         class="n-header-sidebar-toggle"
-        :size="size"
+        :size="currentSize"
         variant="ghost"
         color="neutral"
         :icon="dashboard.open.value ? sidebarOpenIcon : sidebarIcon"

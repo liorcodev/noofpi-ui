@@ -4,6 +4,7 @@
   :root {
     --n-pagination-item-sm: 1.75rem;
     --n-pagination-item-md: 2.25rem;
+    --n-pagination-item-md-lg: 2.5rem;
     --n-pagination-item-lg: 2.75rem;
     --n-pagination-fg: var(--ui-neutral-800);
     --n-pagination-muted: var(--ui-neutral-400);
@@ -36,6 +37,9 @@
     &[data-size="sm"] {
       --n-pagination-item: var(--n-pagination-item-sm);
       font-size: 0.75rem;
+    }
+    &[data-size="md-lg"] {
+      --n-pagination-item: var(--n-pagination-item-md-lg);
     }
     &[data-size="lg"] {
       --n-pagination-item: var(--n-pagination-item-lg);

@@ -338,7 +338,8 @@ const describedBy = computed(() => {
 });
 
 const buttonSize = computed<ButtonSize>(
-  () => ({ sm: "xs", md: "sm", lg: "md" })[props.size] as ButtonSize,
+  () =>
+    ({ sm: "xs", md: "sm", "md-lg": "sm", lg: "md" })[props.size] as ButtonSize,
 );
 const addSize = computed<ButtonSize>(() => props.size);
 const rowName = (index: number) => `${props.itemLabel} ${index + 1}`;

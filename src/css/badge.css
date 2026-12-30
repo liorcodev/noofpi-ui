@@ -77,7 +77,8 @@
       --n-badge-fs: var(--n-badge-fs-sm);
       --n-badge-icon: var(--n-badge-icon-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-badge-h: var(--n-badge-h-md);
       --n-badge-px: var(--n-badge-px-md);
       --n-badge-fs: var(--n-badge-fs-md);

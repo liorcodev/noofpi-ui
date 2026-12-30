@@ -36,7 +36,8 @@
     }
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-stepper-indicator: var(--n-stepper-indicator-md);
     }
     &[data-size="sm"] {

@@ -18,6 +18,7 @@
     --n-sidebar-icon-sm: var(--n-item-icon-sm);
     --n-sidebar-label-fs-sm: 0.6875rem;
     --n-sidebar-link-px-sm: 0.625rem;
+    --n-sidebar-item-h-md-lg: var(--n-item-h-md-lg);
     --n-sidebar-fs-lg: var(--n-item-fs-lg);
     --n-sidebar-item-h-lg: var(--n-item-h-lg);
     --n-sidebar-icon-lg: var(--n-item-icon-lg);
@@ -55,6 +56,9 @@
       --n-sidebar-icon: var(--n-sidebar-icon-sm);
       --n-sidebar-label-fs: var(--n-sidebar-label-fs-sm);
       --n-sidebar-link-px: var(--n-sidebar-link-px-sm);
+    }
+    &[data-size="md-lg"] {
+      --n-sidebar-item-h: var(--n-sidebar-item-h-md-lg);
     }
     &[data-size="lg"] {
       --n-sidebar-fs: var(--n-sidebar-fs-lg);

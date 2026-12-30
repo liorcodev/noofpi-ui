@@ -25,7 +25,8 @@
     font-size: 0.875rem;
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-timeline-indicator: var(--n-timeline-indicator-md);
     }
     &[data-size="sm"] {

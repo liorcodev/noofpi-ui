@@ -18,7 +18,7 @@ import { defaultSize } from "../internal/config";
 defineOptions({ name: "NDashboard" });
 
 const props = defineProps({
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  size: { type: String as PropType<ComponentSize>, default: undefined },
   breakpoint: {
     type: String as PropType<DashboardBreakpoint>,
     default: "lg",
@@ -44,6 +44,8 @@ const slots = defineSlots<{
 }>();
 
 const panelId = useId();
+// Not the prop's default: the header and sidebar only take a size that is set on the dashboard
+const fallbackSize = defaultSize();
 // Assumes a wide viewport until mounted: a drawer that's hidden anyway needs no correction
 const desktop = ref(true);
 
@@ -53,6 +55,7 @@ const BREAKPOINT_REM = { sm: 40, md: 48, lg: 64, xl: 80 } as const;
 provide(DASHBOARD_KEY, {
   open,
   hasSidebar: () => !!slots.sidebar,
+  size: () => props.size,
   desktop,
   panelId,
   toggle: () => (open.value = !open.value),
@@ -90,7 +93,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="n-dashboard"
-    :data-size="size"
+    :data-size="size ?? fallbackSize"
     :data-breakpoint="breakpoint"
     :data-open="open ? '' : undefined"
     :style="{

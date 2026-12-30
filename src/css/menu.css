@@ -12,6 +12,7 @@
     --n-menu-py-sm: 0.375rem;
     --n-menu-px-sm: 0.5rem;
     --n-menu-icon-sm: var(--n-item-icon-sm);
+    --n-menu-item-h-md-lg: var(--n-item-h-md-lg);
     --n-menu-fs-lg: var(--n-item-fs-lg);
     --n-menu-item-h-lg: var(--n-item-h-lg);
     --n-menu-py-lg: 0.625rem;
@@ -114,6 +115,9 @@
       --n-menu-py: var(--n-menu-py-sm);
       --n-menu-px: var(--n-menu-px-sm);
       --n-menu-icon: var(--n-menu-icon-sm);
+    }
+    &[data-size="md-lg"] {
+      --n-menu-item-h: var(--n-menu-item-h-md-lg);
     }
     &[data-size="lg"] {
       --n-menu-fs: var(--n-menu-fs-lg);

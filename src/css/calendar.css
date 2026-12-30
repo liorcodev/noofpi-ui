@@ -6,6 +6,7 @@
     --n-calendar-fs: 0.875rem;
     --n-calendar-day-sm: 2rem;
     --n-calendar-fs-sm: 0.8125rem;
+    --n-calendar-day-md-lg: 2.5rem;
     --n-calendar-day-lg: 2.75rem;
     --n-calendar-fs-lg: 1rem;
     --n-calendar-fg: var(--ui-neutral-800);
@@ -40,6 +41,9 @@
     &[data-size="sm"] {
       --n-calendar-day: var(--n-calendar-day-sm);
       --n-calendar-fs: var(--n-calendar-fs-sm);
+    }
+    &[data-size="md-lg"] {
+      --n-calendar-day: var(--n-calendar-day-md-lg);
     }
     &[data-size="lg"] {
       --n-calendar-day: var(--n-calendar-day-lg);

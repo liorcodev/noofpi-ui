@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import { h } from "vue";
-import { NDashboard, NHeader, NSidebar } from "../src";
+import { NConfigProvider, NDashboard, NHeader, NSidebar } from "../src";
 
 const items = [
   { label: "Overview", to: "/", active: true },
@@ -221,6 +221,47 @@ describe("NDashboard", () => {
     expect(wrapper.find(".n-header-right").text()).toBe("Sign in");
     expect(wrapper.find(".n-header-sidebar-toggle").exists()).toBe(true);
     wrapper.unmount();
+  });
+
+  it("passes its size to the header and sidebar, unless they set their own", async () => {
+    const mountSized = (size?: "sm", own?: "md-lg") =>
+      mount(NConfigProvider, {
+        props: { header: { size: "lg" } },
+        slots: {
+          default: () =>
+            h(
+              NDashboard,
+              { size },
+              {
+                header: () => h(NHeader, { title: "Acme", size: own }),
+                sidebar: () => h(NSidebar, { items, size: own }),
+              },
+            ),
+        },
+      });
+    const sizeOf = (wrapper: ReturnType<typeof mountSized>) =>
+      [".n-dashboard", ".n-header", ".n-sidebar"].map((selector) =>
+        wrapper.get(selector).attributes("data-size"),
+      );
+
+    expect(sizeOf(mountSized("sm"))).toEqual(["sm", "sm", "sm"]);
+    expect(sizeOf(mountSized("sm", "md-lg"))).toEqual(["sm", "md-lg", "md-lg"]);
+    expect(sizeOf(mountSized())).toEqual(["md", "lg", "md"]);
+
+    const wrapper = mount(NDashboard, {
+      props: { size: "sm" },
+      slots: {
+        header: () => h(NHeader, { title: "Acme" }),
+        sidebar: () => h(NSidebar, { items }),
+      },
+    });
+    await wrapper.setProps({ size: "md-lg" });
+    for (const selector of [".n-header", ".n-sidebar"]) {
+      expect(wrapper.get(selector).attributes("data-size")).toBe("md-lg");
+    }
+    expect(wrapper.get(".n-header-sidebar-toggle").classes()).toContain(
+      "n-size-md-lg",
+    );
   });
 
   it("doesn't give the header a sidebar button without a sidebar", () => {

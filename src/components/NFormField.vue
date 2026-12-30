@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, provide, useId, type PropType } from "vue";
+import { computed, inject, provide, useId, useSlots, type PropType } from "vue";
 import {
   FIELD_KEY,
   FORM_KEY,
@@ -57,7 +57,9 @@ const describedBy = computed(() => {
   return ids.length ? ids.join(" ") : undefined;
 });
 
-const context: FieldContext = { id, invalid, describedBy };
+const slots = useSlots();
+const labelled = computed(() => Boolean(props.label || slots.label));
+const context: FieldContext = { id, labelled, invalid, describedBy };
 provide(FIELD_KEY, context);
 </script>
 

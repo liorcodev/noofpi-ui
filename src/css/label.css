@@ -27,7 +27,8 @@
     &[data-size="sm"] {
       --n-label-fs: var(--n-label-fs-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-label-fs: var(--n-label-fs-md);
     }
     &[data-size="lg"] {

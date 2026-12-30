@@ -2,15 +2,26 @@
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, ComponentSize } from "../types";
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  glassAttr,
+  glassProps,
+} from "../internal/config";
 
 defineOptions({ name: "NCheckbox", inheritAttrs: false });
 
 defineProps({
-  ...glassProps,
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  ...glassProps("checkbox"),
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => configDefault("checkbox", "size") ?? defaultSize(),
+  },
   label: { type: String, default: undefined },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("checkbox", "color") ?? "primary",
+  },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
 });

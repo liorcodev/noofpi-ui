@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { defaultSize, glassAttr, glassProps } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  glassAttr,
+  glassProps,
+} from "../internal/config";
 import { computed, inject, useAttrs, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import type { ButtonColor, SwitchSize } from "../types";
@@ -7,10 +12,16 @@ import type { ButtonColor, SwitchSize } from "../types";
 defineOptions({ name: "NSwitch", inheritAttrs: false });
 
 defineProps({
-  ...glassProps,
+  ...glassProps("switch"),
   label: { type: String, default: undefined },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
-  size: { type: String as PropType<SwitchSize>, default: defaultSize },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("switch", "color") ?? "primary",
+  },
+  size: {
+    type: String as PropType<SwitchSize>,
+    default: () => configDefault("switch", "size") ?? defaultSize(),
+  },
   /** Mark invalid without an `NFormField` around it */
   invalid: { type: Boolean, default: false },
 });

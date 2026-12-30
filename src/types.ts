@@ -12,6 +12,7 @@ export const BUTTON_SIZES = [
   "xs",
   "sm",
   "md",
+  "md-lg",
   "lg",
   "xl",
   "xxl",
@@ -107,7 +108,7 @@ export interface AvatarUploadProps extends Omit<AvatarProps, "bordered"> {
   sizeError?: string;
 }
 
-export const PAGE_HEADER_SIZES = ["sm", "md", "lg"] as const;
+export const PAGE_HEADER_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 
 export type PageHeaderSize = (typeof PAGE_HEADER_SIZES)[number];
 
@@ -262,7 +263,7 @@ export interface SectionProps {
   headingAs?: string;
 }
 
-export const MARQUEE_SIZES = ["sm", "md", "lg"] as const;
+export const MARQUEE_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 
 export type MarqueeSize = (typeof MARQUEE_SIZES)[number];
 
@@ -319,7 +320,7 @@ export interface CarouselItem {
   description?: string;
 }
 
-export interface CarouselProps extends GlassProps {
+export interface CarouselProps extends SheenGlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** Index of the first visible slide, starting at `0` (`v-model`) */
@@ -715,7 +716,7 @@ export interface StatusIconProps {
   off?: StatusIconItem;
 }
 
-export const BADGE_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+export const BADGE_SIZES = ["xs", "sm", "md", "md-lg", "lg", "xl"] as const;
 export const BADGE_VARIANTS = ["solid", "outline", "soft", "subtle"] as const;
 
 export type BadgeSize = (typeof BADGE_SIZES)[number];
@@ -733,10 +734,12 @@ export interface BadgeProps {
   size?: BadgeSize;
   /** Fully rounded ends. Default: `false` */
   pill?: boolean;
-  /** A glass look on top of the variant's colors: a light rim, depth, a background blur and a colored shadow. A link or button badge also gets a sheen on hover. Default: `badge.glass` of the `NConfigProvider`, or `false` */
+  /** A glass look on top of the variant's colors: a light rim, depth, a background blur and a colored shadow. A link or button badge also gets a sheen on hover. Default: `badge.glass` of the `NConfigProvider`, or its `glass.enable`, or `false` */
   glass?: boolean;
-  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `badge.glassShadow` of the `NConfigProvider`, or `true` */
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `badge.glassShadow` of the `NConfigProvider`, or its `glass.shadow`, or `true` */
   glassShadow?: boolean;
+  /** `false` removes the hover sheen of the `glass` look. Default: `badge.glassSheen` of the `NConfigProvider`, or its `glass.sheen`, or `true` */
+  glassSheen?: boolean;
   /** Leading icon */
   icon?: ButtonIcon;
   /** Trailing icon */
@@ -744,7 +747,10 @@ export interface BadgeProps {
 }
 
 /** The `NBadge` props that `NConfigProvider`'s `badge` can set for every badge inside it, including the badges of other components */
-export type BadgeDefaults = Pick<BadgeProps, "glass" | "glassShadow">;
+export type BadgeDefaults = Pick<
+  BadgeProps,
+  "variant" | "color" | "size" | "pill" | "glass" | "glassShadow" | "glassSheen"
+>;
 
 export const CARD_VARIANTS = ["outline", "solid", "soft", "subtle"] as const;
 
@@ -761,7 +767,7 @@ export interface CardProps {
   color?: ButtonColor;
 }
 
-export const EMPTY_STATE_SIZES = ["sm", "md", "lg"] as const;
+export const EMPTY_STATE_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type EmptyStateSize = (typeof EMPTY_STATE_SIZES)[number];
 export type EmptyStateAction = ButtonProps & {
   onClick?: (event: MouseEvent) => void;
@@ -873,7 +879,7 @@ export interface StatProps {
   trend?: StatTrend;
 }
 
-export const PROGRESS_SIZES = ["xs", "sm", "md", "lg"] as const;
+export const PROGRESS_SIZES = ["xs", "sm", "md", "md-lg", "lg"] as const;
 
 export type ProgressSize = (typeof PROGRESS_SIZES)[number];
 
@@ -975,7 +981,7 @@ export interface LoadingIndicatorProps {
   label?: string;
 }
 
-export const DATA_LIST_SIZES = ["sm", "md", "lg"] as const;
+export const DATA_LIST_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 
 export type DataListSize = (typeof DATA_LIST_SIZES)[number];
 
@@ -1017,7 +1023,7 @@ export interface DataListProps {
   copiedLabel?: string;
 }
 
-export const KEY_VALUE_SIZES = ["sm", "md", "lg"] as const;
+export const KEY_VALUE_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 
 export type KeyValueSize = (typeof KEY_VALUE_SIZES)[number];
 
@@ -1087,7 +1093,7 @@ export interface OverflowListProps {
   moreLabel?: string;
 }
 
-export const TABLE_SIZES = ["sm", "md", "lg"] as const;
+export const TABLE_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export const TABLE_BORDERS = ["none", "sm", "md", "lg"] as const;
 export const TABLE_BREAKPOINTS = ["sm", "md", "lg", "xl"] as const;
 export const TABLE_ALIGNS = ["start", "center", "end"] as const;
@@ -1304,10 +1310,12 @@ export interface ButtonProps {
   size?: Responsive<ButtonSize>;
   /** Default: `"rounded"`. Responsive: `{ base: "rounded", md: "pill" }` */
   shape?: Responsive<ButtonShape>;
-  /** A glass look on top of the variant's colors: a light rim, depth, a colored shadow and a sheen on hover. `ghost` and `link` stay flat. Default: `false` */
+  /** A glass look on top of the variant's colors: a light rim, depth, a colored shadow and a sheen on hover. `ghost` and `link` stay flat. Default: `button.glass` of the `NConfigProvider`, or its `glass.enable`, or `false` */
   glass?: boolean;
-  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `true` */
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `button.glassShadow` of the `NConfigProvider`, or its `glass.shadow`, or `true` */
   glassShadow?: boolean;
+  /** `false` removes the hover sheen of the `glass` look. Default: `button.glassSheen` of the `NConfigProvider`, or its `glass.sheen`, or `true` */
+  glassSheen?: boolean;
   /** `false` stops a `glass` button lifting 1px on hover. Default: `button.glassLift` of the `NConfigProvider`, or `true` */
   glassLift?: boolean;
   /** Full width. Responsive: `{ base: true, md: false }` */
@@ -1328,21 +1336,120 @@ export interface ButtonProps {
 export type ButtonTooltip = Omit<TooltipProps, "disabled" | "open">;
 
 /**
- * The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it.
- * `glass` and `glassShadow` apply to the other controls with the glass look too, except badges, which have their own `badge`
+ * The `NButton` props that `NConfigProvider`'s `button` can set for every button inside it. They apply to
+ * buttons only, the other controls have their own config
  */
 export type ButtonDefaults = Pick<
   ButtonProps,
-  "variant" | "color" | "size" | "shape" | "glass" | "glassShadow" | "glassLift"
+  | "variant"
+  | "color"
+  | "size"
+  | "shape"
+  | "glass"
+  | "glassShadow"
+  | "glassSheen"
+  | "glassLift"
 >;
 
 /** The glass look of controls other than buttons */
 export interface GlassProps {
-  /** A light rim, depth, a background blur and a sheen on hover. Default: `button.glass` of the `NConfigProvider`, or `false` */
+  /** A light rim, depth and a background blur. Default: the component's `glass` of the `NConfigProvider`, or its `glass.enable`, or `false` */
   glass?: boolean;
-  /** `false` removes the drop shadow and the glow of the `glass` look. Default: `button.glassShadow` of the `NConfigProvider`, or `true` */
+  /** `false` removes the drop shadow and the glow of the `glass` look. Default: the component's `glassShadow` of the `NConfigProvider`, or its `glass.shadow`, or `true` */
   glassShadow?: boolean;
 }
+
+/** The glass look of controls with a hover sheen */
+export interface SheenGlassProps extends GlassProps {
+  /** `false` removes the hover sheen of the `glass` look. Default: the component's `glassSheen` of the `NConfigProvider`, or its `glass.sheen`, or `true` */
+  glassSheen?: boolean;
+}
+
+/** The glass defaults of every supported component inside an `NConfigProvider`, its own config wins */
+export interface GlassConfig {
+  /** The glass look. Default: `false` */
+  enable?: boolean;
+  /** The drop shadow and the glow of the glass look. Default: `true` */
+  shadow?: boolean;
+  /** The sweeping light on hover, where the effect exists. Default: `true` */
+  sheen?: boolean;
+}
+
+/** `switch` of `NConfigProvider` */
+export interface SwitchDefaults extends GlassProps {
+  size?: SwitchSize;
+  color?: ButtonColor;
+}
+
+/** `checkbox` of `NConfigProvider`, also for the checkboxes of an `NCheckboxGroup` */
+export interface CheckboxDefaults extends GlassProps {
+  size?: ComponentSize;
+  color?: ButtonColor;
+}
+
+interface ChoiceGroupDefaults extends SheenGlassProps {
+  size?: ButtonSize;
+  color?: ButtonColor;
+  /** Variant of the unchecked buttons, with `buttons` */
+  variant?: ButtonVariant;
+  /** Variant of the checked buttons, with `buttons` */
+  checkedVariant?: ButtonVariant;
+}
+
+/** `checkboxGroup` of `NConfigProvider` */
+export type CheckboxGroupDefaults = ChoiceGroupDefaults;
+
+/** `radioGroup` of `NConfigProvider` */
+export type RadioGroupDefaults = ChoiceGroupDefaults;
+
+/** `pagination` of `NConfigProvider` */
+export interface PaginationDefaults extends SheenGlassProps {
+  size?: PaginationSize;
+  color?: ButtonColor;
+}
+
+/** `accessibility` of `NConfigProvider` */
+export interface AccessibilityDefaults extends SheenGlassProps {
+  size?: ComponentSize;
+}
+
+/** `carousel` of `NConfigProvider` */
+export interface CarouselDefaults extends SheenGlassProps {
+  size?: ComponentSize;
+  color?: ButtonColor;
+}
+
+/** `calendar` of `NConfigProvider`, also for the calendars of the date pickers */
+export interface CalendarDefaults extends SheenGlassProps {
+  size?: ComponentSize;
+  color?: ButtonColor;
+}
+
+/** `numberInput` of `NConfigProvider` */
+export interface NumberInputDefaults extends SheenGlassProps {
+  size?: InputSize;
+}
+
+/** `tabs` of `NConfigProvider` */
+export interface TabsDefaults extends SheenGlassProps {
+  size?: ComponentSize;
+  color?: ButtonColor;
+  variant?: TabsVariant;
+  track?: TabsTrack;
+}
+
+/** `scrollToTop` of `NConfigProvider` */
+export type ScrollToTopDefaults = Pick<
+  ButtonProps,
+  | "variant"
+  | "color"
+  | "size"
+  | "shape"
+  | "glass"
+  | "glassShadow"
+  | "glassSheen"
+  | "glassLift"
+>;
 
 export const HEADER_SHADOWS = [
   "none",
@@ -1380,7 +1487,7 @@ export interface HeaderButton extends ButtonProps {
 }
 
 export interface HeaderProps {
-  /** Default: `header.size` of the `NConfigProvider`, or its `size`, or `"md"` */
+  /** Default: the `size` of the `NDashboard` around it, or `header.size` of the `NConfigProvider`, or its `size`, or `"md"` */
   size?: ComponentSize;
   /** Brand text next to the logo */
   title?: string;
@@ -1456,7 +1563,7 @@ export const DASHBOARD_SCROLLBARS = [
 export type DashboardScrollbar = (typeof DASHBOARD_SCROLLBARS)[number];
 
 export interface DashboardProps {
-  /** Default: `"md"` */
+  /** When set, also the size of the `NHeader` and `NSidebar` inside, unless they set their own. Default: `"md"` */
   size?: ComponentSize;
   /** Width from which the sidebar is always visible instead of opened by the header's button. Default: `"lg"` */
   breakpoint?: DashboardBreakpoint;
@@ -1479,7 +1586,7 @@ export interface SidebarGroup {
 }
 
 export interface SidebarProps {
-  /** Default: `"md"` */
+  /** Default: the `size` of the `NDashboard` around it, or `"md"` */
   size?: ComponentSize;
   /** Links shown first, without a heading */
   items?: HeaderItem[];
@@ -1704,7 +1811,7 @@ export type ChoiceOrientation = (typeof CHOICE_ORIENTATIONS)[number];
 export const PIN_INPUT_TYPES = ["numeric", "alphanumeric"] as const;
 export type PinInputType = (typeof PIN_INPUT_TYPES)[number];
 
-export const INPUT_SIZES = ["sm", "md", "lg"] as const;
+export const INPUT_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type InputSize = (typeof INPUT_SIZES)[number];
 
 /** The sizes of the components with a plain `"sm"`, `"md"` or `"lg"` scale */
@@ -1846,7 +1953,7 @@ export interface DateRange {
   end: string | null;
 }
 
-export interface CalendarProps extends GlassProps {
+export interface CalendarProps extends SheenGlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** A `YYYY-MM-DD` string, or a `DateRange` with `range` (`v-model`) */
@@ -2289,7 +2396,7 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-export interface TabsProps extends GlassProps {
+export interface TabsProps extends SheenGlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   items: readonly TabItem[];
@@ -2399,7 +2506,7 @@ export interface MenuItem {
   onSelect?: (event: Event) => void;
 }
 
-export const MENU_SIZES = ["sm", "md", "lg"] as const;
+export const MENU_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type MenuSize = (typeof MENU_SIZES)[number];
 
 export interface MenuProps {
@@ -2529,7 +2636,7 @@ export const DIALOG_PLACEMENTS = [
   "start",
   "end",
 ] as const;
-export const DIALOG_SIZES = ["sm", "md", "lg", "xl", "full"] as const;
+export const DIALOG_SIZES = ["sm", "md", "md-lg", "lg", "xl", "full"] as const;
 
 /** `"start"` and `"end"` follow the text direction */
 export type DialogPlacement = (typeof DIALOG_PLACEMENTS)[number];
@@ -2609,10 +2716,10 @@ export interface DrawerProps extends Omit<DialogProps, "placement"> {
   placement?: DrawerPlacement;
 }
 
-export const PAGINATION_SIZES = ["sm", "md", "lg"] as const;
+export const PAGINATION_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type PaginationSize = (typeof PAGINATION_SIZES)[number];
 
-export interface PaginationProps extends GlassProps {
+export interface PaginationProps extends SheenGlassProps {
   /** Current page, starting at `1` (`v-model`) */
   modelValue?: number;
   /** Total number of items. With `pageSize` it gives the number of pages */
@@ -2642,7 +2749,7 @@ export interface PaginationProps extends GlassProps {
   disabled?: boolean;
 }
 
-export const BREADCRUMB_SIZES = ["sm", "md", "lg"] as const;
+export const BREADCRUMB_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type BreadcrumbSize = (typeof BREADCRUMB_SIZES)[number];
 
 export interface BreadcrumbItem {
@@ -2671,7 +2778,7 @@ export interface BreadcrumbProps {
 export const STEPPER_ORIENTATIONS = ["horizontal", "vertical"] as const;
 export type StepperOrientation = (typeof STEPPER_ORIENTATIONS)[number];
 
-export const STEPPER_SIZES = ["sm", "md", "lg"] as const;
+export const STEPPER_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type StepperSize = (typeof STEPPER_SIZES)[number];
 
 export interface StepperItem {
@@ -2699,7 +2806,7 @@ export interface StepperProps {
 export const TIMELINE_ORIENTATIONS = ["vertical", "horizontal"] as const;
 export type TimelineOrientation = (typeof TIMELINE_ORIENTATIONS)[number];
 
-export const TIMELINE_SIZES = ["sm", "md", "lg"] as const;
+export const TIMELINE_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type TimelineSize = (typeof TIMELINE_SIZES)[number];
 
 export interface TimelineItem {
@@ -2725,7 +2832,7 @@ export interface TimelineProps {
   label?: string;
 }
 
-export const SWITCH_SIZES = ["sm", "md", "lg"] as const;
+export const SWITCH_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type SwitchSize = (typeof SWITCH_SIZES)[number];
 
 export interface SwitchProps extends GlassProps {
@@ -2811,7 +2918,7 @@ export type AccessibilityLabel =
   | "contrastInvert";
 export type AccessibilityLabels = Record<AccessibilityLabel, string>;
 
-export interface AccessibilityProps extends GlassProps {
+export interface AccessibilityProps extends SheenGlassProps {
   /** Default: `"md"` */
   size?: ComponentSize;
   /** Open state of the menu (`v-model:open`) */
@@ -2834,7 +2941,7 @@ export interface AccessibilityProps extends GlassProps {
   labels?: Partial<AccessibilityLabels>;
 }
 
-export const RATING_SIZES = ["sm", "md", "lg"] as const;
+export const RATING_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type RatingSize = (typeof RATING_SIZES)[number];
 
 export interface RatingProps {
@@ -2863,7 +2970,7 @@ export interface RatingProps {
   disabled?: boolean;
 }
 
-export const SLIDER_SIZES = ["sm", "md", "lg"] as const;
+export const SLIDER_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type SliderSize = (typeof SLIDER_SIZES)[number];
 
 export interface SliderProps {
@@ -3024,7 +3131,7 @@ export type BannerPlacement = (typeof BANNER_PLACEMENTS)[number];
 export const BANNER_ALIGNS = ["center", "start"] as const;
 export type BannerAlign = (typeof BANNER_ALIGNS)[number];
 
-export const BANNER_SIZES = ["sm", "md", "lg"] as const;
+export const BANNER_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type BannerSize = (typeof BANNER_SIZES)[number];
 
 /** A button next to the banner's text: any `NButton` prop, plus a click handler */
@@ -3110,7 +3217,7 @@ export interface InfiniteScrollProps {
   loadMoreLabel?: string;
 }
 
-export const FIELD_ARRAY_SIZES = ["sm", "md", "lg"] as const;
+export const FIELD_ARRAY_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 export type FieldArraySize = (typeof FIELD_ARRAY_SIZES)[number];
 
 /** `"plain"` lays the rows out as they are, `"outline"` draws each one as a bordered card */
@@ -3171,7 +3278,7 @@ export interface FieldArrayProps {
 }
 
 export const KANBAN_VARIANTS = ["soft", "outline"] as const;
-export const KANBAN_SIZES = ["sm", "md", "lg"] as const;
+export const KANBAN_SIZES = ["sm", "md", "md-lg", "lg"] as const;
 
 export type KanbanVariant = (typeof KANBAN_VARIANTS)[number];
 export type KanbanSize = (typeof KANBAN_SIZES)[number];
@@ -3591,6 +3698,125 @@ export interface DateTimeProps {
 
 export const COUNTRY_LOCALES = ["en", "he"] as const;
 export type CountryLocale = (typeof COUNTRY_LOCALES)[number];
+
+export const COLOR_MODES = ["light", "dark", "system"] as const;
+
+export type ColorMode = (typeof COLOR_MODES)[number];
+
+/** Augmented by `.noofpi/ui-theme.d.ts` with the theme names of the exported `theme.d.ts` */
+export interface ThemeRegister {}
+
+export type ThemeName = ThemeRegister extends {
+  name: infer Name extends string;
+}
+  ? Name
+  : string;
+
+export interface ThemeInfo {
+  name: ThemeName;
+  /** Primary color */
+  color: string;
+  /** Secondary color, when the theme has one */
+  secondary?: string;
+}
+
+export interface ThemePickerProps {
+  /** Default: `button.size` of the `NConfigProvider`, or its `size`, or `"md"` */
+  size?: ComponentSize;
+  /** Accessible name of the button and the menu. Default: `"Theme"` */
+  label?: string;
+  /** Style of the menu: preview cards, or one column of color circles with the names. Default: `"cards"` */
+  menuStyle?: "cards" | "list";
+  /** Size of the color circle of the `"list"` menu, any CSS length. Default: `"1.25rem"` (the `--n-picker-dot-size` token) */
+  circleSize?: string;
+  /** Smallest width of a preview card, any CSS length. Default: `"7rem"` (the `--n-picker-card-w` token) */
+  cardWidth?: string;
+  /** Height of the color block of a preview card, any CSS length. Default: `"1.75rem"` (the `--n-picker-swatch-h` token) */
+  swatchHeight?: string;
+}
+
+export interface ColorModePickerProps {
+  /** Default: `button.size` of the `NConfigProvider`, or its `size`, or `"md"` */
+  size?: ComponentSize;
+  /** Accessible name of the button and the menu. Default: `"Color mode"` */
+  label?: string;
+  /** Default: `"Light"` */
+  lightLabel?: string;
+  /** Default: `"Dark"` */
+  darkLabel?: string;
+  /** Default: `"System"` */
+  systemLabel?: string;
+}
+
+export interface PhoneInputProps {
+  /** `+` and digits, e.g. `"+972501234567"`, `null` when empty (`v-model`) */
+  modelValue?: string | null;
+  /** ISO 3166-1 alpha-2 code (`v-model:country`). Default: `"US"` */
+  country?: string;
+  /** Allowed country codes. Default: all */
+  countries?: readonly string[];
+  /** Language of the country names. Default: `"en"` */
+  locale?: CountryLocale;
+  /** Default: the `size` of the `NConfigProvider`, or `"md"` */
+  size?: InputSize;
+  placeholder?: string;
+  /** Native `name`: a hidden input submits the value with a surrounding `<form>` */
+  name?: string;
+  /** Mark invalid without an `NFormField` around it. Default: `false` */
+  invalid?: boolean;
+  disabled?: boolean;
+  /** Accessible name of the number field without an `NFormField` label. Default: `"Phone number"` */
+  label?: string;
+  /** Accessible name of the country dropdown. Default: `"Country"` */
+  countryLabel?: string;
+}
+
+export interface LightboxItem {
+  /** Image URL */
+  src: string;
+  /** Alt text of the image. Default: `""` */
+  alt?: string;
+  /** Caption title */
+  title?: string;
+  /** Caption text below the title */
+  description?: string;
+}
+
+export interface LightboxProps {
+  items?: LightboxItem[];
+  /** Open state (`v-model:open`). It doesn't open without items */
+  open?: boolean;
+  /** Index of the shown image (`v-model:index`). Default: `0` */
+  index?: number;
+  /** Wrap around from the last image to the first and back. Default: `false` */
+  loop?: boolean;
+  /** Zoom with click, wheel, pinch, keys and buttons. Default: `true` */
+  zoom?: boolean;
+  /** Highest zoom. Default: `4` */
+  maxZoom?: number;
+  /** `Escape` and a click outside the image close it. Default: `true` */
+  dismissible?: boolean;
+  /** Size of the buttons. Default: the `size` of the `NConfigProvider`, or `"md"` */
+  size?: ComponentSize;
+  /** Teleport target, `false` renders it in place. Default: `"body"` */
+  to?: string | HTMLElement | false;
+  /** Accessible name. Default: `"Image viewer"` */
+  label?: string;
+  /** Default: `"Close"` */
+  closeLabel?: string;
+  /** Default: `"Previous image"` */
+  prevLabel?: string;
+  /** Default: `"Next image"` */
+  nextLabel?: string;
+  /** Default: `"Zoom in"` */
+  zoomInLabel?: string;
+  /** Default: `"Zoom out"` */
+  zoomOutLabel?: string;
+  /** The counter. Default: `` (n, total) => `${n} of ${total}` `` */
+  counterLabel?: (position: number, total: number) => string;
+  /** Shown when an image fails to load. Default: `"Image failed to load"` */
+  errorText?: string;
+}
 
 export interface CountryProps {
   /** ISO 3166-1 alpha-2 code, e.g. `"IL"`. An unknown code is shown as text, without a flag */

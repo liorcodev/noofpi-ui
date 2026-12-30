@@ -21,6 +21,7 @@ export { default as NCheckboxGroup } from "./components/NCheckboxGroup.vue";
 export { default as NChip } from "./components/NChip.vue";
 export { default as NCodeBlock } from "./components/NCodeBlock.vue";
 export { default as NCollapsible } from "./components/NCollapsible.vue";
+export { default as NColorModePicker } from "./components/NColorModePicker.vue";
 export { default as NColorPicker } from "./components/NColorPicker.vue";
 export { default as NCombobox } from "./components/NCombobox.vue";
 export { default as NCommandPalette } from "./components/NCommandPalette.vue";
@@ -56,6 +57,7 @@ export { default as NKanban } from "./components/NKanban.vue";
 export { default as NKbd } from "./components/NKbd.vue";
 export { default as NKeyValue } from "./components/NKeyValue.vue";
 export { default as NLabel } from "./components/NLabel.vue";
+export { default as NLightbox } from "./components/NLightbox.vue";
 export { default as NLoadingIndicator } from "./components/NLoadingIndicator.vue";
 export { default as NMain } from "./components/NMain.vue";
 export { default as NMarquee } from "./components/NMarquee.vue";
@@ -96,6 +98,7 @@ export { default as NTable } from "./components/NTable.vue";
 export { default as NTabs } from "./components/NTabs.vue";
 export { default as NTagsInput } from "./components/NTagsInput.vue";
 export { default as NTextarea } from "./components/NTextarea.vue";
+export { default as NThemePicker } from "./components/NThemePicker.vue";
 export { default as NTimeline } from "./components/NTimeline.vue";
 export { default as NTitle } from "./components/NTitle.vue";
 export { default as NToast } from "./components/NToast.vue";
@@ -109,6 +112,8 @@ export { default as NUserMenu } from "./components/NUserMenu.vue";
 export { toast, useToast } from "./composables/useToast";
 export { useTableState } from "./composables/useTableState";
 export { useFilterBar } from "./composables/useFilterBar";
+export { useTheme } from "./composables/useTheme";
+export type { UseThemeReturn } from "./composables/useTheme";
 export {
   ACCESSIBILITY_CONTRASTS,
   ACCESSIBILITY_FONT_SIZES,
@@ -138,6 +143,7 @@ export {
   CHAT_MESSAGE_STATUSES,
   CHIP_POSITIONS,
   CHIP_SIZES,
+  COLOR_MODES,
   COUNTRY_LOCALES,
   DATE_TIME_FORMATS,
   DATE_TIME_STYLES,
@@ -229,6 +235,29 @@ export {
 } from "./types";
 export type {
   AccessibilityContrast,
+  AccessibilityDefaults,
+  CalendarDefaults,
+  CarouselDefaults,
+  CheckboxDefaults,
+  CheckboxGroupDefaults,
+  ColorMode,
+  ColorModePickerProps,
+  GlassConfig,
+  GlassProps,
+  LightboxItem,
+  LightboxProps,
+  NumberInputDefaults,
+  PaginationDefaults,
+  PhoneInputProps,
+  RadioGroupDefaults,
+  ScrollToTopDefaults,
+  SheenGlassProps,
+  SwitchDefaults,
+  TabsDefaults,
+  ThemeInfo,
+  ThemeName,
+  ThemePickerProps,
+  ThemeRegister,
   AccessibilityFeature,
   AccessibilityFontSize,
   AccessibilityLabel,

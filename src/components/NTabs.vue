@@ -9,26 +9,41 @@ import type {
   TabsTrack,
   TabsVariant,
 } from "../types";
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  sheenGlassProps,
+  useGlassAttr,
+} from "../internal/config";
 import NBadge from "./NBadge.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NTabs" });
 
-const glassAttr = useGlassAttr();
-
 const props = defineProps({
-  ...glassProps,
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  ...sheenGlassProps("tabs"),
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => configDefault("tabs", "size") ?? defaultSize(),
+  },
   items: { type: Array as PropType<readonly TabItem[]>, required: true },
   orientation: {
     type: String as PropType<TabsOrientation>,
     default: "horizontal",
   },
-  variant: { type: String as PropType<TabsVariant>, default: "line" },
+  variant: {
+    type: String as PropType<TabsVariant>,
+    default: () => configDefault("tabs", "variant") ?? "line",
+  },
   /** Background behind the `pill` tabs: `"filled"` is the gray track, `"outline"` a border with a transparent background, `"none"` neither */
-  track: { type: String as PropType<TabsTrack>, default: "filled" },
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  track: {
+    type: String as PropType<TabsTrack>,
+    default: () => configDefault("tabs", "track") ?? "filled",
+  },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("tabs", "color") ?? "primary",
+  },
   /** `"automatic"` selects a tab as arrow keys focus it, `"manual"` waits for Enter or Space */
   activation: {
     type: String as PropType<TabsActivation>,
@@ -40,6 +55,7 @@ const props = defineProps({
   label: { type: String, default: undefined },
 });
 
+const glassAttr = useGlassAttr(props);
 const model = defineModel<string | number>();
 
 defineSlots<{

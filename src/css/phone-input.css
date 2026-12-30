@@ -1,0 +1,31 @@
+/* The country dropdown is narrow and shows only the flag */
+@layer components {
+  .n-phone-input {
+    display: flex;
+    width: 100%;
+    gap: 0.375rem;
+
+    .n-phone-input-country {
+      flex: none;
+      width: auto;
+
+      .n-select-trigger {
+        gap: 0.25rem;
+      }
+
+      /* Still read by screen readers as the selected value */
+      .n-select-trigger .n-select-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    .n-phone-input-number {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

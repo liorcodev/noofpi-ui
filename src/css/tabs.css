@@ -8,6 +8,7 @@
     --n-tabs-fs-sm: var(--n-item-fs-sm);
     --n-tabs-h-sm: var(--n-item-h-sm);
     --n-tabs-px-sm: 0.625rem;
+    --n-tabs-h-md-lg: var(--n-item-h-md-lg);
     --n-tabs-fs-lg: var(--n-item-fs-lg);
     --n-tabs-h-lg: var(--n-item-h-lg);
     --n-tabs-px-lg: 1.125rem;
@@ -37,6 +38,9 @@
       --n-tabs-fs: var(--n-tabs-fs-sm);
       --n-tabs-h: var(--n-tabs-h-sm);
       --n-tabs-px: var(--n-tabs-px-sm);
+    }
+    &[data-size="md-lg"] {
+      --n-tabs-h: var(--n-tabs-h-md-lg);
     }
     &[data-size="lg"] {
       --n-tabs-fs: var(--n-tabs-fs-lg);

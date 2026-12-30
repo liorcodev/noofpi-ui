@@ -10,7 +10,8 @@
     line-height: 1.5;
 
     &,
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       font-size: var(--n-data-list-fs-md);
     }
     &[data-size="sm"] {

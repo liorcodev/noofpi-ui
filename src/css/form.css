@@ -11,6 +11,8 @@
     --n-input-px-sm: 0.625rem;
     --n-input-fs-sm: 0.8125rem;
 
+    --n-input-h-md-lg: 2.5rem;
+
     --n-input-h-lg: 2.75rem;
     --n-input-px-lg: 1rem;
     --n-input-fs-lg: 1rem;
@@ -66,6 +68,9 @@
       --n-input-h: var(--n-input-h-sm);
       --n-input-px: var(--n-input-px-sm);
       --n-input-fs: var(--n-input-fs-sm);
+    }
+    &[data-size="md-lg"] {
+      --n-input-h: var(--n-input-h-md-lg);
     }
     &[data-size="lg"] {
       --n-input-h: var(--n-input-h-lg);

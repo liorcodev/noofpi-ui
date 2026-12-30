@@ -158,6 +158,9 @@
       --n-select-fs: var(--n-item-fs-sm);
       --n-select-item-h: var(--n-item-h-sm);
     }
+    &[data-size="md-lg"] {
+      --n-select-item-h: var(--n-item-h-md-lg);
+    }
     &[data-size="lg"] {
       --n-select-fs: var(--n-item-fs-lg);
       --n-select-item-h: var(--n-item-h-lg);

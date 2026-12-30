@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type PropType } from "vue";
 import type { ButtonColor, ComponentSize, DateRange } from "../types";
-import { defaultSize, glassProps, useGlassAttr } from "../internal/config";
+import {
+  configDefault,
+  defaultSize,
+  sheenGlassProps,
+  useGlassAttr,
+} from "../internal/config";
 import {
   addDays,
   addMonths,
@@ -15,13 +20,17 @@ import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NCalendar" });
 
-const glassAttr = useGlassAttr();
-
 const props = defineProps({
-  ...glassProps,
-  size: { type: String as PropType<ComponentSize>, default: defaultSize },
+  ...sheenGlassProps("calendar"),
+  size: {
+    type: String as PropType<ComponentSize>,
+    default: () => configDefault("calendar", "size") ?? defaultSize(),
+  },
   /** Accent of the selected dates, today and the focus ring */
-  color: { type: String as PropType<ButtonColor>, default: "primary" },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("calendar", "color") ?? "primary",
+  },
   /** Selects a start and an end date: `v-model` is a `DateRange` */
   range: { type: Boolean, default: false },
   /** Earliest selectable date (`YYYY-MM-DD`) */
@@ -52,6 +61,8 @@ const model = defineModel<string | DateRange | null>();
 const root = ref<HTMLElement>();
 
 const weekStart = computed(() => ((Math.trunc(props.weekStart) % 7) + 7) % 7);
+
+const glassAttr = useGlassAttr(props);
 
 const selection = computed<DateRange>(() => {
   const value = model.value;

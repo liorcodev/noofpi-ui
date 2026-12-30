@@ -89,7 +89,8 @@
     &[data-size="sm"] {
       --n-chip-size: var(--n-chip-size-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-chip-size: var(--n-chip-size-md);
     }
     &[data-size="lg"] {

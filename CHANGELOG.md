@@ -2,6 +2,35 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-30
+
+### Added
+
+- `md-lg` size on the sized components and on `NConfigProvider`: like `md`, but buttons, fields and rows are 40px high, including the root folder row and search field of `NFileExplorer` and the search field of `NTree`.
+- `glass` on `NConfigProvider`: `{ enable, shadow, sheen }` sets the glass look of every supported component. The defaults are off, on and on.
+- `switch`, `checkbox`, `checkboxGroup`, `radioGroup`, `pagination`, `accessibility`, `carousel`, `calendar`, `numberInput`, `tabs` and `scrollToTop` on `NConfigProvider`: default glass and appearance props of those components. `badge` also sets `variant`, `color`, `size`, `pill` and `glassSheen`, and `button` sets `glassSheen`. A component's own prop wins, then its config, then `glass`. A nearer `size` or `glass` beats a component config of an outer provider.
+- `glassSheen` prop on the components with a hover sheen.
+- `useTheme`: the light/dark/system mode and the palettes of the Color Theme Studio `theme.js`.
+- `colorMode: { themeJs, themeTypes }` on `noofpiUi()`: applies the mode and runs `theme.js` before first paint, and types the theme names from `theme.d.ts`.
+- `NThemePicker` and `NColorModePicker`. The theme cards are in two columns, or one for a single theme. `menu-style="list"` on `NThemePicker` shows one column of color circles with the theme names instead. Size them with the `circleSize`, `cardWidth` and `swatchHeight` props, or the `--n-picker-dot-size`, `--n-picker-card-w` and `--n-picker-swatch-h` tokens.
+- `NPhoneInput` (from `noofpi-ui/countries`): a country dropdown and a number field with a `+972…` value.
+- `NLightbox`: a full-screen image viewer with zoom, pan and swipe.
+
+### Changed
+
+- **Breaking:** `button` on `NConfigProvider` only applies to buttons. To give the other controls the glass look, use `glass`: `:button="{ glass: true, glassShadow: false }"` becomes `:glass="{ enable: true, shadow: false }"`.
+- `NDashboard` passes its `size` to the `NHeader` and `NSidebar` inside, unless they set their own.
+- `NFileExplorer` follows its `size` everywhere: the folder rows, toolbar buttons, selection bar buttons, search field, folder tree and menus are 28, 36, 40 and 44px high for `sm`, `md`, `md-lg` and `lg`; the button at the end of a file row is a step smaller. Before, the buttons had fixed sizes, so in `md` they grow from 28 to 36px and the search field shrinks to 36px.
+
+### Removed
+
+- **Breaking:** the `glassSheen` prop of `NConfigProvider`. Use `:glass="{ sheen: false }"`.
+- **Breaking:** the `defaultSize` option of `noofpiUi()`. Use `<NConfigProvider size="sm">` at the root of the app.
+
+### Fixed
+
+- `NAccessibility` wasn't auto-imported by `noofpiUi()`, so using it without an `import` failed with "Failed to resolve component".
+
 ## [1.29.0] - 2026-12-30
 
 ### Added

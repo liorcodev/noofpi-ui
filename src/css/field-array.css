@@ -37,6 +37,9 @@
       --n-field-array-card-p: 0.5rem;
       --n-field-array-line: calc(var(--n-input-h, 2.25rem) - 0.5rem);
     }
+    &[data-size="md-lg"] {
+      --n-field-array-line: var(--n-input-h-md-lg, 2.5rem);
+    }
     &[data-size="lg"] {
       --n-field-array-gap: 1rem;
       --n-field-array-row-gap: 0.75rem;

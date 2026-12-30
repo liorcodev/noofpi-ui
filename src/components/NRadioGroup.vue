@@ -2,9 +2,11 @@
 import { inject, provide, useId, type PropType } from "vue";
 import { FIELD_KEY } from "../internal/form-context";
 import {
+  configDefault,
   defaultSize,
   glassAttr,
-  glassProps,
+  globalGlass,
+  passedGlassProps,
   toGlobalSize,
 } from "../internal/config";
 import type {
@@ -19,7 +21,7 @@ import NButton from "./NButton.vue";
 defineOptions({ name: "NRadioGroup" });
 
 const props = defineProps({
-  ...glassProps,
+  ...passedGlassProps("radioGroup"),
   items: { type: Array as PropType<readonly ChoiceItem[]>, required: true },
   orientation: {
     type: String as PropType<ChoiceOrientation>,
@@ -33,13 +35,22 @@ const props = defineProps({
   invalid: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   /** Accent of the radios; in button mode the color of the buttons, see `NButton` */
-  color: { type: String as PropType<ButtonColor>, default: undefined },
-  size: { type: String as PropType<ButtonSize>, default: undefined },
-  variant: { type: String as PropType<ButtonVariant>, default: "outline" },
+  color: {
+    type: String as PropType<ButtonColor>,
+    default: () => configDefault("radioGroup", "color"),
+  },
+  size: {
+    type: String as PropType<ButtonSize>,
+    default: () => configDefault("radioGroup", "size"),
+  },
+  variant: {
+    type: String as PropType<ButtonVariant>,
+    default: () => configDefault("radioGroup", "variant") ?? "outline",
+  },
   /** The variant of the selected button */
   checkedVariant: {
     type: String as PropType<ButtonVariant>,
-    default: "solid",
+    default: () => configDefault("radioGroup", "checkedVariant") ?? "solid",
   },
 });
 
@@ -48,6 +59,7 @@ const field = inject(FIELD_KEY, null);
 provide(FIELD_KEY, null);
 const groupName = `n-radio-${useId()}`;
 const globalSize = defaultSize();
+const providerGlass = globalGlass();
 </script>
 
 <template>
@@ -74,6 +86,7 @@ const globalSize = defaultSize();
         :variant="model === item.value ? checkedVariant : variant"
         :glass="glass"
         :glass-shadow="glassShadow"
+        :glass-sheen="glassSheen"
         @click="model = item.value"
       />
       <div v-else class="n-choice">
@@ -85,7 +98,12 @@ const globalSize = defaultSize();
             v-model="model"
             class="n-checkbox-input"
             type="radio"
-            :data-glass="glassAttr(glass, glassShadow)"
+            :data-glass="
+              glassAttr(
+                glass ?? providerGlass?.enable ?? false,
+                glassShadow ?? providerGlass?.shadow ?? true,
+              )
+            "
             :name="name ?? groupName"
             :value="item.value"
             :disabled="item.disabled"

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
-import { h } from "vue";
+import { h, nextTick } from "vue";
 import {
   NAccessibility,
   NAccordion,
@@ -15,6 +15,7 @@ import {
   NPagination,
   NScrollToTop,
   NSwitch,
+  NFieldArray,
   NFileUpload,
   NFooter,
   NFormField,
@@ -43,7 +44,10 @@ import {
   NTree,
 } from "../src";
 
-const inProvider = (size: "sm" | "md" | "lg" | undefined, child: unknown) =>
+const inProvider = (
+  size: "sm" | "md" | "md-lg" | "lg" | undefined,
+  child: unknown,
+) =>
   mount(NConfigProvider, {
     props: { size },
     slots: { default: () => child as ReturnType<typeof h> },
@@ -57,6 +61,33 @@ describe("NConfigProvider", () => {
     ]);
     expect(wrapper.find("span").attributes("data-size")).toBe("sm");
     expect(wrapper.find("button").classes()).toContain("n-size-sm");
+  });
+
+  it("passes `md-lg` on as it is", () => {
+    const wrapper = inProvider("md-lg", [
+      h(NButton, { class: "a", label: "A" }),
+      h(NInput, { class: "b" }),
+      h(NHeader, { title: "App", buttons: [{ label: "C" }] }),
+      h(NCheckboxGroup, {
+        items: [{ value: 1, label: "One" }],
+        size: "md-lg",
+      }),
+    ]);
+    expect(wrapper.get(".a").classes()).toContain("n-size-md-lg");
+    expect(wrapper.get(".b").attributes("data-size")).toBe("md-lg");
+    expect(wrapper.get("header").attributes("data-size")).toBe("md-lg");
+    expect(wrapper.get("header button").classes()).toContain("n-size-md-lg");
+    expect(wrapper.get(".n-checkbox").attributes("data-size")).toBe("md-lg");
+  });
+
+  it("keeps the row buttons of a field array `sm` with `md-lg`", () => {
+    const wrapper = inProvider("md-lg", h(NFieldArray, { modelValue: ["a"] }));
+    expect(wrapper.get('[data-action="remove"]').classes()).toContain(
+      "n-size-sm",
+    );
+    expect(wrapper.get(".n-field-array-add button").classes()).toContain(
+      "n-size-md-lg",
+    );
   });
 
   it("keeps an explicit size", () => {
@@ -234,13 +265,13 @@ describe("NConfigProvider", () => {
     expect(button.classes()).toContain("n-size-sm");
   });
 
-  it("gives the other controls the buttons' `glass` and `glassShadow`, unless they set their own", () => {
+  it("gives every control the provider's `glass`, unless they set their own", () => {
     const items = [
       { label: "A", value: "a" },
       { label: "B", value: "b" },
     ];
     const wrapper = mount(NConfigProvider, {
-      props: { button: { glass: true, glassShadow: false } },
+      props: { glass: { enable: true, shadow: false } },
       slots: {
         default: () => [
           h(NButton, { label: "A" }),
@@ -328,9 +359,9 @@ describe("NConfigProvider", () => {
     expect(buttonOnly.get(".n-badge").attributes("data-glass")).toBeUndefined();
   });
 
-  it("removes the sheen of the glass controls inside with `glassSheen: false`, also through nested providers", () => {
+  it("removes the sheen of the glass controls inside with `glass.sheen: false`, also through nested providers", () => {
     const wrapper = mount(NConfigProvider, {
-      props: { glassSheen: false },
+      props: { glass: { sheen: false } },
       slots: {
         default: () =>
           h(NConfigProvider, null, {
@@ -341,7 +372,7 @@ describe("NConfigProvider", () => {
               h(NPagination, { total: 30, glass: true }),
               h(
                 NConfigProvider,
-                { glassSheen: true },
+                { glass: { sheen: true } },
                 {
                   default: () =>
                     h(NButton, { class: "d", label: "D", glass: true }),
@@ -358,6 +389,66 @@ describe("NConfigProvider", () => {
     expect(glassOf(".c")).toBeUndefined();
     expect(glassOf(".n-pagination-item")).toBe("no-sheen");
     expect(glassOf(".d")).toBe("");
+  });
+
+  it("keeps the `button` config away from the other controls, which have their own", async () => {
+    const items = [{ label: "A", value: "a" }];
+    const wrapper = mount(NConfigProvider, {
+      props: {
+        button: { glass: true },
+        switch: { glass: false, size: "sm", color: "info" },
+        checkbox: { color: "success" },
+        checkboxGroup: { color: "error" },
+        tabs: { variant: "pill", glass: true, glassSheen: false },
+        scrollToTop: { variant: "soft", glass: false },
+      },
+      slots: {
+        default: () => [
+          h(NSwitch),
+          h(NCheckbox, { class: "alone" }),
+          h(NCheckboxGroup, { items }),
+          h(NNumberInput),
+          h(NTabs, { items }),
+          h(NScrollToTop, { threshold: -1 }),
+          h(NCheckboxGroup, { items, buttons: true, class: "buttons" }),
+        ],
+      },
+    });
+    await nextTick();
+    const sw = wrapper.get(".n-switch");
+    expect(sw.attributes("data-size")).toBe("sm");
+    expect(sw.attributes("data-color")).toBe("info");
+    expect(sw.get("input").attributes("data-glass")).toBeUndefined();
+    expect(wrapper.get(".alone").attributes("data-color")).toBe("success");
+    expect(
+      wrapper.get(".n-choice-group .n-checkbox").attributes("data-color"),
+    ).toBe("error");
+    expect(
+      wrapper.get(".n-number-button").attributes("data-glass"),
+    ).toBeUndefined();
+    expect(wrapper.get(".n-tabs-tab").attributes("data-glass")).toBe(
+      "no-sheen",
+    );
+    const top = wrapper.get(".n-scroll-to-top");
+    expect(top.attributes("data-variant")).toBe("soft");
+    expect(top.attributes("data-glass")).toBeUndefined();
+    // A toggle button is a button
+    expect(wrapper.get(".buttons button").attributes("data-glass")).toBe("");
+  });
+
+  it("lets a nearer `glass` beat an outer component config", () => {
+    const wrapper = mount(NConfigProvider, {
+      props: { switch: { glass: true } },
+      slots: {
+        default: () =>
+          h(
+            NConfigProvider,
+            { glass: { enable: false } },
+            { default: () => h(NSwitch) },
+          ),
+      },
+    });
+    expect(wrapper.get("input").attributes("data-glass")).toBeUndefined();
   });
 
   it("falls back to md without a size, and inherits from an outer provider", () => {

@@ -19,7 +19,8 @@
     &[data-size="sm"] {
       --n-country-fs: var(--n-country-fs-sm);
     }
-    &[data-size="md"] {
+    &[data-size="md"],
+    &[data-size="md-lg"] {
       --n-country-fs: var(--n-country-fs-md);
     }
     &[data-size="lg"] {

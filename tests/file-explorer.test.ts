@@ -90,6 +90,27 @@ afterEach(() => {
 });
 
 describe("NFileExplorer navigation", () => {
+  it("gives its own size to the folder tree, the buttons and the menus", async () => {
+    const wrapper = mountExplorer({ size: "lg", selected: ["notes"] });
+    expect(wrapper.get(".n-tree").attributes("data-size")).toBe("lg");
+    const sized = wrapper.findAll(
+      ".n-file-explorer-tools button, .n-file-explorer-selection button",
+    );
+    for (const button of sized) {
+      expect(button.classes()).toContain("n-size-lg");
+    }
+    // The row button is a step smaller
+    const actions = row(wrapper, "notes").get(
+      ".n-file-explorer-actions button",
+    );
+    expect(actions.classes()).toContain("n-size-md");
+    await actions.trigger("click");
+    expect(
+      document.body.querySelector(".n-menu-panel")?.getAttribute("data-size"),
+    ).toBe("lg");
+    wrapper.unmount();
+  });
+
   it("lists folders before files and switches between list and grid", async () => {
     const wrapper = mountExplorer();
     expect(names(wrapper)).toEqual(["docs", "src", "notes.txt", "README.md"]);

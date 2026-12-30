@@ -2,8 +2,8 @@
 import {
   buttonDefault,
   defaultSize,
-  glassProps,
-  useGlassAttr,
+  glassAttr,
+  sheenGlassProps,
 } from "../internal/config";
 import {
   computed,
@@ -56,8 +56,7 @@ const props = defineProps({
     type: [String, Object] as PropType<Responsive<ButtonShape>>,
     default: () => buttonDefault("shape") ?? "rounded",
   },
-  glass: glassProps.glass,
-  glassShadow: glassProps.glassShadow,
+  ...sheenGlassProps("button"),
   glassLift: {
     type: Boolean,
     default: () => buttonDefault("glassLift") ?? true,
@@ -87,7 +86,6 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const glassAttr = useGlassAttr();
 
 const isNativeButton = computed(() => props.as === "button");
 const isDisabled = computed(() => props.disabled || props.loading);
@@ -152,7 +150,7 @@ const classes = computed(() => [
       :aria-busy="loading ? 'true' : undefined"
       :data-variant="variant"
       :data-color="color"
-      :data-glass="glassAttr(glass, glassShadow)"
+      :data-glass="glassAttr(glass, glassShadow, glassSheen)"
       :data-no-lift="glass && !glassLift ? '' : undefined"
       :data-icon-only="iconOnly() ? '' : undefined"
       :data-lowercase="hasLabel() && isLowercaseLabel() ? '' : undefined"

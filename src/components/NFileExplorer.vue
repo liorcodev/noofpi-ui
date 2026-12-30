@@ -10,6 +10,7 @@ import {
 } from "vue";
 import {
   FILE_EXPLORER_ACTIONS,
+  type ButtonSize,
   type ComponentSize,
   type FileExplorerAction,
   type FileExplorerProps,
@@ -900,6 +901,12 @@ function formatSize(bytes?: number) {
   return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
 }
 
+// A step under the other buttons, so the file rows don't get taller
+const rowButtonSize = computed<ButtonSize>(
+  () =>
+    ({ sm: "xs", md: "sm", "md-lg": "sm", lg: "md" })[props.size] as ButtonSize,
+);
+
 function sizeOf(item: FileItem) {
   if (!isFolder(item)) return formatSize(item.size);
   if (!isLoaded(item)) return "—";
@@ -939,6 +946,7 @@ function sizeOf(item: FileItem) {
       </button>
       <NTree
         v-model:expanded="expanded"
+        :size="size"
         :selected="current"
         :items="folderItems"
         :load-children="treeLoader"
@@ -955,7 +963,7 @@ function sizeOf(item: FileItem) {
         <NButton
           variant="ghost"
           color="neutral"
-          size="sm"
+          :size="size"
           shape="circle"
           icon="i-lucide-arrow-up"
           aria-label="Up one level"
@@ -1001,7 +1009,7 @@ function sizeOf(item: FileItem) {
         <div class="n-file-explorer-tools" @click="clearSelection">
           <NButton
             v-if="has('new-folder')"
-            size="sm"
+            :size="size"
             variant="outline"
             color="neutral"
             icon="i-lucide-folder-plus"
@@ -1011,7 +1019,7 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="has('paste')"
-            size="sm"
+            :size="size"
             variant="outline"
             color="neutral"
             icon="i-lucide-clipboard-paste"
@@ -1021,14 +1029,14 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="showUpload"
-            size="sm"
+            :size="size"
             icon="i-lucide-upload"
             label="Upload"
             :disabled="disabled"
             @click="uploadInput?.click()"
           />
           <NButton
-            size="sm"
+            :size="size"
             :variant="selecting ? 'solid' : 'outline'"
             :color="selecting ? 'primary' : 'neutral'"
             :icon="selecting ? 'i-lucide-check' : 'i-lucide-list-checks'"
@@ -1039,12 +1047,13 @@ function sizeOf(item: FileItem) {
           />
           <NMenu
             class="n-file-explorer-sort"
+            :size="size"
             :items="sortItems"
             placement="bottom-end"
             label="Sort by"
           >
             <NButton
-              size="sm"
+              :size="size"
               variant="ghost"
               color="neutral"
               icon="i-lucide-arrow-up-down"
@@ -1057,7 +1066,7 @@ function sizeOf(item: FileItem) {
             label="View"
             :items="viewItems"
             :bordered="false"
-            size="sm"
+            :size="size"
             shape="circle"
             color="neutral"
             checked-variant="soft"
@@ -1092,7 +1101,7 @@ function sizeOf(item: FileItem) {
           aria-label="Selection"
         >
           <NButton
-            size="xs"
+            :size="size"
             variant="ghost"
             color="neutral"
             shape="circle"
@@ -1105,7 +1114,7 @@ function sizeOf(item: FileItem) {
           >
           <NButton
             v-if="has('download')"
-            size="xs"
+            :size="size"
             variant="ghost"
             color="neutral"
             icon="i-lucide-download"
@@ -1115,7 +1124,7 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="has('copy')"
-            size="xs"
+            :size="size"
             variant="ghost"
             color="neutral"
             icon="i-lucide-copy"
@@ -1125,7 +1134,7 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="has('cut')"
-            size="xs"
+            :size="size"
             variant="ghost"
             color="neutral"
             icon="i-lucide-scissors"
@@ -1135,7 +1144,7 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="has('rename')"
-            size="xs"
+            :size="size"
             variant="ghost"
             color="neutral"
             icon="i-lucide-pencil"
@@ -1145,7 +1154,7 @@ function sizeOf(item: FileItem) {
           />
           <NButton
             v-if="has('delete')"
-            size="xs"
+            :size="size"
             variant="ghost"
             color="error"
             icon="i-lucide-trash-2"
@@ -1171,7 +1180,7 @@ function sizeOf(item: FileItem) {
         >
           <span>Couldn't load this folder.</span>
           <NButton
-            size="sm"
+            :size="size"
             variant="outline"
             color="neutral"
             icon="i-lucide-refresh-cw"
@@ -1357,6 +1366,7 @@ function sizeOf(item: FileItem) {
             </div>
             <div class="n-file-explorer-actions" role="gridcell">
               <NMenu
+                :size="size"
                 :items="actions(item)"
                 placement="bottom-end"
                 :label="`Actions for ${item.label}`"
@@ -1364,7 +1374,7 @@ function sizeOf(item: FileItem) {
                 @dblclick.stop
               >
                 <NButton
-                  size="xs"
+                  :size="rowButtonSize"
                   shape="circle"
                   variant="ghost"
                   color="neutral"

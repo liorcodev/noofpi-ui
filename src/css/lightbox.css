@@ -1,0 +1,172 @@
+/* Lightbox tokens: override in your CSS, e.g. `:root { --n-lightbox-z: 90; }` */
+@source inline("i-lucide-{x,chevron-left,chevron-right,zoom-in,zoom-out,image-off}");
+@layer base {
+  :root {
+    /* Above dialogs and drawers (60) and popovers (70), below toasts (100) */
+    --n-lightbox-z: 90;
+    --n-lightbox-backdrop: rgb(0 0 0 / 0.92);
+  }
+}
+
+@layer components {
+  /* The same in light and dark mode */
+  .n-dialog:has(.n-lightbox) {
+    --n-dialog-from: none;
+
+    z-index: var(--n-lightbox-z);
+    padding: 0;
+    background-color: var(--n-lightbox-backdrop);
+    color-scheme: dark;
+
+    & > .n-dialog-panel {
+      max-width: none;
+      max-height: none;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    & > .n-dialog-panel > .n-dialog-body {
+      padding: 0;
+      overflow: hidden;
+    }
+  }
+
+  .n-lightbox {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    outline: none;
+    user-select: none;
+
+    .n-button[data-variant="ghost"] {
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        background-color: rgb(255 255 255 / 0.15);
+      }
+    }
+  }
+
+  .n-lightbox-bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .n-lightbox-counter {
+    font-variant-numeric: tabular-nums;
+    padding-inline: 0.5rem;
+  }
+
+  .n-lightbox-actions {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+
+  .n-lightbox-stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .n-lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: zoom-in;
+
+    .n-lightbox-stage[data-zoomed] & {
+      cursor: grab;
+    }
+
+    .n-lightbox-stage[data-dragging] & {
+      cursor: grabbing;
+    }
+
+    &[data-loading] {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .n-lightbox-stage:not([data-dragging]) & {
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+
+  .n-lightbox-spinner {
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid rgb(255 255 255 / 0.25);
+    border-top-color: #fff;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  .n-lightbox-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(255 255 255 / 0.75);
+
+    .n-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  .n-lightbox-prev,
+  .n-lightbox-next {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    background-color: rgb(0 0 0 / 0.4);
+
+    &:dir(rtl) .n-button-icon {
+      scale: -1 1;
+    }
+  }
+
+  .n-lightbox-prev {
+    inset-inline-start: 0.75rem;
+  }
+
+  .n-lightbox-next {
+    inset-inline-end: 0.75rem;
+  }
+
+  .n-lightbox-caption {
+    flex-shrink: 0;
+    max-height: 30%;
+    padding: 0.75rem 1rem 1rem;
+    overflow-y: auto;
+    text-align: center;
+    user-select: text;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .n-lightbox-title {
+    font-weight: 600;
+  }
+
+  .n-lightbox-description {
+    color: rgb(255 255 255 / 0.75);
+  }
+}
