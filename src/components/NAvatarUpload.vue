@@ -5,6 +5,7 @@ import {
   ref,
   useId,
   watch,
+  type FunctionalComponent,
   type PropType,
 } from "vue";
 import { defaultSize } from "../internal/config";
@@ -14,13 +15,17 @@ import type {
   ButtonColor,
   ButtonIcon,
   FileUploadError,
+  GlowProps,
 } from "../types";
 import { fillMessage, matchesAccept } from "../utils/file";
 import NAvatar from "./NAvatar.vue";
 import NButton from "./NButton.vue";
+import NGlow from "./NGlow.vue";
 import NIcon from "./NIcon.vue";
 
 defineOptions({ name: "NAvatarUpload" });
+
+const NoGlow: FunctionalComponent = (_, { slots }) => slots.default?.();
 
 const props = defineProps({
   src: { type: String, default: undefined },
@@ -57,6 +62,8 @@ const props = defineProps({
     default: "{name} is not an accepted image type.",
   },
   sizeError: { type: String, default: "{name} is too large." },
+  hideError: { type: Boolean, default: false },
+  glow: { type: Object as PropType<GlowProps>, default: undefined },
 });
 
 const emit = defineEmits<{
@@ -152,80 +159,83 @@ defineExpose({
     :data-loading="loading ? '' : undefined"
     :data-dragging="dragging ? '' : undefined"
   >
-    <div class="n-avatar-upload-frame">
-      <input
-        ref="input"
-        class="n-avatar-upload-input"
-        type="file"
-        :accept="accept"
-        :disabled="busy"
-        hidden
-        @change="onChange"
-      />
-      <NAvatar
-        :src="shownSrc"
-        :alt="alt"
-        :text="text"
-        :icon="icon"
-        :size="size"
-        :shape="shape"
-        :color="color"
-      />
-      <button
-        type="button"
-        class="n-avatar-upload-trigger"
-        :disabled="busy"
-        :aria-label="changeLabel"
-        :aria-busy="loading ? 'true' : undefined"
-        :aria-describedby="error ? `${id}-error` : undefined"
-        :title="changeLabel"
-        @click="input?.click()"
-        @dragenter.prevent="!busy && (dragging = true)"
-        @dragover.prevent
-        @dragleave.prevent="dragging = false"
-        @drop="onDrop"
-      >
-        <svg
-          v-if="loading"
-          class="n-avatar-upload-icon n-spin"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3"
-          stroke-linecap="round"
+    <component :is="glow ? NGlow : NoGlow" v-bind="glow">
+      <div class="n-avatar-upload-frame">
+        <input
+          ref="input"
+          class="n-avatar-upload-input"
+          type="file"
+          :accept="accept"
+          :disabled="busy"
+          hidden
+          @change="onChange"
+        />
+        <NAvatar
+          :src="shownSrc"
+          :alt="alt"
+          :text="text"
+          :icon="icon"
+          :size="size"
+          :shape="shape"
+          :color="color"
+        />
+        <button
+          type="button"
+          class="n-avatar-upload-trigger"
+          :disabled="busy"
+          :aria-label="changeLabel"
+          :aria-busy="loading ? 'true' : undefined"
+          :aria-describedby="error ? `${id}-error` : undefined"
+          :title="changeLabel"
+          @click="input?.click()"
+          @dragenter.prevent="!busy && (dragging = true)"
+          @dragover.prevent
+          @dragleave.prevent="dragging = false"
+          @drop="onDrop"
+        >
+          <svg
+            v-if="loading"
+            class="n-avatar-upload-icon n-spin"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" opacity=".25" />
+            <path d="M21 12a9 9 0 0 0-9-9" />
+          </svg>
+          <NIcon v-else :name="overlayIcon" class="n-avatar-upload-icon" />
+        </button>
+        <span
+          v-if="badge"
+          class="n-avatar-upload-badge"
+          :data-color="badgeColor"
           aria-hidden="true"
         >
-          <circle cx="12" cy="12" r="9" opacity=".25" />
-          <path d="M21 12a9 9 0 0 0-9-9" />
-        </svg>
-        <NIcon v-else :name="overlayIcon" class="n-avatar-upload-icon" />
-      </button>
-      <span
-        v-if="badge"
-        class="n-avatar-upload-badge"
-        :data-color="badgeColor"
-        aria-hidden="true"
-      >
-        <NIcon :name="badgeIcon" />
-      </span>
-      <NButton
-        v-if="removable && shownSrc"
-        class="n-avatar-upload-remove"
-        type="button"
-        size="xs"
-        shape="circle"
-        color="neutral"
-        icon="i-lucide-x"
-        :disabled="busy"
-        :aria-label="removeLabel"
-        :title="removeLabel"
-        @click="remove"
-      />
-    </div>
+          <NIcon :name="badgeIcon" />
+        </span>
+        <NButton
+          v-if="removable && shownSrc"
+          class="n-avatar-upload-remove"
+          type="button"
+          size="xs"
+          shape="circle"
+          color="neutral"
+          icon="i-lucide-x"
+          :disabled="busy"
+          :aria-label="removeLabel"
+          :title="removeLabel"
+          @click="remove"
+        />
+      </div>
+    </component>
     <span
       v-if="error"
       :id="`${id}-error`"
       class="n-avatar-upload-error"
+      :data-hidden="hideError ? '' : undefined"
       role="alert"
     >
       {{ error.message }}

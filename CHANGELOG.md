@@ -2,6 +2,18 @@
 
 All notable changes to noofpi-ui are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-31
+
+### Added
+
+- `submitVariant` on `NAuthForm` sets the variant of its submit button, e.g. `submit-variant="soft"`.
+- `glow` on `NAvatarUpload` takes `NGlow` props and puts the glow around the avatar only. An `NGlow` around the whole component also covers its rejection message, and stretched when one showed.
+- `hideError` on `NAvatarUpload` hides the rejection message on screen, e.g. to show it in a toast from the `error` event. Screen readers still get it.
+
+### Changed
+
+- The rejection message of `NAvatarUpload` is at most 12rem wide, so a long file name wraps instead of widening the component.
+
 ## [2.0.1] - 2026-12-30
 
 ### Fixed

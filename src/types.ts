@@ -106,6 +106,10 @@ export interface AvatarUploadProps extends Omit<AvatarProps, "bordered"> {
   acceptError?: string;
   /** Message for a file over `maxSize`; `{name}` is the file name. Default: `"<name> is too large."` */
   sizeError?: string;
+  /** Hides the rejection message on screen; screen readers still get it, so show your own from `error`. Default: `false` */
+  hideError?: boolean;
+  /** Wraps the avatar, without the message, in an `NGlow` with these props. Default: no glow */
+  glow?: GlowProps;
 }
 
 export const PAGE_HEADER_SIZES = ["sm", "md", "md-lg", "lg"] as const;

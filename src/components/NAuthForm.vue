@@ -6,6 +6,7 @@ import type {
   AuthFormUi,
   AuthProvider,
   ButtonIcon,
+  ButtonVariant,
   ComponentSize,
   FieldErrorLayout,
   FormErrors,
@@ -40,6 +41,11 @@ const props = defineProps({
   /** Icon before the label of the submit button, e.g. `"i-lucide-log-in"` */
   submitIcon: {
     type: [String, Object, Function] as PropType<ButtonIcon>,
+    default: undefined,
+  },
+  /** Variant of the submit button. Default: the `button.variant` of the `NConfigProvider`, or `solid` */
+  submitVariant: {
+    type: String as PropType<ButtonVariant>,
     default: undefined,
   },
   /** Extra classes for the inner elements: `{ title: "text-2xl", alert: "text-center", submit: "mt-5" }` */
@@ -239,6 +245,7 @@ watch(
         :class="ui?.submit"
         :size="size"
         block
+        :variant="submitVariant"
         :icon="submitIcon"
         :label="submitLabel"
         :loading="loading || submitting"

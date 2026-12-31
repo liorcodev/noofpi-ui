@@ -122,6 +122,22 @@ describe("NAvatarUpload", () => {
     expect(wrapper.emitted("select")).toHaveLength(1);
   });
 
+  it("keeps the message out of the glow and hides it with hideError", async () => {
+    const wrapper = mount(NAvatarUpload, {
+      props: { maxSize: 0, glow: { effects: ["ring"] } },
+    });
+    const file = new File(["x"], "me.png", { type: "image/png" });
+    await pickFile(wrapper, file);
+
+    expect(wrapper.find(".n-glow .n-avatar-upload-frame").exists()).toBe(true);
+    expect(wrapper.find(".n-glow [role='alert']").exists()).toBe(false);
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.attributes("data-hidden")).toBeUndefined();
+
+    await wrapper.setProps({ hideError: true });
+    expect(alert.attributes("data-hidden")).toBe("");
+  });
+
   it("emits remove and clears the preview", async () => {
     const wrapper = mount(NAvatarUpload, { props: { src: "/a.png" } });
     await pickFile(wrapper, new File(["x"], "me.png", { type: "image/png" }));
